@@ -1,2 +1,20 @@
 # Kolejka kandydatów do bazy. Dopisuje automat treści, czyta: node tools/firmy/automat.mjs --kandydaci
 # Format: "- [ ] Marka | NIP (puste, gdy nieznany) | # skąd". Po przetworzeniu "- [x] ... → partia X".
+- [ ] Furgonetka |  | # paczka 2026-11-30 (kto-jest-wlascicielem-firm-kurierskich)
+- [ ] Apaczka |  | # paczka 2026-11-30 (kto-jest-wlascicielem-firm-kurierskich)
+- [ ] Apteka Melissa |  | # PR #89 (tresc/2026-11-16-97)
+- [ ] Ziko Dermo |  | # PR #89 (tresc/2026-11-16-97)
+- [ ] CityFit |  | # PR #72
+- [ ] Well Fitness |  | # PR #72
+- [ ] Fitness Platinium |  | # PR #72
+- [ ] Xtreme Fitness Gyms |  | # PR #72
+- [ ] Fabryka Formy |  | # PR #72
+- [ ] Carolina Medical Center |  | # PR #72
+- [ ] Uzdrowisko Ustroń |  | # PR #72
+- [ ] Link4 |  | # PR #72
+- [ ] Wiener TU |  | # PR #72
+- [ ] Vienna Life |  | # PR #72
+- [ ] Le Grand |  | # PR #72
+- [ ] Multicycle |  | # PR #72
+- [ ] Zipp |  | # PR #72
+- [ ] Global Cosmed |  | # PR #72
