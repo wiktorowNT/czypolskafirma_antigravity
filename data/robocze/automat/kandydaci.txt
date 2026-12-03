@@ -1,2 +1,12 @@
 # Kolejka kandydatów do bazy. Dopisuje automat treści, czyta: node tools/firmy/automat.mjs --kandydaci
 # Format: "- [ ] Marka | NIP (puste, gdy nieznany) | # skąd". Po przetworzeniu "- [x] ... → partia X".
+- [ ] Ikano Bank |  | # paczka 2026-12-03 (kto-jest-wlascicielem-ikea)
+- [ ] Redd's |  | # PR #90 (tresc/2026-11-18-98)
+- [ ] Dębowe Mocne |  | # PR #90 (tresc/2026-11-18-98)
+- [ ] Grimbergen |  | # PR #90 (tresc/2026-11-18-98)
+- [ ] Komes |  | # PR #90 (tresc/2026-11-18-98)
+- [ ] CleanHands |  | # PR #90 (tresc/2026-11-18-98)
+- [ ] Pucek |  | # PR #90 (tresc/2026-11-18-98)
+- [ ] Perwoll |  | # PR #90 (tresc/2026-11-18-98)
+- [ ] Alterra |  | # PR #90 (tresc/2026-11-18-98)
+- [ ] Alouette |  | # PR #90 (tresc/2026-11-18-98)
