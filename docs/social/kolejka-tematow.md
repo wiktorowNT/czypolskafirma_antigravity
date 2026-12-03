@@ -60,21 +60,39 @@ Wpis blogowy „Kto jest właścicielem X" łapie ten ruch 20× skuteczniej niż
 
 - [x] Ursus: co się stało z marką traktorów po upadłości fabryki i kto ją dzisiaj ma (2026-09-24)
 - [x] Solaris Bus & Coach: poznańska firma autobusowa pod hiszpańskim właścicielem (2026-09-25)
-- [ ] Kross i Romet: dwie polskie marki rowerowe w kategorii pełnej zagranicznego kapitału
-- [ ] Motoryzacja w bazie: trzy polskie marki na pięćdziesiąt skatalogowanych
-- [ ] Polpharma, Adamed, Aflofarm: kto jest właścicielem polskich leków z apteki
-- [ ] Telekomunikacja w Polsce: ostateczni właściciele największych sieci komórkowych
-- [ ] Meble: kategoria, w której polski kapitał wciąż ma przewagę liczbową
-- [ ] Ubezpieczenia w Polsce: jedenaście marek z bazy i kraje ich kapitału
-- [ ] Sieci gastronomiczne z galerii handlowych: kto zarabia na jedzeniu na mieście
-- [ ] Elektronika i AGD z gazetek promocyjnych: właściciele najczęściej kupowanych marek
+- [x] Kross i Romet: dwie polskie marki rowerowe w kategorii pełnej zagranicznego kapitału (2026-09-27)
+- [x] Motoryzacja w bazie: trzy polskie marki na pięćdziesiąt skatalogowanych (2026-10-05)
+- [x] Polpharma, Adamed, Aflofarm: kto jest właścicielem polskich leków z apteki (2026-09-28)
+- [x] Telekomunikacja w Polsce: ostateczni właściciele największych sieci komórkowych (2026-10-14)
+- [ ] Meble: kategoria, w której polski kapitał wciąż ma przewagę liczbową. WSTRZYMANE: branża meblowa była materiałem paczki z 2026-09-09 o tym, co dzieje się z marką po przejęciu. Do decyzji właściciela, czy temat wraca w innym ujęciu
+- [x] Ubezpieczenia w Polsce: jedenaście marek z bazy i kraje ich kapitału (2026-09-29)
+- [x] Sieci gastronomiczne z galerii handlowych: kto zarabia na jedzeniu na mieście (2026-09-30)
+- [x] Elektronika i AGD z gazetek promocyjnych: właściciele najczęściej kupowanych marek (2026-10-06)
 
 ## Dopisane 2026-08-31 i 2026-09-09 (scalone 2026-09-16, bez tematów powtórzonych wyżej)
 
-- [ ] Marki własne dyskontów: kto naprawdę produkuje to, co ma logo sieci
-- [ ] Chemia domowa na polskiej półce: proszki, płyny i marki, które tylko brzmią swojsko
-- [ ] Fundusz w strukturze właścicielskiej: kiedy zmienia narodowość marki, a kiedy nie
-- [ ] Producenci materiałów budowlanych: kto jest właścicielem marek z hurtowni i marketów
-- [ ] Polskie firmy IT, które nie sprzedały się zagranicznym inwestorom
-- [ ] Marki, które wróciły pod polską kontrolę: odkupienia z rąk zagranicznych właścicieli
-- [ ] Sieci przychodni i diagnostyki: czyj kapitał stoi za prywatną opieką zdrowotną
+- [x] Marki własne dyskontów: kto naprawdę produkuje to, co ma logo sieci (2026-10-08)
+- [x] Chemia domowa na polskiej półce: proszki, płyny i marki, które tylko brzmią swojsko (2026-10-01)
+- [x] Fundusz w strukturze właścicielskiej: kiedy zmienia narodowość marki, a kiedy nie (2026-10-09)
+- [x] Producenci materiałów budowlanych: kto jest właścicielem marek z hurtowni i marketów (2026-10-10)
+- [x] Polskie firmy IT, które nie sprzedały się zagranicznym inwestorom (2026-10-11)
+- [x] Marki, które wróciły pod polską kontrolę: odkupienia z rąk zagranicznych właścicieli (2026-10-15)
+- [x] Sieci przychodni i diagnostyki: czyj kapitał stoi za prywatną opieką zdrowotną (2026-10-19)
+
+## Dopisane 2026-12-03
+
+Poprzedni blok tematów rozszedł się szybciej, niż zakładała kolejka: pull requesty
+z treścią nie trafiają do `develop`, więc odhaczenia wracały do stanu sprzed porządków.
+Ten blok jest dopisany po ponownym odhaczeniu wszystkiego, co zrealizowały paczki
+od 2026-09-27 do 2026-11-30.
+
+- [x] Kto jest właścicielem IKEA: dwie fundacje bez udziałowców i krzesła z Radomska (2026-12-03)
+- [ ] Kto jest właścicielem Media Expert: polski kapitał w największej sieci elektroniki
+- [ ] Markety budowlane i ogrodnicze: Castorama, Leroy Merlin, OBI, Jysk i polska Mrówka
+- [ ] Kawa i herbata: czyje są marki z półki, przy której zaczyna się dzień
+- [ ] Mięso i wędliny: kto jest właścicielem Sokołowa, Animexu i Tarczyńskiego
+- [ ] Sklepy sportowe w Polsce: Decathlon, Martes Sport, Sportano i reszta stawki
+- [ ] Karma dla zwierząt i sieci zoologiczne: kto zarabia na psach i kotach w Polsce
+- [ ] Kina w Polsce: kto jest właścicielem Cinema City, Multikina i Heliosa
+- [ ] Portale z newsami: właściciele Onetu, Wirtualnej Polski, Interii i Gazety.pl
+- [ ] Hotele w Polsce: czyje są sieci, w których nocują goście i delegacje
