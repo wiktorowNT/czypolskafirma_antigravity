@@ -1,2 +1,16 @@
 # Kolejka kandydatów do bazy. Dopisuje automat treści, czyta: node tools/firmy/automat.mjs --kandydaci
 # Format: "- [ ] Marka | NIP (puste, gdy nieznany) | # skąd". Po przetworzeniu "- [x] ... → partia X".
+- [ ] Majonez Kielecki |  | # paczka 2026-12-04 (kto-jest-wlascicielem-knorra-i-hellmanns)
+- [ ] Irving |  | # paczka 2026-12-04 (kto-jest-wlascicielem-knorra-i-hellmanns)
+- [ ] Tygryski | 6612372405 | # PR #91 (tresc/2026-11-20-99)
+- [ ] Łapsy | 6612372405 | # PR #91 (tresc/2026-11-20-99)
+- [ ] Crunlight | 6612372405 | # PR #91 (tresc/2026-11-20-99)
+- [ ] Castrol |  | # PR #85
+- [ ] Orlen Oil |  | # PR #85
+- [ ] Livio |  | # PR #56
+- [ ] Rabat Detal |  | # PR #56
+- [ ] Blue Orca Coffee |  | # PR #56
+- [ ] OSM Siedlce |  | # PR #57
+- [ ] Ciechanowska Spółdzielnia Mleczarska |  | # PR #57
+- [ ] MSM Mońki |  | # PR #57
+- [ ] Agrocoop |  | # PR #57
