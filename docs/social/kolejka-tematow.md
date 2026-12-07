@@ -60,21 +60,43 @@ Wpis blogowy „Kto jest właścicielem X" łapie ten ruch 20× skuteczniej niż
 
 - [x] Ursus: co się stało z marką traktorów po upadłości fabryki i kto ją dzisiaj ma (2026-09-24)
 - [x] Solaris Bus & Coach: poznańska firma autobusowa pod hiszpańskim właścicielem (2026-09-25)
-- [ ] Kross i Romet: dwie polskie marki rowerowe w kategorii pełnej zagranicznego kapitału
-- [ ] Motoryzacja w bazie: trzy polskie marki na pięćdziesiąt skatalogowanych
-- [ ] Polpharma, Adamed, Aflofarm: kto jest właścicielem polskich leków z apteki
-- [ ] Telekomunikacja w Polsce: ostateczni właściciele największych sieci komórkowych
+- [x] Kross i Romet: dwie polskie marki rowerowe w kategorii pełnej zagranicznego kapitału (2026-09-27)
+- [x] Motoryzacja w bazie: trzy polskie marki na pięćdziesiąt skatalogowanych (2026-10-05)
+- [x] Polpharma, Adamed, Aflofarm: kto jest właścicielem polskich leków z apteki (2026-09-28)
+- [x] Telekomunikacja w Polsce: ostateczni właściciele największych sieci komórkowych (2026-10-14)
 - [ ] Meble: kategoria, w której polski kapitał wciąż ma przewagę liczbową
-- [ ] Ubezpieczenia w Polsce: jedenaście marek z bazy i kraje ich kapitału
-- [ ] Sieci gastronomiczne z galerii handlowych: kto zarabia na jedzeniu na mieście
-- [ ] Elektronika i AGD z gazetek promocyjnych: właściciele najczęściej kupowanych marek
+  - pominięty 2026-11-23: paczka z 2026-09-09 opisała branżę meblową na tych samych markach
+    (Black Red White, Agnella, Profim, Bydgoskie Meble, Fameg). Do decyzji właściciela, czy temat
+    zostaje w kolejce w innym ujęciu, czy wypada
+- [x] Ubezpieczenia w Polsce: jedenaście marek z bazy i kraje ich kapitału (2026-09-29)
+- [x] Sieci gastronomiczne z galerii handlowych: kto zarabia na jedzeniu na mieście (2026-09-30)
+- [x] Elektronika i AGD z gazetek promocyjnych: właściciele najczęściej kupowanych marek (2026-10-06)
 
 ## Dopisane 2026-08-31 i 2026-09-09 (scalone 2026-09-16, bez tematów powtórzonych wyżej)
 
-- [ ] Marki własne dyskontów: kto naprawdę produkuje to, co ma logo sieci
-- [ ] Chemia domowa na polskiej półce: proszki, płyny i marki, które tylko brzmią swojsko
-- [ ] Fundusz w strukturze właścicielskiej: kiedy zmienia narodowość marki, a kiedy nie
-- [ ] Producenci materiałów budowlanych: kto jest właścicielem marek z hurtowni i marketów
-- [ ] Polskie firmy IT, które nie sprzedały się zagranicznym inwestorom
-- [ ] Marki, które wróciły pod polską kontrolę: odkupienia z rąk zagranicznych właścicieli
-- [ ] Sieci przychodni i diagnostyki: czyj kapitał stoi za prywatną opieką zdrowotną
+- [x] Marki własne dyskontów: kto naprawdę produkuje to, co ma logo sieci (2026-10-08)
+- [x] Chemia domowa na polskiej półce: proszki, płyny i marki, które tylko brzmią swojsko (2026-10-01)
+- [x] Fundusz w strukturze właścicielskiej: kiedy zmienia narodowość marki, a kiedy nie (2026-10-09)
+- [x] Producenci materiałów budowlanych: kto jest właścicielem marek z hurtowni i marketów (2026-10-10)
+- [x] Polskie firmy IT, które nie sprzedały się zagranicznym inwestorom (2026-10-11)
+- [x] Marki, które wróciły pod polską kontrolę: odkupienia z rąk zagranicznych właścicieli (2026-10-15)
+- [x] Sieci przychodni i diagnostyki: czyj kapitał stoi za prywatną opieką zdrowotną (2026-10-19)
+
+## Dopisane 2026-12-07
+
+Po odhaczeniu pozycji zrealizowanych w paczkach z września i października zostały dwa tematy
+wstrzymane do decyzji właściciela (Żabka, notowanie na GPW) i jeden z notatką (Meble), czyli
+mniej niż pięć realnych pozycji. Pięć pierwszych tematów niżej to kategorie z `/kategorie`,
+które nie doczekały się własnej paczki; jeżeli w kolejce pojawi się druga taka lista z paczki
+z 2026-11-23, pozycje trzeba scalić, a nie powielać.
+
+- [ ] Transport w Polsce: właściciele przewoźników kolejowych, autobusowych i firm logistycznych
+- [ ] Media i rozrywka: czyj kapitał stoi za telewizją, radiem i portalami informacyjnymi
+- [ ] Energia: kto sprzedaje prąd i gaz polskim gospodarstwom domowym i do kogo należy
+- [ ] Dom i ogród: właściciele sieci Castorama, Leroy Merlin, OBI, Jysk i Bricomarché
+- [ ] Żywność: największa kategoria w bazie i mapa kapitału na całej półce spożywczej
+- [ ] Kto jest właścicielem Media Expert: czyj kapitał stoi za siecią elektromarketów
+- [ ] Kto jest właścicielem Orlenu: struktura po fuzjach i rola Skarbu Państwa bez języka giełdowego
+- [ ] Kto jest właścicielem Vinted: aplikacja, z której Polacy sprzedają używane ubrania
+- [ ] Kto jest właścicielem Pyszne.pl i Glovo: dowóz jedzenia pod dwoma zagranicznymi szyldami
+- [ ] Kto jest właścicielem Temu i Shein: dwie platformy, które zmieniły zakupy w Polsce
