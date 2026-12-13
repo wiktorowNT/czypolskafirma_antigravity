@@ -1,0 +1,20 @@
+{
+  "slug": "n2h-co-to-za-firma",
+  "tytul": "N2H: co to za firma",
+  "akcent": "N2H",
+  "podtytul": "Spółka, która prowadzi sklepy Homla",
+  "staty": [
+    {
+      "wartosc": "Homla",
+      "opis": "marka prowadzona przez N2H"
+    },
+    {
+      "wartosc": "Komfort",
+      "opis": "sieć w tym samym holdingu"
+    },
+    {
+      "wartosc": "PL",
+      "opis": "kapitał: Michał Sołowow"
+    }
+  ]
+}
