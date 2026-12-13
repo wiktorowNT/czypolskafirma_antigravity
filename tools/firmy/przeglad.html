@@ -20,6 +20,7 @@
   .badge.KONFLIKT { background:var(--konTlo); color:var(--kon) } .badge.SREDNIA { background:var(--srTlo); color:var(--sr) } .badge.WYSOKA { background:var(--okTlo); color:var(--ok) }
   .badge.dec { background:#e0e7ff; color:#3730a3 } .badge.odrz { background:#f3f4f6; color:#374151 }
   .potwierdzenie { margin:10px 0; padding:10px 12px; border:2px solid #fca5a5; background:#fff7f7; border-radius:8px; font-size:14px } .potwierdzenie ul { margin:6px 0 10px 18px; padding:0 } .potwierdzenie .przyciski { display:flex; gap:8px; flex-wrap:wrap }
+  .komunikat { margin:10px 16px 0; padding:10px 12px; border-radius:8px; background:var(--okTlo); color:var(--ok); border:1px solid #86efac; font-size:14px } .komunikat.blad { background:var(--konTlo); color:var(--kon); border-color:#fca5a5 }
   .konflikty { margin:8px 0; padding:8px 10px; background:var(--konTlo); border-radius:8px; color:#7f1d1d; font-size:14px } .konflikty li { margin:2px 0 }
   .uwagi { color:var(--szary); font-size:13px; margin:6px 0 }
   .pola { display:grid; grid-template-columns:1fr 1fr; gap:8px 14px; margin-top:10px } .pola label { font-size:12px; color:var(--szary); display:block }
@@ -50,11 +51,10 @@
   <h1>Przegląd partii <span id="nazwaPartii"></span></h1>
   <span class="stat" id="staty"></span>
   <button class="ok" id="btnGotowe" title="Zatwierdza wszystkie firmy bez konfliktu i bez braków, o których jeszcze nie zdecydowałeś">Zatwierdź wszystkie gotowe</button>
-  <button class="ok" id="btnHurt" title="Zatwierdza wszystkie pozycje o pewności WYSOKA bez decyzji">Zatwierdź wszystkie WYSOKA</button>
-  <button class="ok" id="btnHurtZgodne" title="Re-weryfikacja: ŚREDNIA bez konfliktów, kraj i właściciel zgodne z obecnym rekordem w bazie">Zatwierdź ŚREDNIA zgodne z bazą</button>
   <button id="btnKonsylium">Konsylium innych modeli</button>
   <button id="btnOdswiez">Odśwież</button>
 </header>
+<div id="komunikat" class="komunikat" hidden></div>
 <main>
   <section class="panel" id="panelKonsylium" hidden>
     <h3 style="margin:0 0 6px">Konsylium: potwierdzenie w innych modelach AI</h3>
@@ -306,22 +306,23 @@ document.addEventListener("keydown", (e) => {
   decyzja(AKTYWNA, akcja, el, "klawisz").finally(() => { ZAPISUJE = false; });
 });
 $("#btnOdswiez").onclick = wczytaj;
+// Komunikat na stronie zamiast okienek przeglądarki (alert/confirm potrafią się blokować).
+function komunikat(tekst, blad = false) {
+  const k = $("#komunikat");
+  k.textContent = tekst; k.classList.toggle("blad", blad); k.hidden = !tekst;
+}
+// Jeden przycisk: zatwierdza firmy sprawdzone (bez konfliktu i bez braków), o których jeszcze nie
+// zdecydowałeś. Firmy z konfliktem zatwierdzasz pojedynczo, potwierdzeniem na karcie.
 $("#btnGotowe").onclick = async () => {
-  const g = DANE.partia.firmy.filter(gotowa);
-  const t0 = Date.now();
-  if (!confirm(`Zatwierdzić ${g.length} firm bez konfliktu i bez braków?\n\n${g.map((f) => f.nazwa).join(", ")}\n\nFirmy z konfliktem, z brakami, odrzucone i „do poprawy” zostają bez zmian.`)) {
-    // Odpowiedź szybsza niż człowiek: przeglądarka zablokowała okienka na tej stronie.
-    if (Date.now() - t0 < 50) $("#staty").textContent = "Przeglądarka blokuje okienka potwierdzenia na tej stronie. Odśwież kartę panelu (F5) i spróbuj ponownie.";
-    return;
-  }
-  const r = await fetch("/api/zatwierdz-gotowe", { method: "POST" }); const j = await r.json().catch(() => ({}));
-  if (!r.ok || !j.ok) return alert("Nic nie zostało zatwierdzone: panel działa na starszej wersji.\n\nKliknij „Zamknij panel” (lewy dolny róg) i otwórz panel ponownie ze skrótu na pulpicie, potem spróbuj jeszcze raz.");
-  alert(`Zatwierdzono ${j.zatwierdzono} firm. Zostały te, które wymagają uwagi.`);
+  const b = $("#btnGotowe");
+  b.disabled = true;
+  const r = await fetch("/api/zatwierdz-gotowe", { method: "POST" }).catch(() => null);
+  const j = r ? await r.json().catch(() => ({})) : {};
+  if (!r || !r.ok || !j.ok) { komunikat("Nic nie zostało zatwierdzone: panel działa na starszej wersji albo jest wyłączony. Kliknij „Zamknij panel” (lewy dolny róg), otwórz panel ponownie ze skrótu na pulpicie i spróbuj jeszcze raz.", true); b.disabled = false; return; }
+  komunikat(j.zatwierdzono ? `Zatwierdzono ${j.zatwierdzono} firm: ${j.firmy.join(", ")}. Zostały te z konfliktem albo brakami: zatwierdzasz je pojedynczo na karcie.` : "Nie było firm gotowych do zatwierdzenia.");
   FILTR = "uwaga"; document.querySelectorAll("[data-f]").forEach((x) => x.classList.toggle("aktywny", x.dataset.f === "uwaga"));
   wczytaj();
 };
-$("#btnHurt").onclick = async () => { const r = await fetch("/api/zatwierdz-pewne", { method: "POST" }); const j = await r.json(); alert(`Zatwierdzono ${j.zatwierdzono} pozycji o pewności WYSOKA.`); wczytaj(); };
-$("#btnHurtZgodne").onclick = async () => { const r = await fetch("/api/zatwierdz-zgodne", { method: "POST" }); const j = await r.json(); alert(`Zatwierdzono ${j.zatwierdzono} pozycji ŚREDNIA zgodnych z bazą.`); wczytaj(); };
 $("#btnKonsylium").onclick = () => { $("#panelKonsylium").hidden = !$("#panelKonsylium").hidden; };
 async function kopiujPrompt(tylko) {
   const t = await (await fetch("/api/prompt-konsylium" + (tylko ? "?tylko=niezatwierdzone" : ""))).text();

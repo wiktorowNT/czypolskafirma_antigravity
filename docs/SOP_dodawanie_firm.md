@@ -269,12 +269,12 @@ K/← poprzednia, Esc wyjście z pola. Po decyzji aktywna staje się następna f
 opisy, kategoria, marki), łańcuch własności ze źródłami, dane z KRS, wynik samokontroli
 z oceną każdego źródła, porównanie z obecnym rekordem (jeśli firma jest w bazie).
 
-- **Zatwierdź wszystkie WYSOKA**: jeden przycisk w nagłówku. Zatwierdza hurtem pozycje
-  pewne bez błędów walidacji.
-- **Zatwierdź ŚREDNIA zgodne z bazą** (re-weryfikacja): hurtem pozycje ŚREDNIA bez
-  konfliktów, u których kraj i właściciel nie zmieniły się względem obecnego rekordu.
-- Konflikty i ŚREDNIA przeglądasz pojedynczo: popraw pola → **Zatwierdź**, albo
-  **Odrzuć**, albo **Do poprawy** (zostaje w partii z Twoją notatką).
+- **Zatwierdź wszystkie gotowe**: jedyny przycisk hurtowy w nagłówku. Jednym kliknięciem
+  zatwierdza firmy bez konfliktu i bez braków, o których jeszcze nie zdecydowałeś (WYSOKA
+  i ŚREDNIA). Wynik pokazuje się na stronie; strona nie otwiera okienek przeglądarki.
+- Konflikty przeglądasz pojedynczo: popraw pola → **Zatwierdź** i potwierdź na karcie
+  („Tak, zatwierdź mimo konfliktu”), albo **Odrzuć**, albo **Do poprawy** (zostaje w partii
+  z Twoją notatką). Konflikty o braku kraju znikają, gdy kraj jest już wpisany.
 - Wybór kategorii jest obowiązkowy przed importem nowej firmy.
 
 Decyzje zapisują się do pliku partii; strona nie ma dostępu do bazy.

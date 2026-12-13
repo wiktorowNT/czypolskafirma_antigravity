@@ -91,7 +91,7 @@ Ton: dla przypadkowego czytelnika, bez „my” i bez metodologii. O markach, ni
 Ścieżka nocna (domyślna, Twoje 5 minut):
 
 1. Rano jest PR „Re-weryfikacja RRRR-MM-DD” do `develop` z tabelą „było → jest”. Czytasz uważnie wiersze ze zmianą kraju albo właściciela, resztę hurtem.
-2. `git pull`, potem `node tools/firmy/przeglad.mjs --partia rew-RRRR-MM-DD`. Przycisk **Zatwierdź ŚREDNIA zgodne z bazą** odhacza potwierdzenia obecnego rekordu.
+2. `git pull`, potem `node tools/firmy/przeglad.mjs --partia rew-RRRR-MM-DD`. Przycisk **Zatwierdź wszystkie gotowe** odhacza firmy bez konfliktu (każda różnica wobec obecnego rekordu jest konfliktem, więc to potwierdzenia rekordu); konflikty zatwierdzasz pojedynczo na karcie.
 3. `node tools/firmy/import.mjs --partia rew-RRRR-MM-DD` (próbnie), potem `--apply`.
 4. Nie zdążyłeś? PR może poczekać, po 14 dniach zamyka się sam, a firmy wracają do kolejki (bez importu `verified_at` się nie zmienia).
 

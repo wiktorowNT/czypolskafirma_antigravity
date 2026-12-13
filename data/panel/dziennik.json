@@ -209,6 +209,13 @@
       "tekst": "Przegląd partii (krok 6): firmę z konfliktem zatwierdzasz teraz przyciskiem „Tak, zatwierdź mimo konfliktu” na samej karcie, a nie w okienku przeglądarki, które przeglądarka mogła po cichu blokować. Konflikty o braku kraju znikają, gdy kraj jest już wpisany.",
       "proces": "firmy",
       "autor": "Claude"
+    },
+    {
+      "id": "2026-12-13-przeglad-bez-okienek",
+      "data": "2026-12-13",
+      "tekst": "Przegląd partii (krok 6) bez okienek przeglądarki: komunikaty pokazują się na stronie. Zostaje jeden przycisk hurtowy „Zatwierdź wszystkie gotowe”, który od razu zatwierdza firmy bez konfliktu i bez braków. Przyciski „Zatwierdź wszystkie WYSOKA” i „Zatwierdź ŚREDNIA zgodne z bazą” usunięte. Firmy z konfliktem zatwierdzasz pojedynczo, potwierdzeniem na karcie.",
+      "proces": "firmy",
+      "autor": "Claude"
     }
   ]
 }
