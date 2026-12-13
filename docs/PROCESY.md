@@ -58,14 +58,15 @@ Ton: dla przypadkowego czytelnika, bez „my” i bez metodologii. O markach, ni
 
 ## Komentarze na X {#komentarze}
 
-- **Kiedy:** gdy jest czas (opcjonalne), najlepiej rano
-- **Gdzie:** Claude (skill `komentator-x`)
-- **Pełny opis:** tools/skills/komentator-x/SKILL.md
+- **Kiedy:** gdy jest czas (opcjonalne), w środku dnia albo wieczorem
+- **Gdzie:** Grok na X (prompt: docs/social/prompt-grok.md), Claude do sprawdzenia
+- **Pełny opis:** docs/social/prompt-grok.md, tools/skills/komentator-x/SKILL.md
 - **Obszar:** Treści
 - **Prowadzi do:** metryki (skuteczność komentarzy)
 
-1. Napisz w Claude: „poranny przegląd X” albo wklej link do wątku.
-2. Claude znajduje wątki i pisze komentarze na bazie danych z serwisu. Publikujesz sam.
+1. Wklej Grokowi wariant B z docs/social/prompt-grok.md i dołącz docs/social/lista-firm-dla-groka.txt.
+2. Komentarze oznaczone NIEZWERYFIKOWANE i sekcję ROZBIEŻNOŚCI wklej Claude'owi do sprawdzenia (albo pomiń).
+3. Publikujesz sam, maks. 2-3 komentarze dziennie. Pojedynczy link do wątku możesz też wkleić prosto do Claude.
 
 ## Panel projektu: gdy nie działa {#panel}
 
@@ -109,7 +110,7 @@ Ton: dla przypadkowego czytelnika, bez „my” i bez metodologii. O markach, ni
 - **Prowadzi do:** logotypy (po imporcie); backup (kopia przed zapisem)
 
 1. **Lista firm i NIP-y:** poproś czat o numery NIP (gotowe polecenie jest w panelu) i wklej listę `Marka | NIP`. NIP-y od Gemini bywają zmyślone: panel liczy sumę kontrolną, braki uzupełniaj z ChatGPT.
-2. **Sprawdzenie NIP-ów:** przy każdej firmie „Numer dobry”, „Numer do wymiany” albo „Pomiń”.
+2. **Sprawdzenie NIP-ów:** decydujesz tylko o grupach na górze. **Do decyzji** (zła suma, brak w Białej Liście, inny NIP w KRS, dwa czaty podały różne numery): wpisz nowy numer albo pomiń. **Spółka wykreślona:** „Usuń z partii” albo „Szukaj nowego NIP-u”. Zgodne numery są zwinięte i idą dalej same. Inna nazwa spółki niż w rejestrze to tylko szary dopisek, a „✓ ta spółka jest już w bazie przy…” potwierdza numer. Uwaga na bursztynowe „ta marka jest już w bazie”: to duplikat, zwykle do pominięcia. Marka zagraniczna bez polskiej spółki albo franczyza: „Bez NIP-u, idzie dalej” (właściciela marki ustalą czaty ze źródeł globalnych; przy markach polskich NIP zostaje wymagany). Odpowiedzi dwóch czatów możesz wkleić w kroku 1 jedna pod drugą. Po zmianie reguł starą partię przeliczysz bez zapytań do MF: `node tools/firmy/przelicz-nip.mjs --partia NAZWA --zapisz`.
 3. **Rejestry:** panel sam pobiera KRS, historię wspólników i CRBR.
 4. **Śledztwo w czatach:** jeden prompt do kilku czatów (Gemini, ChatGPT, Claude.ai) z wyszukiwaniem, odpowiedzi wklejasz z powrotem.
 5. **Rozstrzygnięcie w Claude:** panel robi pliki, Claude Code rozstrzyga z internetem (części po kolei, jeden podagent naraz, żeby nie wyczerpać limitu tokenów), wyniki wczytują się same. Po przerwie przez limit wklej „Spróbuj ponownie” w tej samej rozmowie: Claude wznawia przerwanego podagenta.

@@ -97,13 +97,13 @@ reszta przebiegu bez zmian.
 
 ## Twarde zasady treści
 
-- Długość na X zależy od `x_premium` w stanie. Bez Premium: maks. 280 znaków.
-  Z Premium (limit 25 000): **przy postach o jednej firmie domyślna jest forma dłuższa
-  i merytoryczna** (długość jak wersja FB lub kilka zdań więcej), bo wpis na profilu ma
-  wnosić realną wartość dla kogoś, kto zaczyna czytać. Warunek: pierwsze ~280 znaków
-  (hook + sedno) muszą działać samodzielnie przed „Pokaż więcej". Krótkiej formy używaj
-  tylko tam, gdzie treść jej nie potrzebuje (quiz, pojedynek).
-- Link do profilu zawsze z UTM: `?utm_source=x&utm_medium=social` (na FB `utm_source=fb`).
+- **Styl i długość na X: `docs/social/STYL_X.md`** (ma pierwszeństwo przed resztą tego
+  skilla w sprawie długości i budowy wpisu). Domyślnie 1–4 linijki, do ~280 znaków, także
+  z Premium. Pierwsza linijka to cały wpis (marka + właściciel + kraj albo jedna liczba),
+  bez scenki na rozbieg. Długi wpis (format 8a) najwyżej raz w tygodniu.
+- **Na X link idzie w pierwszą odpowiedź pod wpisem**, nie w treść (X tnie zasięg wpisom
+  z linkiem). W paczce podaj wpis i osobno treść tej odpowiedzi. Na FB link zostaje w treści.
+- Link do profilu zawsze z UTM (na X w pierwszej odpowiedzi): `?utm_source=x&utm_medium=social` (na FB `utm_source=fb`).
   Używaj czystych URL-i profilów (URL-enkodowane slugi).
 - Emoji i hashtagi wg checklisty w `references/formaty.md` (1–2 funkcjonalne emoji na post,
   maks. 2 hashtagi).

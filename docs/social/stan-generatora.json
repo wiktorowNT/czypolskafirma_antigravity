@@ -47,6 +47,131 @@
       "marka": "Wawel",
       "format": "zaskoczenie",
       "data": "2026-07-23"
+    },
+    {
+      "marka": "Reserved",
+      "format": "odwrotka",
+      "data": "2026-11-10"
+    },
+    {
+      "marka": "Hoop Cola",
+      "format": "powrot-do-polski",
+      "data": "2026-11-11"
+    },
+    {
+      "marka": "E. Wedel",
+      "format": "ankieta",
+      "data": "2026-11-12"
+    },
+    {
+      "marka": "E. Wedel",
+      "format": "odpowiedz-na-ankiete",
+      "data": "2026-11-13"
+    },
+    {
+      "marka": "Krakus",
+      "format": "jedno-zdanie",
+      "data": "2026-11-13"
+    },
+    {
+      "marka": "Inglot",
+      "format": "ludzie-za-marka",
+      "data": "2026-11-14"
+    },
+    {
+      "marka": "Morliny",
+      "format": "lista-z-flagami",
+      "data": "2026-11-16"
+    },
+    {
+      "marka": "Sokołów",
+      "format": "lista-z-flagami",
+      "data": "2026-11-16"
+    },
+    {
+      "marka": "Pudliszki",
+      "format": "lista-z-flagami",
+      "data": "2026-11-16"
+    },
+    {
+      "marka": "Wawel",
+      "format": "lista-z-flagami",
+      "data": "2026-11-16"
+    },
+    {
+      "marka": "Zelmer",
+      "format": "lista-z-flagami",
+      "data": "2026-11-16"
+    },
+    {
+      "marka": "Wawel",
+      "format": "jedna-liczba",
+      "data": "2026-11-17"
+    },
+    {
+      "marka": "Atlantic",
+      "format": "powrot-marki",
+      "data": "2026-11-18"
+    },
+    {
+      "marka": "Techland",
+      "format": "ankieta",
+      "data": "2026-11-19"
+    },
+    {
+      "marka": "Techland",
+      "format": "odpowiedz-na-ankiete",
+      "data": "2026-11-20"
+    },
+    {
+      "marka": "Żywiec",
+      "format": "lista-z-flagami",
+      "data": "2026-11-20"
+    },
+    {
+      "marka": "Warka",
+      "format": "lista-z-flagami",
+      "data": "2026-11-20"
+    },
+    {
+      "marka": "Tyskie",
+      "format": "lista-z-flagami",
+      "data": "2026-11-20"
+    },
+    {
+      "marka": "Lech",
+      "format": "lista-z-flagami",
+      "data": "2026-11-20"
+    },
+    {
+      "marka": "Okocim",
+      "format": "lista-z-flagami",
+      "data": "2026-11-20"
+    },
+    {
+      "marka": "Kasztelan",
+      "format": "lista-z-flagami",
+      "data": "2026-11-20"
+    },
+    {
+      "marka": "Harnaś",
+      "format": "lista-z-flagami",
+      "data": "2026-11-20"
+    },
+    {
+      "marka": "Perła Browary Lubelskie",
+      "format": "lista-z-flagami",
+      "data": "2026-11-20"
+    },
+    {
+      "marka": "Kormoran",
+      "format": "ludzie-za-marka",
+      "data": "2026-11-21"
+    },
+    {
+      "marka": "kategoria: banki",
+      "format": "jedna-liczba",
+      "data": "2026-11-23"
     }
   ]
 }

@@ -17,7 +17,7 @@
 
 **B2. Spółki Skarbu Państwa i samorządowe.** Kapitał **polski** (Orlen, PKO BP, KGHM — nawet gdy SP ma <50%, działa reguła nr 2: największy pakiet + faktyczna kontrola). W opisie zawsze zaznaczyć „kontrola Skarbu Państwa" — czytelnicy rozróżniają „polska prywatna" od „państwowa", warto rozważyć osobną odznakę w UI.
 
-**B3. Franczyza.** Klasyfikujemy **właściciela marki i systemu**, nie franczyzobiorców. Żabka = zagraniczna (CVC), mimo że sklepy prowadzą polscy przedsiębiorcy — tę nieintuicyjność zawsze wyjaśniać w NIUANSIE opisu. Analogicznie McDonald's = US, mimo polskich operatorów restauracji.
+**B3. Franczyza.** Klasyfikujemy **właściciela marki i systemu**, nie franczyzobiorców. Żabka = zagraniczna (CVC), mimo że sklepy prowadzą polscy przedsiębiorcy — tę nieintuicyjność zawsze wyjaśniać w NIUANSIE opisu. Analogicznie McDonald's = US, mimo polskich operatorów restauracji. Dlatego firma może wejść do bazy **bez NIP-u** (decyzja w kroku 2 panelu), gdy marka nie ma polskiej spółki albo polska spółka to tylko franczyzobiorca, dystrybutor czy magazyn: właściciela marki ustalamy wtedy ze źródeł globalnych (rejestr kraju macierzystego, raport roczny, strona IR), a NIP i KRS w rekordzie zostają puste.
 
 **B4. Licencja / produkcja lokalna.** Marka należąca do zagranicznego koncernu, produkowana w Polsce na licencji (napoje, piwo, nabiał) = **zagraniczna**. Fakt „produkowane w Polsce, polscy pracownicy" → do opisu, nie do statusu.
 

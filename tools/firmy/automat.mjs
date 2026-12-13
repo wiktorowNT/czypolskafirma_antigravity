@@ -38,8 +38,8 @@ import { stanLogowaniaGemini, zapytajGemini } from "./lib/gemini.mjs";
 import { bankierAkcjonariat, czyBladPolaczeniaMf, krsHistoriaWlascicieli, krsOdpisAktualny, mfPoNipach } from "./lib/rejestry.mjs";
 import { crbrBeneficjenci } from "./lib/crbr.mjs";
 import { PREMIA_DNI, TYPY_PRIORYTETOWE, firmyDoReweryfikacji, indeksFirm, kategorie as pobierzKategorie } from "./lib/supabase.mjs";
-import { czyNip, normalizujKrs, normalizujNip, podobienstwoNazw, slugify } from "./lib/tekst.mjs";
-import { normalizujKrajOdModelu } from "./lib/walidacja.mjs";
+import { czyNip, normalizujKrs, normalizujNip, slugify } from "./lib/tekst.mjs";
+import { normalizujKrajOdModelu, sprawdzNumer } from "./lib/walidacja.mjs";
 import { zlozRekord } from "./lib/rekord.mjs";
 import { SCHEMAT_KONTROLA, SCHEMAT_OPISY, SCHEMAT_SEED, SCHEMAT_SLEDZTWO, SCHEMAT_TOZSAMOSC, promptKontrola, promptOpisy, promptSeed, promptSledztwo, promptTozsamosc } from "./lib/prompty.mjs";
 
@@ -111,7 +111,15 @@ function zapiszPartie() {
 function dodajFirme(nazwa, dodatkowe = {}) {
   const n = String(nazwa || "").trim();
   if (!n) return;
-  if (partia.firmy.some((f) => f.nazwa.toLowerCase() === n.toLowerCase())) return;
+  const jest = partia.firmy.find((f) => f.nazwa.toLowerCase() === n.toLowerCase());
+  if (jest) {
+    // Ta sama marka drugi raz z innym numerem (np. odpowiedzi dwóch czatów wklejone razem):
+    // zapamiętujemy drugi numer, a krok NIP pokaże to jako konflikt.
+    const drugi = dodatkowe.nipPodany;
+    const pierwszy = jest.nipPodany || jest.tozsamosc?.nip;
+    if (drugi && pierwszy && drugi !== pierwszy && !(jest.nipyInne || []).includes(drugi)) jest.nipyInne = [...(jest.nipyInne || []), drugi];
+    return;
+  }
   partia.firmy.push({ nazwa: n, plik: slugify(n) || `firma-${partia.firmy.length + 1}`, tryb: partia.tryb, etapy: {}, ...dodatkowe });
 }
 
@@ -342,24 +350,18 @@ async function przetworzFirme(f) {
     async function zweryfikuj(x) {
       x.nip = normalizujNip(x.nip);
       x.krs = x.krs ? normalizujKrs(x.krs) : null;
-      const problemy = [];
-      if (!czyNip(x.nip)) {
-        problemy.push(`NIP ${x.nip || "(pusty)"} ma złą sumę kontrolną`);
-        return problemy;
+      // Reguły w lib/walidacja.mjs (sprawdzNumer): czerwone tylko twarde błędy numeru,
+      // różnice nazw to informacja.
+      const mf = czyNip(x.nip) ? mfZgory.get(x.nip) || (await mfPoNipach([x.nip], DZIS))[x.nip] : null;
+      if (mf) x.mf = mf;
+      const ocena = sprawdzNumer(x, mf, { nipyInne: f.nipyInne || [] });
+      if (mf && !mf.brak && !mf.blad) {
+        if (!x.krs && mf.krs) x.krs = mf.krs;
+        if (!x.nazwa_spolki) x.nazwa_spolki = mf.nazwa;
       }
-      const mf = mfZgory.get(x.nip) || (await mfPoNipach([x.nip], DZIS))[x.nip];
-      x.mf = mf;
-      if (!mf || mf.brak || mf.blad) {
-        problemy.push(`MF: ${mf?.blad || "NIP nie występuje w Białej Liście"}`);
-        return problemy;
-      }
-      if (mf.krs && x.krs && mf.krs !== x.krs) problemy.push(`KRS wg MF ${mf.krs} ≠ KRS wg modelu ${x.krs}`);
-      if (!x.krs && mf.krs) x.krs = mf.krs;
-      if (x.nazwa_spolki && podobienstwoNazw(mf.nazwa, x.nazwa_spolki) < 0.5) problemy.push(`nazwa wg MF "${mf.nazwa}" nie pasuje do "${x.nazwa_spolki}"`);
-      if (!x.nazwa_spolki) x.nazwa_spolki = mf.nazwa;
-      if (mf.dataWykreslenia) problemy.push(`MF: podmiot wykreślony ${mf.dataWykreslenia}`);
-      if (podobienstwoNazw(mf.nazwa, f.nazwa) < 0.3 && !x.zModelu) f.uwagiTozsamosci = `nazwa marki "${f.nazwa}" nie występuje w nazwie spółki "${mf.nazwa}" (może być OK dla spółki-matki)`;
-      return problemy;
+      x.info = ocena.info;
+      x.wykreslona = ocena.wykreslona;
+      return ocena.problemy;
     }
 
     let problemy = await zweryfikuj(t);
@@ -404,8 +406,8 @@ async function przetworzFirme(f) {
     zapiszPartie();
     log(`${f.nazwa}: KRS ${f.etapy.rejestr}; wspólników ${f.rejestr.wspolnicy?.length || 0}, historia ${f.historiaKrs?.historia?.length || 0} wpisów`);
   } else if (!f.rejestr) {
-    f.rejestr = { blad: "brak numeru KRS" };
-    f.etapy.rejestr = "brak KRS";
+    f.rejestr = { blad: f.tozsamosc?.bezNip ? "bez NIP-u (decyzja właściciela)" : "brak numeru KRS" };
+    f.etapy.rejestr = f.tozsamosc?.bezNip ? "bez NIP-u" : "brak KRS";
   }
   if (!f.gielda && !arg["bez-gieldy"] && f.tozsamosc?.notowana_gpw && f.tozsamosc?.ticker_bankier) {
     f.gielda = await bankierAkcjonariat(f.tozsamosc.ticker_bankier);

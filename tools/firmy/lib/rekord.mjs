@@ -1,7 +1,7 @@
 // Składa finalny rekord z etapów (tożsamość, rejestr, śledztwo, kontrola, opisy),
 // waliduje go i wylicza pewność. Używane przez automat.mjs i przeglad.mjs (po edycji/konsylium).
 import { normalizujKrs, normalizujNip, podobienstwoNazw, slugify, usunMyslniki } from "./tekst.mjs";
-import { obywatelstwaCrbr, ocenPewnosc, poziomZrodla, walidujRekord } from "./walidacja.mjs";
+import { bezNipu, obywatelstwaCrbr, ocenPewnosc, poziomZrodla, walidujRekord } from "./walidacja.mjs";
 
 // Data wpisu do KRS (DD.MM.RRRR) jako founded_at (RRRR-MM-DD). Wpisy sprzed 2004 roku to
 // zwykle masowe przerejestrowania z rejestru handlowego do KRS (2001–2003), nie data
@@ -97,7 +97,8 @@ export function zlozRekord(f, { kategorie, dzisiaj: DZIS }) {
   const kat = kategorie.find((k) => k.slug === (o.category_slug || f.kategoriaSeed)) || null;
   const brands = (o.brands || []).filter((b) => b?.name).map((b) => (b.domain ? { name: b.name, domain: String(b.domain).replace(/^https?:\/\//, "").replace(/\/.*$/, "") } : { name: b.name }));
   f.rekord = {
-    name: t.mf?.nazwa || t.nazwa_spolki || f.nazwa,
+    // Bez NIP-u: nazwą jest podmiot stojący za marką wg śledztwa (pierwsze ogniwo łańcucha).
+    name: bezNipu(t) ? (s.lancuch || []).find((x) => x?.podmiot)?.podmiot || f.nazwa : t.mf?.nazwa || t.nazwa_spolki || f.nazwa,
     display_name: nazwaMarki,
     slug: slugify(nazwaMarki),
     nip: t.nip || null,
@@ -112,7 +113,7 @@ export function zlozRekord(f, { kategorie, dzisiaj: DZIS }) {
     category_slug: kat?.slug || null,
     category_id: kat?.id || null,
     adres: t.mf?.adres || null,
-    siedziba_pl: true,
+    siedziba_pl: !bezNipu(t),
     vat_czynny: t.mf?.statusVat ? t.mf.statusVat === "Czynny" : null,
     founded_at: dataZalozeniaZKrs(rej?.dataRejestracji),
     ownership_type: s.typ_wlasciciela || null,

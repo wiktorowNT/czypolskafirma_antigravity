@@ -418,7 +418,7 @@
           <i class="nrb">2</i>
           <div class="tresc-etapu">
             <h2>Wklej listę</h2>
-            <p>Dowolny z tych zapisów, po jednej firmie w linii: <b>Marka | NIP</b>, <b>Marka | NIP | Nazwa spółki</b>, tabela skopiowana z czatu albo kolumny z arkusza. Nazwa spółki jest nieobowiązkowa, ale gdy ją podasz, panel sprawdzi też, czy zgadza się z Białą Listą.</p>
+            <p>Dowolny z tych zapisów, po jednej firmie w linii: <b>Marka | NIP</b>, <b>Marka | NIP | Nazwa spółki</b>, tabela skopiowana z czatu albo kolumny z arkusza. Nazwa spółki jest nieobowiązkowa; gdy różni się od Białej Listy, panel tylko o tym wspomni. Możesz wkleić odpowiedzi dwóch czatów jedna pod drugą: marki, dla których czaty podały różne numery, trafią do decyzji.</p>
             <textarea id="firmyTekst" placeholder="Nazwa marki | NIP | Nazwa spółki&#10;Nazwa marki | NIP&#10;(albo wklej tu całą tabelę z czatu)"></textarea>
             <div id="listaPodglad" style="margin-top:12px"></div>
           </div>
@@ -1061,7 +1061,16 @@ function rozpoznajListe(tekst) {
     const cyfry = String(kom[1] || "").replace(/\D/g, "");
     const nip = cyfry.length === 10 ? cyfry : null;
     const spolka = czysc(kom[2] || "");
-    if (wynik.some((x) => x.nazwa.toLowerCase() === nazwa.toLowerCase())) continue;
+    const jest = wynik.find((x) => x.nazwa.toLowerCase() === nazwa.toLowerCase());
+    if (jest) {
+      // Ta sama marka drugi raz (np. odpowiedzi dwóch czatów wklejone jedna pod drugą): inny
+      // poprawny numer zapamiętujemy, a krok NIP pokaże rozbieżność jako konflikt.
+      if (nip && czyNipPoprawny(nip) && nip !== jest.nip && !(jest.nipyInne || []).includes(nip)) {
+        if (!jest.poprawny) Object.assign(jest, { nip, spolka: /^https?:\/\//i.test(spolka) ? "" : spolka, poprawny: true, zlyNumer: false });
+        else jest.nipyInne = [...(jest.nipyInne || []), nip];
+      }
+      continue;
+    }
     wynik.push({ nazwa, nip, spolka: /^https?:\/\//i.test(spolka) ? "" : spolka, poprawny: nip ? czyNipPoprawny(nip) : false, zlyNumer: !!kom[1] && !/^brak$/i.test(String(kom[1]).trim()) && !nip });
   }
   return wynik;
@@ -1084,7 +1093,7 @@ function szacunek() {
   const zlaSuma = lista.filter((x) => x.nip && !x.poprawny).length;
   const bez = lista.length - zNip - zlaSuma;
   $("#listaPodglad").innerHTML = lista.length
-    ? `<table><tr><th>Marka</th><th>NIP</th><th>Spółka (z czatu)</th><th></th></tr>${lista.map((x) => `<tr><td><b>${esc(x.nazwa)}</b></td><td>${esc(x.nip || "—")}</td><td style="font-size:13px">${esc(x.spolka || "")}</td><td>${x.poprawny ? '<span class="plakietka p-ok">numer poprawny</span>' : x.nip ? '<span class="plakietka p-zle">zła suma kontrolna</span>' : '<span class="plakietka p-uwaga">bez numeru</span>'}</td></tr>`).join("")}</table>`
+    ? `<table><tr><th>Marka</th><th>NIP</th><th>Spółka (z czatu)</th><th></th></tr>${lista.map((x) => `<tr><td><b>${esc(x.nazwa)}</b></td><td>${esc(x.nip || "—")}</td><td style="font-size:13px">${esc(x.spolka || "")}</td><td>${x.nipyInne?.length ? `<span class="plakietka p-zle">czaty podały różne numery</span><br><span style="font-size:12.5px;color:var(--slaby)">też: ${esc(x.nipyInne.join(", "))}</span>` : x.poprawny ? '<span class="plakietka p-ok">numer poprawny</span>' : x.nip ? '<span class="plakietka p-zle">zła suma kontrolna</span>' : '<span class="plakietka p-uwaga">bez numeru</span>'}</td></tr>`).join("")}</table>`
     : "";
   $("#nowaSzacunek").className = lista.length ? "" : "pusto";
   $("#nowaSzacunek").innerHTML = lista.length
@@ -1107,7 +1116,7 @@ $("#btnUtworz").onclick = async () => {
   $("#btnUtworz").disabled = true;
   const j = await wyslij("/api/panel/uruchom", {
     partia: $("#nazwaPartii").value.trim() || dzisiajTekst(),
-    firmy: lista.map((x) => [x.nazwa, x.poprawny ? x.nip : "", x.poprawny ? x.spolka : ""].join(" | ").replace(/( \| )+$/, "")).join("\n"),
+    firmy: lista.flatMap((x) => [[x.nazwa, x.poprawny ? x.nip : "", x.poprawny ? x.spolka : ""].join(" | ").replace(/( \| )+$/, ""), ...(x.nipyInne || []).map((n) => `${x.nazwa} | ${n}`)]).join("\n"),
     reweryfikacja: $("#optReweryfikacja").checked,
     reczna: true,
   });
@@ -1230,29 +1239,60 @@ async function ekranNip() {
   if (j.blad) { $("#nipTabela").innerHTML = `<span class="pusto">${esc(j.blad)}</span>`; return; }
   if (j.przygotowanie) { $("#nipTabela").innerHTML = '<span class="pusto">Program dopiero sprawdza numery w rejestrach. Wróć tu za chwilę albo zajrzyj do kroku 3 „Rejestry”.</span>'; $("#nipPodsumowanie").textContent = ""; return; }
   $("#nipPodtytul").textContent = `Partia ${j.nazwa}. Krok 2: przy każdej firmie potwierdź numer, wymień go albo pomiń firmę.`;
-  const wiersze = j.firmy.map((f, i) => {
+  const wiersz = (f, i) => {
     const plakietka = f.pomin ? `<span class="plakietka">pominięta</span>`
       : f.wynik === "ok" ? `<span class="plakietka p-ok">zgadza się</span>`
       : f.wynik === "uwaga" ? `<span class="plakietka p-uwaga">do sprawdzenia</span>`
       : f.wynik === "czeka" ? `<span class="plakietka p-uwaga">nowy numer, kliknij „Sprawdź w Białej Liście”</span>`
       : f.wynik === "brak" ? `<span class="plakietka p-zle">brak numeru</span>`
+      : f.wynik === "wykreslona" ? `<span class="plakietka p-zle">spółka wykreślona</span>`
+      : f.wynik === "beznip" ? `<span class="plakietka p-ok">bez NIP-u, idzie dalej</span>`
       : `<span class="plakietka p-zle">nie zgadza się</span>`;
-    // Domyślny wybór: dobre idą dalej, złe i puste czekają na numer z czatu.
-    const domyslnie = f.pomin ? "pomin" : ["ok", "uwaga", "czeka"].includes(f.wynik) ? "dalej" : "szukaj";
+    // Domyślny wybór: dobre idą dalej, złe, puste i wykreślone czekają na decyzję.
+    const domyslnie = f.pomin ? "pomin" : f.wynik === "beznip" ? "beznip" : ["ok", "uwaga", "czeka"].includes(f.wynik) ? "dalej" : "szukaj";
     const opcja = (w, tekst) => `<option value="${w}" ${domyslnie === w ? "selected" : ""}>${tekst}</option>`;
     const male = (t, kolor) => `<br><span style="font-size:12.5px;color:var(--${kolor || "slaby"})">${t}</span>`;
+    // Spółka wykreślona: marka upadła albo działa pod nową spółką. Dwa przyciski ustawiają wybór obok.
+    // Brak numeru albo spółka wykreślona: przyciski ustawiają wybór obok (zapis przy „Sprawdź” / „Dalej”).
+    const przycisk = (na, tekst) => `<button type="button" data-nip-ustaw="${i}" data-na="${na}" style="font-size:12.5px;padding:4px 8px">${tekst}</button>`;
+    const przyciskiWykreslonej = ["wykreslona", "brak"].includes(f.wynik) && !f.pomin
+      ? `<div class="rzad" style="gap:6px;margin-top:6px">${f.wynik === "wykreslona" ? przycisk("pomin", "Usuń z partii") + przycisk("szukaj", "Szukaj nowego NIP-u") : ""}${przycisk("beznip", "Bez NIP-u, idzie dalej")}</div>` : "";
     return `<tr style="${f.pomin ? "opacity:.55" : ""}">
-      <td><b>${esc(f.nazwa)}</b>${f.wBazie ? male(`jest już w bazie: ${esc(f.wBazie.kraj || "")} · ${esc(f.wBazie.wlasciciel || "")}`) : ""}</td>
+      <td><b>${esc(f.nazwa)}</b>${f.wBazie ? male(`ta marka jest już w bazie: ${esc(f.wBazie.kraj || "")} · ${esc(f.wBazie.wlasciciel || "")}`, "bursztyn") : ""}</td>
       <td><input type="text" class="nip" data-nip-pole="${i}" value="${esc(f.nip)}" placeholder="wpisz NIP"></td>
-      <td>${f.spolka ? `${esc(f.spolka)}${male(`Biała Lista${f.vat ? " · VAT: " + esc(f.vat) : ""}${f.krs ? " · KRS " + esc(f.krs) : ""}`)}` : '<span class="pusto">—</span>'}${f.spolkaPodana ? male(`czat podał: ${esc(f.spolkaPodana)}`) : ""}</td>
-      <td>${plakietka}${f.blad ? male(esc(f.blad), "czerwony") : ""}${f.powod && !f.pomin ? male(esc(f.powod)) : ""}${f.tenSamNipCo?.length && !f.pomin ? male(`ta sama spółka co: ${esc(f.tenSamNipCo.join(", "))}; w bazie będą osobnymi markami`) : ""}</td>
+      <td>${f.spolka ? `${esc(f.spolka)}${male(`Biała Lista${f.vat ? " · VAT: " + esc(f.vat) : ""}${f.krs ? " · KRS " + esc(f.krs) : ""}`)}` : '<span class="pusto">—</span>'}${f.spolkaWBazie?.length ? male(`✓ ta spółka jest już w bazie przy: ${esc(f.spolkaWBazie.join(", "))}`, "zielony") : ""}</td>
+      <td>${plakietka}${f.blad ? male(esc(f.blad), "czerwony") : ""}${f.powod && !f.pomin ? male(esc(f.powod)) : ""}${(f.info || []).map((t) => male(esc(t))).join("")}${f.tenSamNipCo?.length && !f.pomin ? male(`ta sama spółka co: ${esc(f.tenSamNipCo.join(", "))}; w bazie będą osobnymi markami`) : ""}${przyciskiWykreslonej}</td>
       <td><select class="decyzja-nip" data-nip-decyzja="${i}" data-wynik="${f.wynik}">
-        ${opcja("dalej", "Numer dobry, idzie dalej")}${opcja("szukaj", "Numer do wymiany")}${opcja("pomin", "Pomiń firmę")}
+        ${opcja("dalej", "Numer dobry, idzie dalej")}${opcja("szukaj", "Numer do wymiany")}${opcja("beznip", "Bez NIP-u, idzie dalej")}${opcja("pomin", "Pomiń firmę")}
       </select></td>
     </tr>`;
-  }).join("");
-  $("#nipTabela").innerHTML = `<table><tr><th>Marka</th><th>NIP</th><th>Spółka wg rejestru</th><th>Wynik sprawdzenia</th><th style="width:200px">Co dalej</th></tr>${wiersze}</table>
-    <p class="uwagi">„Numer dobry” przy czerwonej firmie znaczy: akceptuję ten numer mimo ostrzeżenia. „Numer do wymiany”: wpisz nowy numer w tabeli albo weź go z czatu (niżej).</p>`;
+  };
+  // Grupy: najpierw to, co wymaga decyzji, potem spółki wykreślone, na końcu zwinięte zgodne numery.
+  const grupa = (f) => f.pomin ? "pominiete" : ["zle", "brak", "czeka"].includes(f.wynik) ? "decyzja" : f.wynik === "wykreslona" ? "wykreslone" : f.wynik === "beznip" ? "beznip" : f.wynik === "uwaga" ? "uwaga" : "ok";
+  const wGrupie = (g) => j.firmy.map((f, i) => [f, i]).filter(([f]) => grupa(f) === g);
+  const naglowek = `<tr><th>Marka</th><th>NIP</th><th>Spółka wg rejestru</th><th>Wynik sprawdzenia</th><th style="width:200px">Co dalej</th></tr>`;
+  const tabela = (pozycje) => `<table>${naglowek}${pozycje.map(([f, i]) => wiersz(f, i)).join("")}</table>`;
+  const decyzja = wGrupie("decyzja"), wykreslone = wGrupie("wykreslone"), beznip = wGrupie("beznip"), uwaga = wGrupie("uwaga"), ok = wGrupie("ok"), pominiete = wGrupie("pominiete");
+  const sekcja = (tytul, opis, pozycje) => pozycje.length ? `<h3 style="margin:18px 0 4px">${tytul} (${pozycje.length})</h3>${opis ? `<p class="uwagi" style="margin:0 0 8px">${opis}</p>` : ""}${tabela(pozycje)}` : "";
+  $("#nipTabela").innerHTML =
+    (!decyzja.length && !wykreslone.length ? `<div class="pasmo">Nic nie wymaga decyzji: wszystkie numery zgadzają się z rejestrami.</div>` : "") +
+    sekcja("Do decyzji", "Numer jest błędny albo go brakuje. Wpisz nowy numer, weź go z czatu (niżej), przepuść firmę bez NIP-u (marka zagraniczna, franczyza) albo ją pomiń.", decyzja) +
+    sekcja("Spółka wykreślona z rejestru", "Marka upadła albo działa dziś pod inną spółką. Usuń ją z partii albo poszukaj nowego numeru.", wykreslone) +
+    sekcja("Bez NIP-u", "Marka bez polskiej spółki albo polska spółka to tylko franczyzobiorca, dystrybutor czy magazyn. Idą do czatów bez polskich rejestrów; właściciela marki śledztwo ustali ze źródeł globalnych.", beznip) +
+    sekcja("Do sprawdzenia", "Numer zaakceptowany wcześniej albo oddział zagranicznej spółki. Idą dalej, chyba że zmienisz wybór.", uwaga) +
+    (ok.length ? `<details style="margin-top:18px"${decyzja.length || wykreslone.length ? "" : " open"}><summary style="cursor:pointer"><b>Zgodne z rejestrami (${ok.length})</b>: idą dalej <button type="button" id="btnZgodneDalej" style="font-size:12.5px;padding:3px 8px;margin-left:8px">Przepuść wszystkie zgodne</button></summary>${tabela(ok)}</details>` : "") +
+    (pominiete.length ? `<details style="margin-top:12px"><summary style="cursor:pointer">Pominięte (${pominiete.length})</summary>${tabela(pominiete)}</details>` : "") +
+    `<p class="uwagi">„Numer dobry” przy czerwonej firmie znaczy: akceptuję ten numer mimo ostrzeżenia. „Numer do wymiany”: wpisz nowy numer w tabeli albo weź go z czatu (niżej). Szare dopiski (np. inna nazwa spółki podana przez czat) to tylko informacja.</p>`;
+  $("#nipTabela").querySelectorAll("[data-nip-ustaw]").forEach((b) => b.addEventListener("click", () => {
+    const sel = document.querySelector(`[data-nip-decyzja="${b.dataset.nipUstaw}"]`);
+    sel.value = b.dataset.na;
+    sel.dispatchEvent(new Event("change"));
+  }));
+  $("#btnZgodneDalej")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    for (const [, i] of ok) { const sel = document.querySelector(`[data-nip-decyzja="${i}"]`); if (sel) sel.value = "dalej"; }
+    podsumowanieNip();
+  });
   $("#nipTabela").dataset.firmy = JSON.stringify(j.firmy.map((f) => ({ nazwa: f.nazwa, nip: f.nip })));
   $("#nipTabela").querySelectorAll("select, input").forEach((el) => { el.addEventListener("input", podsumowanieNip); el.addEventListener("change", podsumowanieNip); });
   podsumowanieNip();
@@ -1276,7 +1316,7 @@ function podsumowanieNip() {
   const niesprawdzony = (i) => document.querySelector(`[data-nip-decyzja="${i}"]`)?.dataset.wynik === "czeka";
   const doSprawdzenia = z.filter((x, i) => x.decyzja !== "pomin" && (wpisany(x, i) || niesprawdzony(i))).length;
   const czekaNaNumer = z.filter((x, i) => x.decyzja === "szukaj" && !wpisany(x, i) && !niesprawdzony(i)).length;
-  const dalej = z.filter((x) => x.decyzja === "dalej").length;
+  const dalej = z.filter((x) => x.decyzja === "dalej" || x.decyzja === "beznip").length;
   const pomin = z.filter((x) => x.decyzja === "pomin").length;
   const czesci = [`<b style="color:var(--tekst)">${dalej} idzie dalej</b>`];
   if (doSprawdzenia) czesci.push(`<span style="color:var(--bursztyn)">${doSprawdzenia} nowych numerów do sprawdzenia</span>`);
@@ -1328,7 +1368,7 @@ $("#btnAutomatClaude").onclick = async () => {
   const z = await wyslij("/api/panel/nip", { partia: STAN.partia, zmiany: zmianyNip() });
   if (z.blad) return alert(z.blad);
   if (z.doSprawdzenia) return alert("Część firm czeka na ponowne sprawdzenie. Kliknij najpierw „Sprawdź ponownie”.");
-  const ile = zmianyNip().filter((x) => x.decyzja === "dalej").length;
+  const ile = zmianyNip().filter((x) => x.decyzja === "dalej" || x.decyzja === "beznip").length;
   if (!confirm(`UWAGA, KOSZT: automat Claude zrobi śledztwo dla ${ile} firm, każda osobno z wyszukiwaniem w internecie. To kilkaset tysięcy do ponad miliona tokenów na firmę z limitu subskrypcji Claude.
 
 Tańsza droga: „Sprawdzaj dalej: rejestry i czaty”.

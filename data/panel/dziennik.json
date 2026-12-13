@@ -181,6 +181,34 @@
       "tekst": "Hosting tymczasowo na Cloudflare (do ok. 13.12, potem powrót na Vercel). Publikacja jak dotąd: scalenie develop → main uruchamia GitHub Action „Wdrożenie na Cloudflare” (main + gałąź cloudflare → build → czypolskafirma.pl). Dodatkowo codzienny build ok. północy, żeby wpisy z datą w przyszłości i nowe firmy pojawiały się same. Kod Cloudflare tylko na gałęzi cloudflare, main zostaje pod Vercel. Szczegóły: docs/DEVELOPMENT_WORKFLOW.md, sekcja 6.",
       "proces": null,
       "autor": "Claude"
+    },
+    {
+      "id": "2026-11-13-komentarze-grok",
+      "data": "2026-11-13",
+      "tekst": "Komentarze na X: wątki szuka i komentarze pisze Grok (wariant B w docs/social/prompt-grok.md), z dołączoną listą firm docs/social/lista-firm-dla-groka.txt jako jedynym źródłem werdyktów. Powód: w teście bez listy Grok uznał zagraniczny Wawel za polski. Claude sprawdza tylko komentarze NIEZWERYFIKOWANE i rozbieżności. Przegląd X przez Claude w Chrome odpuszczony (wolny i drogi w tokenach); pora: środek dnia i wieczór.",
+      "proces": "komentarze",
+      "autor": "Claude"
+    },
+    {
+      "id": "2026-12-08-krok-nip",
+      "data": "2026-12-08",
+      "tekst": "Krok 2 (sprawdzenie NIP-ów) przebudowany. Na czerwono tylko twarde błędy numeru: zła suma, brak w Białej Liście, inny NIP w KRS, różne numery od dwóch czatów. Usunięte żółte „nazwa marki nie występuje w nazwie spółki” (w dawnych partiach 95% takich firm trafiło do bazy bez zmian), a inna nazwa spółki podana przez czat to już tylko informacja. Spółki wykreślone mają osobną grupę z przyciskami „Usuń z partii” / „Szukaj nowego NIP-u”, zgodne numery są zwinięte. Nowa zielona plakietka „ta spółka jest już w bazie przy…”, a „ta marka jest już w bazie” wyłapuje duplikaty. Przeliczanie zapisanej partii: tools/firmy/przelicz-nip.mjs.",
+      "proces": "firmy",
+      "autor": "Claude"
+    },
+    {
+      "id": "2026-12-08-bez-nip",
+      "data": "2026-12-08",
+      "tekst": "Firmy można dodawać bez NIP-u: w kroku 2 nowa decyzja „Bez NIP-u, idzie dalej” dla marek bez polskiej spółki (np. Shein) i franczyz (Tim Hortons, Five Guys), gdzie polska spółka i tak nie decyduje o werdykcie (reguła B3). Takie firmy idą do czatów z poleceniem szukania właściciela marki w źródłach globalnych, w przeglądzie mają uwagę zamiast konfliktu, w bazie pusty NIP i KRS. Przy markach polskich NIP zostaje wymagany (KRS i CRBR to najmocniejsze dowody).",
+      "proces": "firmy",
+      "autor": "Claude"
+    },
+    {
+      "id": "2026-12-13-potwierdzenie-konfliktu",
+      "data": "2026-12-13",
+      "tekst": "Przegląd partii (krok 6): firmę z konfliktem zatwierdzasz teraz przyciskiem „Tak, zatwierdź mimo konfliktu” na samej karcie, a nie w okienku przeglądarki, które przeglądarka mogła po cichu blokować. Konflikty o braku kraju znikają, gdy kraj jest już wpisany.",
+      "proces": "firmy",
+      "autor": "Claude"
     }
   ]
 }
