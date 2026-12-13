@@ -61,3 +61,5 @@
 - [ ] Cyberpunk 2077 |  | # PR #92 (tresc/2026-11-23-100)
 - [ ] Wiedźmin |  | # PR #92 (tresc/2026-11-23-100)
 - [ ] Holcim |  | # PR #92 (tresc/2026-11-23-100)
+- [ ] Serenada | 5380002604 | # paczka 2026-12-09 (spomlek-przejmuje-mleczarnie-w-lapach)
+- [ ] MR.DIY |  | # PR #93 (tresc/2026-11-25-101)

@@ -142,3 +142,18 @@ z 2026-11-23, pozycje trzeba scalić, a nie powielać.
 - [ ] Kto jest właścicielem Vinted: aplikacja, z której Polacy sprzedają używane ubrania
 - [ ] Kto jest właścicielem Pyszne.pl i Glovo: dowóz jedzenia pod dwoma zagranicznymi szyldami
 - [ ] Kto jest właścicielem Temu i Shein: dwie platformy, które zmieniły zakupy w Polsce
+## Dopisane 2026-12-09 (po odhaczeniu tematów z 2026-09-27 … 2026-10-19)
+
+Tematy wzięte z kategorii żywej strony (`czypolskafirma.pl/kategorie`), tak żeby nie
+powtarzały zestawień już opisanych.
+
+- [ ] Kto jest właścicielem sieci stacji paliw w Polsce: Orlen, Shell, BP, Circle K i Amic
+- [ ] Kto jest właścicielem Castoramy, Leroy Merlin i OBI: markety budowlane w polskich miastach
+- [ ] Kto jest właścicielem aplikacji do zamawiania jedzenia: Pyszne.pl, Glovo, Bolt Food i Uber Eats
+- [ ] Kto jest właścicielem sieci kin w Polsce: Cinema City, Multikino i Helios
+- [ ] Energia i ciepło: czyj kapitał stoi za firmami, które wystawiają rachunek za prąd
+- [ ] Kto jest właścicielem marek mięsnych i wędliniarskich z lady w sklepie
+- [ ] Kto jest właścicielem marek karmy dla psów i kotów sprzedawanych w Polsce
+- [ ] Kto jest właścicielem marek pieczywa i mąki: młyny, piekarnie i grupy za nimi
+- [ ] Kto jest właścicielem Decathlonu, Martes Sport i 4F: sklepy i marki sportowe
+- [ ] Dom i ogród: najmniejsza kategoria w bazie i właściciele marek narzędzi oraz wyposażenia
