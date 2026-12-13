@@ -230,6 +230,13 @@
       "tekst": "Produkcja zostaje na Cloudflare na stałe: projekt ma być darmowy, a ruch (813 tys. żądań w 30 dni i rośnie) przekracza darmowy limit Vercela (1 mln na 30 dni), więc po przepięciu Vercel zablokowałby się po 2–3 tygodniach. Vercel znów buduje podgląd develop, więc „Opublikuj” działa jak dawniej. Po scaleniu do main stronę wdraża GitHub Action „Wdrożenie na Cloudflare”. Ewentualne kroki powrotu: docs/DEVELOPMENT_WORKFLOW.md, sekcja 6.",
       "proces": "publikacja",
       "autor": "Claude"
+    },
+    {
+      "id": "2026-12-14-wdrozenia-cloudflare-dzialaja",
+      "data": "2026-12-14",
+      "tekst": "Od 13.11 strona na Cloudflare się nie aktualizowała: workflow „Wdrożenie na Cloudflare” był tylko na develop, a w GitHubie brakowało sekretów. Teraz workflow jest na main, sekrety są ustawione (GitHub: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY; Worker: DISCORD_WEBHOOK_URL z nowym webhookiem), a pierwsze wdrożenie przeszło. Wróciło 8 wpisów z 404, nowe firmy i formularz „Zgłoś firmę”. Publikacja działa: scalenie do main wdraża stronę w ok. 10 minut, w nocy jest też automatyczna przebudowa.",
+      "proces": "publikacja",
+      "autor": "Claude"
     }
   ]
 }
