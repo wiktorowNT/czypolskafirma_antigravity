@@ -69,6 +69,9 @@ Wpis blogowy „Kto jest właścicielem X" łapie ten ruch 20× skuteczniej niż
   - pominięty 2026-11-23: paczka z 2026-09-09 opisała branżę meblową na tych samych markach
     (Black Red White, Agnella, Profim, Bydgoskie Meble, Fameg). Do decyzji właściciela, czy temat
     zostaje w kolejce w innym ujęciu, czy wypada
+  - pominięty 2026-12-11: powtórzyłby paczkę z 2026-09-09 o tym, co się dzieje z polską
+    marką po przejęciu, opowiedzianą na branży meblowej. Do decyzji właściciela, czy
+    temat wraca w innym ujęciu
 - [x] Ubezpieczenia w Polsce: jedenaście marek z bazy i kraje ich kapitału (2026-09-29)
 - [x] Sieci gastronomiczne z galerii handlowych: kto zarabia na jedzeniu na mieście (2026-09-30)
 - [x] Elektronika i AGD z gazetek promocyjnych: właściciele najczęściej kupowanych marek (2026-10-06)
@@ -157,3 +160,20 @@ powtarzały zestawień już opisanych.
 - [ ] Kto jest właścicielem marek pieczywa i mąki: młyny, piekarnie i grupy za nimi
 - [ ] Kto jest właścicielem Decathlonu, Martes Sport i 4F: sklepy i marki sportowe
 - [ ] Dom i ogród: najmniejsza kategoria w bazie i właściciele marek narzędzi oraz wyposażenia
+## Dopisane 2026-12-11
+
+Poprzednie sekcje zostały wyczerpane: wszystkie nieodhaczone pozycje albo doczekały się
+paczki między 27.09 a 19.10.2026 (odhaczone wyżej według listy tytułów z wiadomości
+uruchomieniowej), albo są wstrzymane (Żabka, GPW), albo powtarzałyby temat już opisany
+(meble). Dlatego dzisiejszy wpis jest pierwszym z nowej listy.
+
+- [x] Kto jest właścicielem kin w Polsce: Helios, Multikino i Cinema City (2026-12-11)
+- [ ] Kto jest właścicielem marek wędlin i mięsa z polskiej lady
+- [ ] Kto jest właścicielem aplikacji, w których zamawiamy jedzenie
+- [ ] Kto jest właścicielem sieci stacji paliw w Polsce
+- [ ] Kto jest właścicielem marek karmy dla psów i kotów
+- [ ] Kto jest właścicielem marek kawy i herbaty z polskiej półki
+- [ ] Kto jest właścicielem producentów słodyczy sprzedawanych w Polsce
+- [ ] Kto jest właścicielem marek mrożonek i dań gotowych
+- [ ] Kto jest właścicielem sklepów sportowych w Polsce
+- [ ] Kto jest właścicielem sklepów zoologicznych i ogrodniczych

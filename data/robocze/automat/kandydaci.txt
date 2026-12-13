@@ -63,3 +63,5 @@
 - [ ] Holcim |  | # PR #92 (tresc/2026-11-23-100)
 - [ ] Serenada | 5380002604 | # paczka 2026-12-09 (spomlek-przejmuje-mleczarnie-w-lapach)
 - [ ] MR.DIY |  | # PR #93 (tresc/2026-11-25-101)
+- [ ] Czas na Herbatę |  | # PR #94 (tresc/2026-11-27-102)
+- [ ] theprotocol.it |  | # PR #94 (tresc/2026-11-27-102)

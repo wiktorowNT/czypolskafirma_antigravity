@@ -1,0 +1,20 @@
+{
+  "slug": "kto-jest-wlascicielem-kin-w-polsce",
+  "tytul": "Kto jest właścicielem kin w Polsce",
+  "akcent": "kin w Polsce",
+  "podtytul": "Trzy sieci multipleksów, trzy różne piramidy właścicielskie",
+  "staty": [
+    {
+      "wartosc": "52 kina",
+      "opis": "Helios, kapitał polski"
+    },
+    {
+      "wartosc": "38 kin",
+      "opis": "Multikino, grupa Vue"
+    },
+    {
+      "wartosc": "36 kin",
+      "opis": "Cinema City w 22 miastach"
+    }
+  ]
+}
