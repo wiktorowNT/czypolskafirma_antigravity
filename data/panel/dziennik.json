@@ -223,6 +223,13 @@
       "tekst": "Cały panel projektu bez okienek przeglądarki: komunikaty pokazują się w prawym górnym rogu strony (błędy zostają, aż je zamkniesz), a pytania typu „na pewno?” mają tam przyciski „Tak” i „Anuluj” (Esc = Anuluj).",
       "proces": null,
       "autor": "Claude"
+    },
+    {
+      "id": "2026-12-13-vercel-odblokowany",
+      "data": "2026-12-13",
+      "tekst": "Vercel znów wdraża (odnowiony limit): podgląd develop działa, a „Opublikuj” zachowuje się jak dawniej. Strona czypolskafirma.pl nadal stoi na Cloudflare, dopóki właściciel nie przepnie domeny na Vercel. Do tego czasu po scaleniu do main wdraża GitHub Action „Wdrożenie na Cloudflare”. Po przepięciu workflow zostanie usunięty. Kroki: docs/DEVELOPMENT_WORKFLOW.md, sekcja 6.",
+      "proces": "publikacja",
+      "autor": "Claude"
     }
   ]
 }

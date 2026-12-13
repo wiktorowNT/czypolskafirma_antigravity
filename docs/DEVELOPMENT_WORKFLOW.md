@@ -54,7 +54,8 @@ npm run test:watch  # tryb obserwacji podczas pracy
 ### 6. Hosting tymczasowy: Cloudflare (XI–XII 2026)
 12.11.2026 Vercel wyłączył wdrożenia po wyczerpaniu limitu (402 `DEPLOYMENT_DISABLED`).
 Produkcja stoi tymczasowo na Cloudflare Workers (darmowy plan, 10 ms procesora na żądanie).
-Plan: **powrót na Vercel ok. 13.12.2026**, kiedy odnowi się limit.
+13.12.2026 limit się odnowił i Vercel znów wdraża. Powrót jest w toku, lista kroków
+i ich stan są na końcu tego rozdziału.
 
 **Jak to jest złożone**
 - `main` i `develop` zostają czystym Next.js pod Vercel. Kod Cloudflare (vinext,
@@ -81,14 +82,33 @@ Plan: **powrót na Vercel ok. 13.12.2026**, kiedy odnowi się limit.
   `node tools/cloudflare/build.mjs --deploy`. Lokalny Node 22.14 jest za stary
   (`cloudflare.config.ts` wymaga 22.18+): trzeba nowszego Node.
 
-**Powrót na Vercel**
-1. Upewnić się, że limit Vercela się odnowił i projekt jest jedynym dużym na koncie.
-2. W Vercelu przywrócić domenę `czypolskafirma.pl` (i `www`), a w DNS ustawić rekordy Vercela
-   zamiast Workera; w Cloudflare zdjąć domenę z Workera `czypolskafirma`.
-3. Usunąć `.github/workflows/wdrozenie-cloudflare.yml` (na `develop`, potem `main`).
-4. Gałąź `cloudflare` zostawić jako archiwum albo usunąć. Na `main` niczego nie trzeba
-   cofać — statystyki Vercela i ISR są tam nadal.
-5. Zaktualizować ten rozdział, `CLAUDE.md` i dziennik w panelu.
+**Powrót na Vercel (w toku od 13.12.2026)**
+
+Stan na 13.12.2026: Vercel znów wdraża. Podgląd `develop` zbudował się 13.12 o 1:17
+(pierwsze udane wdrożenie od 11.11). Ostatnie wdrożenie produkcyjne na Vercelu jest
+z commita `1ccad726`, czyli z aktualnego `main`, więc po przepięciu domeny Vercel od razu
+pokaże bieżącą wersję strony.
+
+Kolejność jest ważna: workflow Cloudflare zostaje, **dopóki domena nie odpowiada z Vercela**.
+Inaczej publikacja (scalenie do `main`) przez jakiś czas nie aktualizowałaby `czypolskafirma.pl`.
+
+1. ✅ Limit Vercela odnowiony (13.12.2026). Właściciel: w Vercel → Usage sprawdzić, czy
+   projekt jest jedynym dużym na koncie.
+2. ⬜ Właściciel: Vercel → projekt → Settings → Domains: dodać `czypolskafirma.pl` i `www`.
+   W DNS ustawić rekordy, które poda Vercel, zamiast Workera. W Cloudflare (Workers →
+   `czypolskafirma` → Settings → Domains & Routes) zdjąć domenę z Workera.
+3. ⬜ Sprawdzić przepięcie: `curl -sI https://czypolskafirma.pl` ma pokazać `server: Vercel`
+   i nagłówek `x-vercel-id` (na Cloudflare jest `server: cloudflare`).
+4. ⬜ Dopiero wtedy usunąć `.github/workflows/wdrozenie-cloudflare.yml` (na `develop`,
+   potem scalenie do `main`). Sekrety `CLOUDFLARE_*` w GitHubie można potem usunąć.
+5. ⬜ Gałąź `cloudflare` zostaje jako archiwum. Na `main` niczego nie trzeba cofać:
+   statystyki Vercela i ISR są tam nadal.
+6. ⬜ Zrobić przypomnienie „Po powrocie na Vercel” z Centrum projektu (8 wpisów z 404,
+   paczki treści), zamienić ten rozdział na krótką notatkę historyczną, zaktualizować
+   ramkę w `CLAUDE.md` i notatkę w PROCESY (publikacja).
+
+Na przyszłość: limit wyczerpał się 12.11. Raz w miesiącu warto zajrzeć do Vercel → Usage,
+żeby zauważyć zbliżanie się do limitu, zanim Vercel zablokuje wdrożenia.
 
 ## Zasady dla AI
 - **ZAKAZ** bezpośrednich zmian na `main`.
