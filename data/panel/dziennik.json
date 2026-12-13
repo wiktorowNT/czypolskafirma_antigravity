@@ -225,9 +225,9 @@
       "autor": "Claude"
     },
     {
-      "id": "2026-12-13-vercel-odblokowany",
+      "id": "2026-12-13-zostajemy-na-cloudflare",
       "data": "2026-12-13",
-      "tekst": "Vercel znów wdraża (odnowiony limit): podgląd develop działa, a „Opublikuj” zachowuje się jak dawniej. Strona czypolskafirma.pl nadal stoi na Cloudflare, dopóki właściciel nie przepnie domeny na Vercel. Do tego czasu po scaleniu do main wdraża GitHub Action „Wdrożenie na Cloudflare”. Po przepięciu workflow zostanie usunięty. Kroki: docs/DEVELOPMENT_WORKFLOW.md, sekcja 6.",
+      "tekst": "Produkcja zostaje na Cloudflare na stałe: projekt ma być darmowy, a ruch (813 tys. żądań w 30 dni i rośnie) przekracza darmowy limit Vercela (1 mln na 30 dni), więc po przepięciu Vercel zablokowałby się po 2–3 tygodniach. Vercel znów buduje podgląd develop, więc „Opublikuj” działa jak dawniej. Po scaleniu do main stronę wdraża GitHub Action „Wdrożenie na Cloudflare”. Ewentualne kroki powrotu: docs/DEVELOPMENT_WORKFLOW.md, sekcja 6.",
       "proces": "publikacja",
       "autor": "Claude"
     }

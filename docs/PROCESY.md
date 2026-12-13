@@ -177,11 +177,10 @@ Nie kompresuj i nie zmniejszaj plików w `public/logos/`: jakość ponad wagę.
 3. Kliknij **„Opublikuj”** w Panelu projektu (Firmy → Logotypy, na dole): wypuszcza firmy zapisane w kroku 7 i robi merge `develop` → `main`. Albo poproś Claude'a wprost: „zmerguj develop do main” (wtedy firmy z kroku 7 dalej czekają na przycisk). Przycisk działa tylko, gdy build podglądu na Vercelu przeszedł.
 4. Po 1–2 minutach sprawdź https://czypolskafirma.pl
 
-> **Do przepięcia domeny na Vercel (hosting na Cloudflare):** od 13.12.2026 podgląd Vercela
-> znów działa, więc „Opublikuj” zachowuje się jak dawniej. Dopóki domena stoi na Cloudflare,
-> po scaleniu stronę buduje i wdraża GitHub Action „Wdrożenie na Cloudflare” (ok. 10 minut;
-> GitHub → Actions), a w kroku 4 zajrzyj na stronę po ok. 10 minutach. Kroki przepięcia:
-> docs/DEVELOPMENT_WORKFLOW.md, sekcja 6.
+> **Produkcja stoi na Cloudflare (decyzja 13.12.2026, za darmo):** podgląd Vercela znów
+> działa (od 13.12), więc „Opublikuj” zachowuje się jak dawniej. Po scaleniu stronę buduje
+> i wdraża GitHub Action „Wdrożenie na Cloudflare” (ok. 10 minut; GitHub → Actions), więc
+> w kroku 4 zajrzyj na stronę po ok. 10 minutach. Szczegóły: docs/DEVELOPMENT_WORKFLOW.md, sekcja 6.
 
 `main` to produkcja. Nikt poza Tobą nie merguje na `main` bez Twojej wyraźnej prośby.
 

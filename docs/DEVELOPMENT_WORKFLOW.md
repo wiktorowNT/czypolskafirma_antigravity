@@ -51,11 +51,16 @@ npm run test:watch  # tryb obserwacji podczas pracy
 - Pliki testów są objęte `npx tsc --noEmit` i `next build` (sprawdzanie typów), więc błąd
   typów w teście zatrzyma build. Przed pushem: `npm test`, `npx tsc --noEmit`, `npm run lint`.
 
-### 6. Hosting tymczasowy: Cloudflare (XI–XII 2026)
+### 6. Hosting produkcji: Cloudflare (od XI 2026)
 12.11.2026 Vercel wyłączył wdrożenia po wyczerpaniu limitu (402 `DEPLOYMENT_DISABLED`).
-Produkcja stoi tymczasowo na Cloudflare Workers (darmowy plan, 10 ms procesora na żądanie).
-13.12.2026 limit się odnowił i Vercel znów wdraża. Powrót jest w toku, lista kroków
-i ich stan są na końcu tego rozdziału.
+Od tego dnia produkcja stoi na Cloudflare Workers (darmowy plan, 10 ms procesora na żądanie).
+
+**Decyzja 13.12.2026: zostajemy na Cloudflare.** Projekt ma działać za darmo, bez płatnych
+planów. Darmowy Vercel (Hobby) liczy limity z ostatnich 30 dni: 1 mln żądań do CDN. Na
+Cloudflare było 813 tys. żądań w 30 dni (14.11–13.12) i ruch rośnie (w grudniu 50–70 tys.
+dziennie, sporo botów i 1/4 błędów 4xx od skanerów). Po przepięciu limit Vercela skończyłby się
+po 2–3 tygodniach. Vercel nadal buduje **podgląd `develop`** (od 13.12 znów działa) i z niego
+korzysta przycisk „Opublikuj”. Produkcyjne wdrożenia Vercela z `main` nie obsługują ruchu.
 
 **Jak to jest złożone**
 - `main` i `develop` zostają czystym Next.js pod Vercel. Kod Cloudflare (vinext,
@@ -82,33 +87,17 @@ i ich stan są na końcu tego rozdziału.
   `node tools/cloudflare/build.mjs --deploy`. Lokalny Node 22.14 jest za stary
   (`cloudflare.config.ts` wymaga 22.18+): trzeba nowszego Node.
 
-**Powrót na Vercel (w toku od 13.12.2026)**
-
-Stan na 13.12.2026: Vercel znów wdraża. Podgląd `develop` zbudował się 13.12 o 1:17
-(pierwsze udane wdrożenie od 11.11). Ostatnie wdrożenie produkcyjne na Vercelu jest
-z commita `1ccad726`, czyli z aktualnego `main`, więc po przepięciu domeny Vercel od razu
-pokaże bieżącą wersję strony.
-
-Kolejność jest ważna: workflow Cloudflare zostaje, **dopóki domena nie odpowiada z Vercela**.
-Inaczej publikacja (scalenie do `main`) przez jakiś czas nie aktualizowałaby `czypolskafirma.pl`.
-
-1. ✅ Limit Vercela odnowiony (13.12.2026). Właściciel: w Vercel → Usage sprawdzić, czy
-   projekt jest jedynym dużym na koncie.
-2. ⬜ Właściciel: Vercel → projekt → Settings → Domains: dodać `czypolskafirma.pl` i `www`.
-   W DNS ustawić rekordy, które poda Vercel, zamiast Workera. W Cloudflare (Workers →
-   `czypolskafirma` → Settings → Domains & Routes) zdjąć domenę z Workera.
-3. ⬜ Sprawdzić przepięcie: `curl -sI https://czypolskafirma.pl` ma pokazać `server: Vercel`
-   i nagłówek `x-vercel-id` (na Cloudflare jest `server: cloudflare`).
-4. ⬜ Dopiero wtedy usunąć `.github/workflows/wdrozenie-cloudflare.yml` (na `develop`,
-   potem scalenie do `main`). Sekrety `CLOUDFLARE_*` w GitHubie można potem usunąć.
-5. ⬜ Gałąź `cloudflare` zostaje jako archiwum. Na `main` niczego nie trzeba cofać:
-   statystyki Vercela i ISR są tam nadal.
-6. ⬜ Zrobić przypomnienie „Po powrocie na Vercel” z Centrum projektu (8 wpisów z 404,
-   paczki treści), zamienić ten rozdział na krótką notatkę historyczną, zaktualizować
-   ramkę w `CLAUDE.md` i notatkę w PROCESY (publikacja).
-
-Na przyszłość: limit wyczerpał się 12.11. Raz w miesiącu warto zajrzeć do Vercel → Usage,
-żeby zauważyć zbliżanie się do limitu, zanim Vercel zablokuje wdrożenia.
+**Gdyby kiedyś wracać na Vercel** (np. gdy ruch spadnie wyraźnie poniżej 1 mln żądań
+na 30 dni w Cloudflare → Analytics albo pojawi się budżet na plan płatny):
+1. Domeny `czypolskafirma.pl` i `www` są już dodane w projekcie Vercel `czypolskafirma_live`
+   (status „Invalid Configuration”, bo DNS wskazuje na Cloudflare).
+2. DNS domeny jest w Cloudflare. W Cloudflare zdjąć domenę z Workera `czypolskafirma`
+   i dodać rekordy, które poda Vercel (13.12.2026 były to `CNAME @` i `CNAME www` →
+   `5b6405fe1ce53bcd.vercel-dns-017.com`, proxy wyłączone, czyli szara chmurka).
+3. Sprawdzić: `curl -sI https://czypolskafirma.pl` pokazuje `server: Vercel`.
+4. Dopiero wtedy usunąć `.github/workflows/wdrozenie-cloudflare.yml`. Gałąź `cloudflare`
+   zostaje jako archiwum. Na `main` nic nie trzeba cofać.
+5. Zaktualizować ten rozdział, `CLAUDE.md`, PROCESY (publikacja) i dziennik w panelu.
 
 ## Zasady dla AI
 - **ZAKAZ** bezpośrednich zmian na `main`.
