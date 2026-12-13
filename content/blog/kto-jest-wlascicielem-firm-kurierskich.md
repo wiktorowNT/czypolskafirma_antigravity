@@ -1,7 +1,7 @@
 ---
 title: "Kto jest właścicielem firm kurierskich w Polsce"
 slug: "kto-jest-wlascicielem-firm-kurierskich"
-date: 2026-11-30
+date: 2026-12-14
 description: "InPost, DPD, DHL, GLS, UPS, FedEx i Poczta Polska. Czyj kapitał stoi za firmami, które dowożą paczki do polskich domów i do skrytek w paczkomatach."
 image: "/images/blog/kto-jest-wlascicielem-firm-kurierskich.png"
 imageAlt: "Okładka wpisu z pytaniem, kto jest właścicielem firm kurierskich, oraz trzema liczbami: 7,8 mld euro wyceny InPostu, 70 tysięcy paczkomatów w Europie i rok 1558 jako początek polskiej poczty"

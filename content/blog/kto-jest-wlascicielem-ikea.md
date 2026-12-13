@@ -1,7 +1,7 @@
 ---
 title: "Kto jest właścicielem IKEA: dwie fundacje i krzesła z Radomska"
 slug: "kto-jest-wlascicielem-ikea"
-date: 2026-12-03
+date: 2026-12-16
 description: "Markę IKEA ma fundacja z Liechtensteinu, sklepy holenderska fundacja bez udziałowców. A pierwsze meble dla sieci powstały w 1961 roku w Radomsku."
 image: "/images/blog/kto-jest-wlascicielem-ikea.png"
 imageAlt: "Okładka wpisu z pytaniem o właściciela IKEA i trzema liczbami: 500 krzeseł z pierwszego zamówienia z 1961 roku, 20 procent produkcji IKEA z Polski i 43,8 mld euro sprzedaży sieci w 2026 roku"

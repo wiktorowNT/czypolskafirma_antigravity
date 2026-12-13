@@ -86,94 +86,35 @@ Wpis blogowy „Kto jest właścicielem X" łapie ten ruch 20× skuteczniej niż
 - [x] Marki, które wróciły pod polską kontrolę: odkupienia z rąk zagranicznych właścicieli (2026-10-15)
 - [x] Sieci przychodni i diagnostyki: czyj kapitał stoi za prywatną opieką zdrowotną (2026-10-19)
 
-## Dopisane 2026-11-30 (kolejka wyczerpana, pozycje z góry odhaczone zaległymi paczkami)
+## Kolejka od 2026-12-14 (scalone listy z paczek 2026-11-30 … 2026-12-11)
+
+Paczki z 30.11–11.12 nie były scalane na bieżąco, więc każda dopisała własną listę
+i tematy się powtarzały. Tu są połączone w jedną listę bez powtórzeń. Nowe tematy dopisuj
+na końcu tej sekcji, nie w nowej.
 
 - [x] Kto jest właścicielem firm kurierskich w Polsce: InPost, DPD, DHL, GLS, UPS, FedEx i Poczta Polska (2026-11-30)
-- [ ] Kto jest właścicielem marek wędlin i mięsa: Sokołów, Morliny, Tarczyński, Animex
-- [ ] Kto jest właścicielem półki ze słodyczami: czekolady, batony i ciastka
-- [ ] Kto jest właścicielem marek kawy i herbaty sprzedawanych w Polsce
-- [ ] Kto jest właścicielem sieci kin w Polsce: Cinema City, Multikino, Helios
-- [ ] Kto jest właścicielem sklepów zoologicznych i marek karmy dla zwierząt
-- [ ] Kto jest właścicielem marek lodów i mrożonek na polskiej półce
-- [ ] Kto jest właścicielem firm, od których kupujemy prąd i gaz
-- [ ] Kto jest właścicielem marek przypraw i sosów z polskiej kuchni
-- [ ] Kto jest właścicielem sieci sklepów sportowych i marek odzieży sportowej
-## Dopisane 2026-12-03
-
-Poprzedni blok tematów rozszedł się szybciej, niż zakładała kolejka: pull requesty
-z treścią nie trafiają do `develop`, więc odhaczenia wracały do stanu sprzed porządków.
-Ten blok jest dopisany po ponownym odhaczeniu wszystkiego, co zrealizowały paczki
-od 2026-09-27 do 2026-11-30.
-
 - [x] Kto jest właścicielem IKEA: dwie fundacje bez udziałowców i krzesła z Radomska (2026-12-03)
-- [ ] Kto jest właścicielem Media Expert: polski kapitał w największej sieci elektroniki
-- [ ] Markety budowlane i ogrodnicze: Castorama, Leroy Merlin, OBI, Jysk i polska Mrówka
-- [ ] Kawa i herbata: czyje są marki z półki, przy której zaczyna się dzień
-- [ ] Mięso i wędliny: kto jest właścicielem Sokołowa, Animexu i Tarczyńskiego
-- [ ] Sklepy sportowe w Polsce: Decathlon, Martes Sport, Sportano i reszta stawki
-- [ ] Karma dla zwierząt i sieci zoologiczne: kto zarabia na psach i kotach w Polsce
-- [ ] Kina w Polsce: kto jest właścicielem Cinema City, Multikina i Heliosa
-- [ ] Portale z newsami: właściciele Onetu, Wirtualnej Polski, Interii i Gazety.pl
-- [ ] Hotele w Polsce: czyje są sieci, w których nocują goście i delegacje
-## Dopisane 2026-12-04 (kategorie z żywej strony, bez tematów opisanych wcześniej)
-
-- [ ] Prąd i gaz: właściciele sprzedawców energii, z którymi Polacy mają umowy (`/kategoria/energia`)
-- [ ] Zamrażarka w sklepie: kto jest właścicielem marek mrożonek i lodów
-- [ ] Pieczywo, mąka i kasze: właściciele marek z półki ze zbożem
-- [ ] Suplementy i witaminy z apteki: czyj kapitał stoi za najczęściej kupowanymi markami (`/kategoria/zdrowie`)
-- [ ] Karma dla psów i kotów: właściciele marek ze sklepu zoologicznego
-- [ ] Stacje paliw przy polskich drogach: kto jest właścicielem największych sieci (`/kategoria/motoryzacja`)
-- [ ] Sklepy internetowe, w których kupują Polacy: właściciele platform zakupowych (`/kategoria/handel`)
-- [ ] Elektronarzędzia i narzędzia ręczne: właściciele marek z regału majsterkowicza (`/kategoria/dom-i-ogrod`)
-- [ ] Sprzęt sportowy i marki biegowe: gdzie w tej kategorii jest polski kapitał (`/kategoria/sport-i-fitness`)
-- [ ] Platformy streamingowe i stacje radiowe: czyj kapitał stoi za rozrywką w Polsce (`/kategoria/media-i-rozrywka`)
-## Dopisane 2026-12-07
-
-Po odhaczeniu pozycji zrealizowanych w paczkach z września i października zostały dwa tematy
-wstrzymane do decyzji właściciela (Żabka, notowanie na GPW) i jeden z notatką (Meble), czyli
-mniej niż pięć realnych pozycji. Pięć pierwszych tematów niżej to kategorie z `/kategorie`,
-które nie doczekały się własnej paczki; jeżeli w kolejce pojawi się druga taka lista z paczki
-z 2026-11-23, pozycje trzeba scalić, a nie powielać.
-
-- [ ] Transport w Polsce: właściciele przewoźników kolejowych, autobusowych i firm logistycznych
-- [ ] Media i rozrywka: czyj kapitał stoi za telewizją, radiem i portalami informacyjnymi
-- [ ] Energia: kto sprzedaje prąd i gaz polskim gospodarstwom domowym i do kogo należy
-- [ ] Dom i ogród: właściciele sieci Castorama, Leroy Merlin, OBI, Jysk i Bricomarché
-- [ ] Żywność: największa kategoria w bazie i mapa kapitału na całej półce spożywczej
-- [ ] Kto jest właścicielem Media Expert: czyj kapitał stoi za siecią elektromarketów
-- [ ] Kto jest właścicielem Orlenu: struktura po fuzjach i rola Skarbu Państwa bez języka giełdowego
-- [ ] Kto jest właścicielem Vinted: aplikacja, z której Polacy sprzedają używane ubrania
-- [ ] Kto jest właścicielem Pyszne.pl i Glovo: dowóz jedzenia pod dwoma zagranicznymi szyldami
-- [ ] Kto jest właścicielem Temu i Shein: dwie platformy, które zmieniły zakupy w Polsce
-## Dopisane 2026-12-09 (po odhaczeniu tematów z 2026-09-27 … 2026-10-19)
-
-Tematy wzięte z kategorii żywej strony (`czypolskafirma.pl/kategorie`), tak żeby nie
-powtarzały zestawień już opisanych.
-
-- [ ] Kto jest właścicielem sieci stacji paliw w Polsce: Orlen, Shell, BP, Circle K i Amic
-- [ ] Kto jest właścicielem Castoramy, Leroy Merlin i OBI: markety budowlane w polskich miastach
-- [ ] Kto jest właścicielem aplikacji do zamawiania jedzenia: Pyszne.pl, Glovo, Bolt Food i Uber Eats
-- [ ] Kto jest właścicielem sieci kin w Polsce: Cinema City, Multikino i Helios
-- [ ] Energia i ciepło: czyj kapitał stoi za firmami, które wystawiają rachunek za prąd
-- [ ] Kto jest właścicielem marek mięsnych i wędliniarskich z lady w sklepie
-- [ ] Kto jest właścicielem marek karmy dla psów i kotów sprzedawanych w Polsce
-- [ ] Kto jest właścicielem marek pieczywa i mąki: młyny, piekarnie i grupy za nimi
-- [ ] Kto jest właścicielem Decathlonu, Martes Sport i 4F: sklepy i marki sportowe
-- [ ] Dom i ogród: najmniejsza kategoria w bazie i właściciele marek narzędzi oraz wyposażenia
-## Dopisane 2026-12-11
-
-Poprzednie sekcje zostały wyczerpane: wszystkie nieodhaczone pozycje albo doczekały się
-paczki między 27.09 a 19.10.2026 (odhaczone wyżej według listy tytułów z wiadomości
-uruchomieniowej), albo są wstrzymane (Żabka, GPW), albo powtarzałyby temat już opisany
-(meble). Dlatego dzisiejszy wpis jest pierwszym z nowej listy.
-
 - [x] Kto jest właścicielem kin w Polsce: Helios, Multikino i Cinema City (2026-12-11)
-- [ ] Kto jest właścicielem marek wędlin i mięsa z polskiej lady
-- [ ] Kto jest właścicielem aplikacji, w których zamawiamy jedzenie
-- [ ] Kto jest właścicielem sieci stacji paliw w Polsce
-- [ ] Kto jest właścicielem marek karmy dla psów i kotów
-- [ ] Kto jest właścicielem marek kawy i herbaty z polskiej półki
-- [ ] Kto jest właścicielem producentów słodyczy sprzedawanych w Polsce
-- [ ] Kto jest właścicielem marek mrożonek i dań gotowych
-- [ ] Kto jest właścicielem sklepów sportowych w Polsce
-- [ ] Kto jest właścicielem sklepów zoologicznych i ogrodniczych
+- [ ] Kto jest właścicielem marek wędlin i mięsa: Sokołów, Morliny, Tarczyński, Animex
+- [ ] Kto jest właścicielem producentów słodyczy: czekolady, batony i ciastka z polskiej półki
+- [ ] Kto jest właścicielem marek kawy i herbaty sprzedawanych w Polsce
+- [ ] Kto jest właścicielem sklepów zoologicznych i marek karmy dla psów i kotów
+- [ ] Kto jest właścicielem marek lodów, mrożonek i dań gotowych
+- [ ] Kto jest właścicielem aplikacji do zamawiania jedzenia: Pyszne.pl, Glovo, Bolt Food i Uber Eats
+- [ ] Kto jest właścicielem sieci stacji paliw w Polsce: Orlen, Shell, BP, Circle K i Amic (`/kategoria/motoryzacja`)
+- [ ] Prąd i gaz: właściciele sprzedawców energii, z którymi Polacy mają umowy (`/kategoria/energia`)
+- [ ] Kto jest właścicielem Castoramy, Leroy Merlin, OBI, Jysk, Bricomarché i polskiej Mrówki
+- [ ] Kto jest właścicielem sklepów sportowych i marek sportowych: Decathlon, Martes Sport, Sportano, 4F (`/kategoria/sport-i-fitness`)
+- [ ] Kto jest właścicielem Media Expert: czyj kapitał stoi za siecią elektromarketów
+- [ ] Kto jest właścicielem marek pieczywa, mąki i kasz: młyny, piekarnie i grupy za nimi
+- [ ] Kto jest właścicielem marek przypraw i sosów z polskiej kuchni
+- [ ] Suplementy i witaminy z apteki: czyj kapitał stoi za najczęściej kupowanymi markami (`/kategoria/zdrowie`)
+- [ ] Portale z newsami: właściciele Onetu, Wirtualnej Polski, Interii i Gazety.pl
+- [ ] Platformy streamingowe i stacje radiowe: czyj kapitał stoi za rozrywką w Polsce (`/kategoria/media-i-rozrywka`)
+- [ ] Hotele w Polsce: czyje są sieci, w których nocują goście i delegacje
+- [ ] Transport w Polsce: właściciele przewoźników kolejowych, autobusowych i firm logistycznych
+- [ ] Kto jest właścicielem Temu i Shein: dwie platformy, które zmieniły zakupy w Polsce (`/kategoria/handel`)
+- [ ] Kto jest właścicielem Vinted: aplikacja, z której Polacy sprzedają używane ubrania
+- [ ] Elektronarzędzia i narzędzia ręczne: właściciele marek z regału majsterkowicza (`/kategoria/dom-i-ogrod`)
+- [ ] Żywność: największa kategoria w bazie i mapa kapitału na całej półce spożywczej
+- [ ] Kto jest właścicielem Orlenu: struktura po fuzjach i rola Skarbu Państwa bez języka giełdowego

@@ -1,7 +1,7 @@
 ---
 title: "Kto jest właścicielem kin w Polsce: Helios, Multikino i Cinema City"
 slug: "kto-jest-wlascicielem-kin-w-polsce"
-date: 2026-12-11
+date: 2026-12-18
 description: "Największa sieć kin w Polsce wyrosła z łódzkiej instytucji filmowej i należy do Agory. Multikino i Cinema City trafiły do swoich kredytodawców."
 image: "/images/blog/kto-jest-wlascicielem-kin-w-polsce.png"
 imageAlt: "Grafika z tytułem wpisu i trzema kafelkami: 52 kina Heliosa, 38 kin Multikina i 36 kin Cinema City"
