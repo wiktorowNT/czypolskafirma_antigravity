@@ -91,3 +91,20 @@ Wpis blogowy „Kto jest właścicielem X" łapie ten ruch 20× skuteczniej niż
 - [ ] Kto jest właścicielem firm, od których kupujemy prąd i gaz
 - [ ] Kto jest właścicielem marek przypraw i sosów z polskiej kuchni
 - [ ] Kto jest właścicielem sieci sklepów sportowych i marek odzieży sportowej
+## Dopisane 2026-12-03
+
+Poprzedni blok tematów rozszedł się szybciej, niż zakładała kolejka: pull requesty
+z treścią nie trafiają do `develop`, więc odhaczenia wracały do stanu sprzed porządków.
+Ten blok jest dopisany po ponownym odhaczeniu wszystkiego, co zrealizowały paczki
+od 2026-09-27 do 2026-11-30.
+
+- [x] Kto jest właścicielem IKEA: dwie fundacje bez udziałowców i krzesła z Radomska (2026-12-03)
+- [ ] Kto jest właścicielem Media Expert: polski kapitał w największej sieci elektroniki
+- [ ] Markety budowlane i ogrodnicze: Castorama, Leroy Merlin, OBI, Jysk i polska Mrówka
+- [ ] Kawa i herbata: czyje są marki z półki, przy której zaczyna się dzień
+- [ ] Mięso i wędliny: kto jest właścicielem Sokołowa, Animexu i Tarczyńskiego
+- [ ] Sklepy sportowe w Polsce: Decathlon, Martes Sport, Sportano i reszta stawki
+- [ ] Karma dla zwierząt i sieci zoologiczne: kto zarabia na psach i kotach w Polsce
+- [ ] Kina w Polsce: kto jest właścicielem Cinema City, Multikina i Heliosa
+- [ ] Portale z newsami: właściciele Onetu, Wirtualnej Polski, Interii i Gazety.pl
+- [ ] Hotele w Polsce: czyje są sieci, w których nocują goście i delegacje
