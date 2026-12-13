@@ -216,6 +216,13 @@
       "tekst": "Przegląd partii (krok 6) bez okienek przeglądarki: komunikaty pokazują się na stronie. Zostaje jeden przycisk hurtowy „Zatwierdź wszystkie gotowe”, który od razu zatwierdza firmy bez konfliktu i bez braków. Przyciski „Zatwierdź wszystkie WYSOKA” i „Zatwierdź ŚREDNIA zgodne z bazą” usunięte. Firmy z konfliktem zatwierdzasz pojedynczo, potwierdzeniem na karcie.",
       "proces": "firmy",
       "autor": "Claude"
+    },
+    {
+      "id": "2026-12-13-panel-bez-okienek",
+      "data": "2026-12-13",
+      "tekst": "Cały panel projektu bez okienek przeglądarki: komunikaty pokazują się w prawym górnym rogu strony (błędy zostają, aż je zamkniesz), a pytania typu „na pewno?” mają tam przyciski „Tak” i „Anuluj” (Esc = Anuluj).",
+      "proces": null,
+      "autor": "Claude"
     }
   ]
 }
