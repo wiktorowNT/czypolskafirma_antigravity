@@ -108,3 +108,15 @@ od 2026-09-27 do 2026-11-30.
 - [ ] Kina w Polsce: kto jest właścicielem Cinema City, Multikina i Heliosa
 - [ ] Portale z newsami: właściciele Onetu, Wirtualnej Polski, Interii i Gazety.pl
 - [ ] Hotele w Polsce: czyje są sieci, w których nocują goście i delegacje
+## Dopisane 2026-12-04 (kategorie z żywej strony, bez tematów opisanych wcześniej)
+
+- [ ] Prąd i gaz: właściciele sprzedawców energii, z którymi Polacy mają umowy (`/kategoria/energia`)
+- [ ] Zamrażarka w sklepie: kto jest właścicielem marek mrożonek i lodów
+- [ ] Pieczywo, mąka i kasze: właściciele marek z półki ze zbożem
+- [ ] Suplementy i witaminy z apteki: czyj kapitał stoi za najczęściej kupowanymi markami (`/kategoria/zdrowie`)
+- [ ] Karma dla psów i kotów: właściciele marek ze sklepu zoologicznego
+- [ ] Stacje paliw przy polskich drogach: kto jest właścicielem największych sieci (`/kategoria/motoryzacja`)
+- [ ] Sklepy internetowe, w których kupują Polacy: właściciele platform zakupowych (`/kategoria/handel`)
+- [ ] Elektronarzędzia i narzędzia ręczne: właściciele marek z regału majsterkowicza (`/kategoria/dom-i-ogrod`)
+- [ ] Sprzęt sportowy i marki biegowe: gdzie w tej kategorii jest polski kapitał (`/kategoria/sport-i-fitness`)
+- [ ] Platformy streamingowe i stacje radiowe: czyj kapitał stoi za rozrywką w Polsce (`/kategoria/media-i-rozrywka`)
