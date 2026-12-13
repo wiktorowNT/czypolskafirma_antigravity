@@ -65,6 +65,10 @@ Wpis blogowy „Kto jest właścicielem X" łapie ten ruch 20× skuteczniej niż
 - [x] Polpharma, Adamed, Aflofarm: kto jest właścicielem polskich leków z apteki (2026-09-28)
 - [x] Telekomunikacja w Polsce: ostateczni właściciele największych sieci komórkowych (2026-10-14)
 - [x] Meble: kategoria, w której polski kapitał wciąż ma przewagę liczbową (2026-09-09)
+- [ ] Meble: kategoria, w której polski kapitał wciąż ma przewagę liczbową
+  - pominięty 2026-11-23: paczka z 2026-09-09 opisała branżę meblową na tych samych markach
+    (Black Red White, Agnella, Profim, Bydgoskie Meble, Fameg). Do decyzji właściciela, czy temat
+    zostaje w kolejce w innym ujęciu, czy wypada
 - [x] Ubezpieczenia w Polsce: jedenaście marek z bazy i kraje ich kapitału (2026-09-29)
 - [x] Sieci gastronomiczne z galerii handlowych: kto zarabia na jedzeniu na mieście (2026-09-30)
 - [x] Elektronika i AGD z gazetek promocyjnych: właściciele najczęściej kupowanych marek (2026-10-06)
@@ -120,3 +124,21 @@ od 2026-09-27 do 2026-11-30.
 - [ ] Elektronarzędzia i narzędzia ręczne: właściciele marek z regału majsterkowicza (`/kategoria/dom-i-ogrod`)
 - [ ] Sprzęt sportowy i marki biegowe: gdzie w tej kategorii jest polski kapitał (`/kategoria/sport-i-fitness`)
 - [ ] Platformy streamingowe i stacje radiowe: czyj kapitał stoi za rozrywką w Polsce (`/kategoria/media-i-rozrywka`)
+## Dopisane 2026-12-07
+
+Po odhaczeniu pozycji zrealizowanych w paczkach z września i października zostały dwa tematy
+wstrzymane do decyzji właściciela (Żabka, notowanie na GPW) i jeden z notatką (Meble), czyli
+mniej niż pięć realnych pozycji. Pięć pierwszych tematów niżej to kategorie z `/kategorie`,
+które nie doczekały się własnej paczki; jeżeli w kolejce pojawi się druga taka lista z paczki
+z 2026-11-23, pozycje trzeba scalić, a nie powielać.
+
+- [ ] Transport w Polsce: właściciele przewoźników kolejowych, autobusowych i firm logistycznych
+- [ ] Media i rozrywka: czyj kapitał stoi za telewizją, radiem i portalami informacyjnymi
+- [ ] Energia: kto sprzedaje prąd i gaz polskim gospodarstwom domowym i do kogo należy
+- [ ] Dom i ogród: właściciele sieci Castorama, Leroy Merlin, OBI, Jysk i Bricomarché
+- [ ] Żywność: największa kategoria w bazie i mapa kapitału na całej półce spożywczej
+- [ ] Kto jest właścicielem Media Expert: czyj kapitał stoi za siecią elektromarketów
+- [ ] Kto jest właścicielem Orlenu: struktura po fuzjach i rola Skarbu Państwa bez języka giełdowego
+- [ ] Kto jest właścicielem Vinted: aplikacja, z której Polacy sprzedają używane ubrania
+- [ ] Kto jest właścicielem Pyszne.pl i Glovo: dowóz jedzenia pod dwoma zagranicznymi szyldami
+- [ ] Kto jest właścicielem Temu i Shein: dwie platformy, które zmieniły zakupy w Polsce
