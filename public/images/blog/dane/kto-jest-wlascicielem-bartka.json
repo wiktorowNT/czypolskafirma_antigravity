@@ -1,0 +1,20 @@
+{
+  "slug": "kto-jest-wlascicielem-bartka",
+  "tytul": "Kto jest właścicielem marki Bartek",
+  "akcent": "marki Bartek",
+  "podtytul": "Fabryka w Mińsku Mazowieckim na sprzedaż, marka została u Wojasa",
+  "staty": [
+    {
+      "wartosc": "18,13 mln zł",
+      "opis": "cena wywoławcza zakładu"
+    },
+    {
+      "wartosc": "1991",
+      "opis": "rok założenia firmy"
+    },
+    {
+      "wartosc": "56 proc.",
+      "opis": "pakiet Wojasa od 2019 roku"
+    }
+  ]
+}
