@@ -52,11 +52,11 @@ export async function GET(request: Request) {
             Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
             Accept: "application/json",
         }
-        // Next 15: fetch nie jest już domyślnie cache'owany (Next 14 dawał
-        // force-cache). Wyszukiwarka to najczęściej wołany endpoint serwisu,
-        // więc jawnie zostawiamy stare zachowanie — bez tego każde wpisanie
-        // frazy to osobne zapytanie do Supabase.
-        const opcjeFetcha = { headers, cache: "force-cache" as const }
+        // Wyszukiwarka to najczęściej wołany endpoint, więc na Vercelu wyniki są
+        // cache'owane godzinę. Nie cache: "force-cache": Cloudflare Workers (produkcja)
+        // rzuca na nim błąd i wyszukiwarka oddawała pustą listę. next.revalidate
+        // Workers ignoruje.
+        const opcjeFetcha = { headers, next: { revalidate: 3600 } }
 
         let data: any[]
         if (countryCode) {

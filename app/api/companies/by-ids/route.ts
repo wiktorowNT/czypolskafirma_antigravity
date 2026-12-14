@@ -48,9 +48,9 @@ export async function GET(request: Request) {
                 Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
                 Accept: "application/json",
             },
-            // Next 15: fetch nie jest już domyślnie cache'owany — jawne
-            // force-cache zachowuje zachowanie z Next 14.
-            cache: "force-cache",
+            // Nie cache: "force-cache": Cloudflare Workers (produkcja) rzuca na nim błąd
+            // i endpoint oddawał pustą listę. next.revalidate działa na Vercelu, Workers go ignoruje.
+            next: { revalidate: 3600 },
         })
 
         if (!res.ok) {
