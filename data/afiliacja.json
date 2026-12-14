@@ -1,4 +1,9 @@
 {
   "_opis": "Linki partnerskie (afiliacyjne) do sklepów polskich firm. Klucz = slug firmy (jak w /firma/[slug]). url musi zaczynać się od https://. sklep = nazwa pokazywana na przycisku (opcjonalnie). Link pokazuje się tylko przy firmach z polskim kapitałem (country_code PL).",
-  "linki": {}
+  "linki": {
+    "legimi": {
+      "url": "https://www.awin1.com/cread.php?awinmid=13435&awinaffid=3188459",
+      "sklep": "legimi.pl"
+    }
+  }
 }
