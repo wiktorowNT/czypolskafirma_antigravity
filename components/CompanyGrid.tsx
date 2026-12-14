@@ -1,7 +1,14 @@
 "use client"
 
+import { Fragment } from "react"
 import Link from "next/link"
 import { CompanyCard } from "@/components/CompanyCard"
+import { AdSlot } from "@/components/ad-slot"
+
+/** Co ile kart w siatce wstawiamy reklamę (gdy showAds). */
+const REKLAMA_CO = 12
+/** Najwięcej reklam w jednej siatce, żeby długie kategorie nie były nimi zasypane. */
+const MAKS_REKLAM = 3
 import { Search } from "lucide-react"
 import { ReportDialog } from "@/components/report-dialog"
 
@@ -22,6 +29,8 @@ export interface CompanyGridProps {
     categoryName?: string
     searchTerm?: string
     onClearFilters?: () => void
+    /** Wstawiaj reklamy AdSense między karty (tylko strony kategorii). */
+    showAds?: boolean
 }
 
 export function CompanyGrid({
@@ -29,6 +38,7 @@ export function CompanyGrid({
     categoryName,
     searchTerm,
     onClearFilters,
+    showAds = false,
 }: CompanyGridProps) {
     if (companies.length === 0) {
         return (
@@ -77,12 +87,18 @@ export function CompanyGrid({
 
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5">
-            {companies.map((company) => {
+            {companies.map((company, index) => {
                 const isPolish = company.country_code === "PL"
+                // Reklama na całą szerokość siatki co REKLAMA_CO kart (nie po ostatniej).
+                const reklamaPo =
+                    showAds &&
+                    (index + 1) % REKLAMA_CO === 0 &&
+                    (index + 1) / REKLAMA_CO <= MAKS_REKLAM &&
+                    index + 1 < companies.length
 
                 return (
+                    <Fragment key={company.id}>
                     <CompanyCard
-                        key={company.id}
                         id={company.id}
                         slug={company.slug}
                         brand={company.brand}
@@ -94,6 +110,8 @@ export function CompanyGrid({
                         headquartersInPL={company.headquartersInPL}
                         vatActive={company.vatActive}
                     />
+                    {reklamaPo && <AdSlot miejsce="kategoria" className="col-span-full my-2" />}
+                    </Fragment>
                 )
             })}
         </div>

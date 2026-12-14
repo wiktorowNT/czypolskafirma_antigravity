@@ -4,9 +4,12 @@
 import { METODOLOGIA, faktyRejestrowe } from "./prompty.mjs";
 import { procentUdzialow, zlozRekord } from "./rekord.mjs";
 import { kodyKrajow, normalizujNazwe, normalizujNip, podobienstwoNazw } from "./tekst.mjs";
-import { normalizujKrajOdModelu } from "./walidacja.mjs";
+import { bezNipu, normalizujKrajOdModelu } from "./walidacja.mjs";
 
 // Firma czeka na czaty: nie pominięta, ma tożsamość (NIP potwierdzony) i nie ma przyjętej wersji.
+// Firma przepuszczona w kroku 2 bez NIP-u: brak faktów z polskich rejestrów, właściciela marki szukamy gdzie indziej.
+const BEZ_NIPU = "bez polskiej spółki z NIP-em (marka zagraniczna albo polska spółka to tylko franczyzobiorca, dystrybutor lub magazyn). Ustal właściciela MARKI ze źródeł globalnych: rejestr kraju macierzystego, raport roczny grupy, strona relacji inwestorskich. Przy franczyzie klasyfikujemy właściciela marki i systemu (reguła B3). W polu nip wpisz null.";
+
 export const czekaNaCzaty = (f) => !f.pomin && !!f.tozsamosc && !f.sledztwo;
 
 function blokFirmy(f, nr) {
@@ -15,7 +18,7 @@ function blokFirmy(f, nr) {
   const fakty = faktyRejestrowe({ rejestr: f.rejestr, historiaKrs: f.historiaKrs, gielda: f.gielda, crbr: f.crbr });
   return `### ${nr}. ${f.nazwa}
 - marka (wpisz dokładnie tak w polu "marka"): ${f.nazwa}
-- spółka: ${spolka}, NIP ${t.nip || "?"}${t.krs ? `, KRS ${t.krs}` : ""}
+${bezNipu(t) ? `- ${BEZ_NIPU}` : `- spółka: ${spolka}, NIP ${t.nip || "?"}${t.krs ? `, KRS ${t.krs}` : ""}`}
 ${fakty.length ? fakty.map((x) => "- " + x).join("\n") : "- rejestry nie dały dodatkowych faktów"}`;
 }
 
@@ -331,6 +334,7 @@ function faktyDoRozstrzygniecia(f, partia) {
   const t = f.tozsamosc || {}, rej = f.rejestr && !f.rejestr.blad ? f.rejestr : null;
   const nazwa = rej?.nazwa || t.mf?.nazwa || t.nazwa_spolki || "?";
   const forma = formaZNazwy(nazwa);
+  if (bezNipu(t)) return [`- Marka ${BEZ_NIPU}`, ...(t.istniejeWBazie ? [`- W bazie serwisu jest już rekord: ${t.istniejeWBazie.country_code || "?"}, właściciel "${t.istniejeWBazie.owner_name || "?"}".`] : [])].join("\n");
   const out = [`- Spółka: ${nazwa}, NIP ${t.nip || "?"}${t.krs ? `, KRS ${t.krs}` : ""}${t.mf?.statusVat ? `, VAT: ${t.mf.statusVat}` : ""}${t.mf?.adres ? `, adres: ${t.mf.adres}` : ""}`];
   if (rej) {
     out.push(`- Odpis aktualny KRS, stan z dnia ${rej.stanZDnia}: ${rej.formaPrawna || "?"}, kapitał ${rej.kapitalZakladowy || "nie dotyczy tej formy"}. Źródło: ${rej.zrodloUrl}`);

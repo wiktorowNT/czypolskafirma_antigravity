@@ -58,14 +58,15 @@ Ton: dla przypadkowego czytelnika, bez „my” i bez metodologii. O markach, ni
 
 ## Komentarze na X {#komentarze}
 
-- **Kiedy:** gdy jest czas (opcjonalne), najlepiej rano
-- **Gdzie:** Claude (skill `komentator-x`)
-- **Pełny opis:** tools/skills/komentator-x/SKILL.md
+- **Kiedy:** gdy jest czas (opcjonalne), w środku dnia albo wieczorem
+- **Gdzie:** Grok na X (prompt: docs/social/prompt-grok.md), Claude do sprawdzenia
+- **Pełny opis:** docs/social/prompt-grok.md, tools/skills/komentator-x/SKILL.md
 - **Obszar:** Treści
 - **Prowadzi do:** metryki (skuteczność komentarzy)
 
-1. Napisz w Claude: „poranny przegląd X” albo wklej link do wątku.
-2. Claude znajduje wątki i pisze komentarze na bazie danych z serwisu. Publikujesz sam.
+1. Wklej Grokowi wariant B z docs/social/prompt-grok.md i dołącz docs/social/lista-firm-dla-groka.txt.
+2. Komentarze oznaczone NIEZWERYFIKOWANE i sekcję ROZBIEŻNOŚCI wklej Claude'owi do sprawdzenia (albo pomiń).
+3. Publikujesz sam, maks. 2-3 komentarze dziennie. Pojedynczy link do wątku możesz też wkleić prosto do Claude.
 
 ## Panel projektu: gdy nie działa {#panel}
 
@@ -90,7 +91,7 @@ Ton: dla przypadkowego czytelnika, bez „my” i bez metodologii. O markach, ni
 Ścieżka nocna (domyślna, Twoje 5 minut):
 
 1. Rano jest PR „Re-weryfikacja RRRR-MM-DD” do `develop` z tabelą „było → jest”. Czytasz uważnie wiersze ze zmianą kraju albo właściciela, resztę hurtem.
-2. `git pull`, potem `node tools/firmy/przeglad.mjs --partia rew-RRRR-MM-DD`. Przycisk **Zatwierdź ŚREDNIA zgodne z bazą** odhacza potwierdzenia obecnego rekordu.
+2. `git pull`, potem `node tools/firmy/przeglad.mjs --partia rew-RRRR-MM-DD`. Przycisk **Zatwierdź wszystkie gotowe** odhacza firmy bez konfliktu (każda różnica wobec obecnego rekordu jest konfliktem, więc to potwierdzenia rekordu); konflikty zatwierdzasz pojedynczo na karcie.
 3. `node tools/firmy/import.mjs --partia rew-RRRR-MM-DD` (próbnie), potem `--apply`.
 4. Nie zdążyłeś? PR może poczekać, po 14 dniach zamyka się sam, a firmy wracają do kolejki (bez importu `verified_at` się nie zmienia).
 
@@ -109,11 +110,11 @@ Ton: dla przypadkowego czytelnika, bez „my” i bez metodologii. O markach, ni
 - **Prowadzi do:** logotypy (po imporcie); backup (kopia przed zapisem)
 
 1. **Lista firm i NIP-y:** poproś czat o numery NIP (gotowe polecenie jest w panelu) i wklej listę `Marka | NIP`. NIP-y od Gemini bywają zmyślone: panel liczy sumę kontrolną, braki uzupełniaj z ChatGPT.
-2. **Sprawdzenie NIP-ów:** przy każdej firmie „Numer dobry”, „Numer do wymiany” albo „Pomiń”.
+2. **Sprawdzenie NIP-ów:** decydujesz tylko o grupach na górze. **Do decyzji** (zła suma, brak w Białej Liście, inny NIP w KRS, dwa czaty podały różne numery): wpisz nowy numer albo pomiń. **Spółka wykreślona:** „Usuń z partii” albo „Szukaj nowego NIP-u”. Zgodne numery są zwinięte i idą dalej same. Inna nazwa spółki niż w rejestrze to tylko szary dopisek, a „✓ ta spółka jest już w bazie przy…” potwierdza numer. Uwaga na bursztynowe „ta marka jest już w bazie”: to duplikat, zwykle do pominięcia. Marka zagraniczna bez polskiej spółki albo franczyza: „Bez NIP-u, idzie dalej” (właściciela marki ustalą czaty ze źródeł globalnych; przy markach polskich NIP zostaje wymagany). Odpowiedzi dwóch czatów możesz wkleić w kroku 1 jedna pod drugą. Po zmianie reguł starą partię przeliczysz bez zapytań do MF: `node tools/firmy/przelicz-nip.mjs --partia NAZWA --zapisz`.
 3. **Rejestry:** panel sam pobiera KRS, historię wspólników i CRBR.
 4. **Śledztwo w czatach:** jeden prompt do kilku czatów (Gemini, ChatGPT, Claude.ai) z wyszukiwaniem, odpowiedzi wklejasz z powrotem.
 5. **Rozstrzygnięcie w Claude:** panel robi pliki, Claude Code rozstrzyga z internetem (części po kolei, jeden podagent naraz, żeby nie wyczerpać limitu tokenów), wyniki wczytują się same. Po przerwie przez limit wklej „Spróbuj ponownie” w tej samej rozmowie: Claude wznawia przerwanego podagenta.
-6. **Przegląd:** zatwierdzasz albo poprawiasz każdą firmę. Firmę z konfliktem zatwierdzisz tylko po potwierdzeniu w okienku (także klawiszem `z`); na karcie widać historię decyzji (kiedy, przycisk/klawisz/hurt). Wspólna kontrola 50/50: wpisz drugi kraj w polu „Drugi kraj” (JV z Polską: kraj kapitału = zagraniczny, drugi kraj = PL).
+6. **Przegląd:** zatwierdzasz albo poprawiasz każdą firmę. Firmę z konfliktem zatwierdzisz tylko po potwierdzeniu na karcie przyciskiem „Tak, zatwierdź mimo konfliktu” (także po klawiszu `z`); na karcie widać historię decyzji (kiedy, przycisk/klawisz/hurt). Wspólna kontrola 50/50: wpisz drugi kraj w polu „Drugi kraj” (JV z Polską: kraj kapitału = zagraniczny, drugi kraj = PL).
 7. **Import:** najpierw „Pokaż, co się zmieni”, potem „Zapisz do bazy” (robi backup przed zapisem). Nowe firmy widać wtedy tylko na podglądzie, aktualizacje czekają.
 8. **Logotypy i publikacja:** karta niżej. Na czypolskafirma.pl firmy trafiają dopiero po kliknięciu „Opublikuj” na końcu kroku 8.
 
@@ -176,6 +177,11 @@ Nie kompresuj i nie zmniejszaj plików w `public/logos/`: jakość ponad wagę.
 3. Kliknij **„Opublikuj”** w Panelu projektu (Firmy → Logotypy, na dole): wypuszcza firmy zapisane w kroku 7 i robi merge `develop` → `main`. Albo poproś Claude'a wprost: „zmerguj develop do main” (wtedy firmy z kroku 7 dalej czekają na przycisk). Przycisk działa tylko, gdy build podglądu na Vercelu przeszedł.
 4. Po 1–2 minutach sprawdź https://czypolskafirma.pl
 
+> **Produkcja stoi na Cloudflare (decyzja 13.12.2026, za darmo):** podgląd Vercela znów
+> działa (od 13.12), więc „Opublikuj” zachowuje się jak dawniej. Po scaleniu stronę buduje
+> i wdraża GitHub Action „Wdrożenie na Cloudflare” (ok. 10 minut; GitHub → Actions), więc
+> w kroku 4 zajrzyj na stronę po ok. 10 minutach. Szczegóły: docs/DEVELOPMENT_WORKFLOW.md, sekcja 6.
+
 `main` to produkcja. Nikt poza Tobą nie merguje na `main` bez Twojej wyraźnej prośby.
 
 ## Partia indeksacji w Google {#seo}
@@ -219,3 +225,17 @@ Import w panelu zawsze robi własny backup przed zapisem.
 4. Spójrz na wykresy trendu i podwój to, co działa.
 
 Liczby zostają w `data/panel/metryki.json`: przydadzą się do media kitu i wniosków o granty.
+
+## Reklamy i linki partnerskie {#reklamy}
+
+- **Kiedy:** przy włączaniu reklam AdSense i przy dodawaniu linku partnerskiego polskiej firmy
+- **Gdzie:** panel AdSense, sieci partnerskie (Webepartners, MyLead), pliki `data/reklamy.json` i `data/afiliacja.json`
+- **Pełny opis:** opisy na górze obu plików JSON
+- **Obszar:** Strona
+- **Prowadzi do:** publikacja (zmiana plików trafia na produkcję po scaleniu)
+
+1. Reklamy: po założeniu konta AdSense wpisz identyfikator wydawcy (`ca-pub-…`) w `adsenseClient` w `data/reklamy.json`. Strona dostaje wtedy tag weryfikacyjny, skrypt AdSense i `/ads.txt`. Opublikuj i dodaj stronę w panelu AdSense.
+2. W panelu AdSense włącz komunikat o zgodach RODO (Prywatność i wiadomości → Europejskie przepisy). Własny baner cookies sam się wtedy chowa.
+3. Po zatwierdzeniu utwórz w AdSense 3 jednostki reklamowe (displayowe, elastyczne) i wpisz ich numery w `sloty`: `profil`, `kategoria`, `blog`. Pusty slot = brak reklamy w tym miejscu.
+4. W AdSense → Ochrona zablokuj kategorie i reklamodawców, którzy kłócą się z misją serwisu.
+5. Linki partnerskie: dopisz w `data/afiliacja.json` wpis `"slug-firmy": { "url": "https://…", "sklep": "nazwa" }`. Pokazuje się tylko przy firmach z kapitałem PL (na profilu i w „Polskich alternatywach”), z oznaczeniem „link partnerski”.

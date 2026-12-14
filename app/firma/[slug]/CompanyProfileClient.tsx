@@ -16,6 +16,8 @@ import CompanyFAQ from "@/components/CompanyFAQ"
 import CompanyArticle from "@/components/CompanyArticle"
 import CompanyFamily from "@/components/CompanyFamily"
 import CompanyBlogPosts from "@/components/CompanyBlogPosts"
+import { AdSlot } from "@/components/ad-slot"
+import AffiliateOffer from "@/components/AffiliateOffer"
 import Link from "next/link"
 import { useBookmarks } from "@/hooks/use-bookmarks"
 
@@ -165,6 +167,13 @@ export default function CompanyProfileClient({ company, relatedCompanies, family
                     website_url={company.website_url}
                 />
 
+                {/* Link partnerski do sklepu (tylko polskie firmy z wpisem w data/afiliacja.json) */}
+                <AffiliateOffer
+                    slug={company.canonicalSlug || company.slug}
+                    brandName={company.brandName || formatSlugAsName(company.slug)}
+                    countryCode={company.country_code}
+                />
+
                 {/* Struktura właścicielska — piramida marka -> spółka-matka -> właściciel */}
                 <OwnershipDiagram
                     brandName={company.brandName}
@@ -196,6 +205,8 @@ export default function CompanyProfileClient({ company, relatedCompanies, family
                     website_url={company.website_url}
                     registry_url={company.registry_url}
                 />
+
+                <AdSlot miejsce="profil" />
 
                 {/* Wpisy blogowe o tej firmie */}
                 {blogPosts && <CompanyBlogPosts posts={blogPosts} />}

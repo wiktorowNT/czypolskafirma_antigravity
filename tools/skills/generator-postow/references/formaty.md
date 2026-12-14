@@ -1,7 +1,11 @@
 # Formaty postów CzyPolskaFirma
 
-Wspólna zasada: pierwszym zdaniem zatrzymujesz kciuk (konkretny, zaskakujący fakt lub
-pytanie), ostatnim kierujesz na stronę. Środek to dane. Nie pisz „sprawdź naszą stronę" —
+> **Styl wpisów na X: `docs/social/STYL_X.md`** (od 2026-11-07). W sprawie długości
+> i budowy wpisu na X ma pierwszeństwo przed tym plikiem: 1–4 linijki, pierwsza linijka
+> to cały wpis, jedna liczba, obrazek, link w pierwszej odpowiedzi, bez polityki.
+
+Wspólna zasada: pierwsze zdanie to cały wpis (konkretny, zaskakujący fakt: marka,
+właściciel, kraj albo jedna liczba). Na X link idzie w pierwszą odpowiedź pod wpisem. Środek to dane. Nie pisz „sprawdź naszą stronę" —
 pisz, co czytelnik tam znajdzie.
 
 ## Głos marki
@@ -142,18 +146,18 @@ nigdy nie oznaczaj posta „głos marki" w treści ani w nagłówku paczki.
 Najmocniejszy format. Wybieraj marki powszechnie brane za polskie (polska nazwa, polska
 historia, obecność od dekad), których werdykt to „Zagraniczna" — typowe przypadki Złotej Klatki.
 
-Struktura X (forma dłuższa, domyślna przy Premium): 4–7 zdań w akapitach po 1–3 zdania.
+Struktura X (1–4 linijki, także z Premium):
 
-1. Hook: co buduje „polskość" marki (nazwa, historia, produkt, miejsce). Pierwszy akapit
-   musi nieść sedno przed „Pokaż więcej".
-2. Zwrot: kto naprawdę ma kapitał, od kiedy, jaki pakiet (% z profilu).
-3. Piramida do nazwiska: spółka-matka i kraj, a na szczycie konkretny właściciel z profilu.
-4. Niuans: co zostaje polskie (produkcja, siedziba), a co nie (kapitał, zysk).
-5. [link] z UTM na końcu.
+1. Pierwsza linijka: marka + właściciel + kraj z flagą („Krakus należy do chińskiej
+   WH Group 🇨🇳”). Bez rozbiegu o „polskości” marki.
+2. Jedna–dwie linijki: najciekawszy szczegół drogi (kto, kiedy, od kogo kupił).
+3. Link w pierwszej odpowiedzi pod wpisem.
 
-Przykład (na bazie profilu Żabki — zawsze pobierz aktualny!):
-> Żabka. Bardziej polska nazwa nie istnieje. Tyle że od 2017 kontrolny pakiet trzyma
-> fundusz CVC z zagranicy 🇬🇧 Kto dokładnie na niej zarabia i od kiedy → [link]
+Przykład (na bazie profilu Krakusa, 2026-11-07; zawsze pobierz aktualny!):
+> Krakus należy do chińskiej WH Group 🇨🇳
+>
+> W 1999 roku Animex, producenta Krakusa, kupił amerykański Smithfield. W 2013 roku
+> Chińczycy kupili Smithfielda, a Krakus przyszedł w pakiecie.
 
 FB (wersja dłuższa): 3–5 zdań, dodaj krótką historię marki („zaczynało jako…"),
 zakończ pytaniem do czytelników („Wiedzieliście?") — pytania napędzają komentarze.
@@ -206,9 +210,11 @@ czytelnik ma dokonać tego wyboru jutro w sklepie.
 „X polskich firm w kategorii [kategoria]" — 3–6 marek z werdyktem „Polska" z jednej
 kategorii, po jednej linijce: marka + jedno zdanie czym jest.
 
-Na X: lista w jednym poście — z Premium (x_premium=true) zawsze jeden post, bez wątków,
-nawet gdy przekracza 280 znaków (pamiętaj: początek przed „Pokaż więcej" musi nieść
-sedno). Bez Premium: post główny + 1 odpowiedź. Na FB: pełna lista + link do kategorii.
+Na X najlepiej działa **lista z flagami**: same nazwy marek, każda z flagą kraju
+właściciela, jedna linijka komentarza pod spodem, kolaż logotypów jako grafika
+(„Krakus 🇨🇳 / Morliny 🇨🇳 / Sokołów 🇩🇰 / Pudliszki 🇺🇸 / Wedel 🇰🇷 / Wawel 🇩🇪 //
+Wszystkie brzmią swojsko. Żadna nie ma dziś polskiego właściciela.”). Szczegóły
+każdej marki idą do odpowiedzi albo na stronę. Na FB: pełna lista + link do kategorii.
 Zakończenie: „Pełna lista i szczegóły właścicielskie → [link do kategorii]".
 
 ## 7. Statystyka kategorii (niedziela)
@@ -220,7 +226,8 @@ ma polski kapitał." + 1–2 przykłady + link do kategorii. Podawaj liczby wpro
 ## 8a. Długi wpis (tylko z X Premium, maks. 1 na tydzień)
 
 Premium pozwala pisać do 25 000 znaków — używaj tego rzadko i celowo, bo feed premiuje
-zwięzłość. 800–2500 znaków wystarcza; nie lej wody. Wstawiaj zamiast niedzielnej
+zwięzłość. Domyślny wpis na X jest krótki (`docs/social/STYL_X.md`); długi tylko przy
+naprawdę dobrej historii, i też zaczyna się od faktu, nie od klimatu. 800–2500 znaków wystarcza; nie lej wody. Wstawiaj zamiast niedzielnej
 statystyki lub jako dodatkowy 8. post, gdy temat na to zasługuje.
 
 **Wzorzec zatwierdzony przez właściciela** (wiralowy wpis „Kto naprawdę zarabia
@@ -295,10 +302,9 @@ Grafika: [4 loga + znak zapytania]
 
 - [ ] Każdy fakt pochodzi z pobranej strony (żadnych „około", „podobno", zmyślonych %)
 - [ ] Nazwy precyzyjne: post nie myli marki z profilu ze spółką ani z marką-matką
-- [ ] Bez Premium: X ≤ 280 znaków. Z Premium: posty o jednej firmie domyślnie w formie
-  dłuższej i merytorycznej; pierwsze ~280 znaków niosą hook i sedno (fold „Pokaż więcej").
-  Krótka forma tylko tam, gdzie treść jej nie wymaga (quiz, pojedynek)
-- [ ] Link z poprawnym UTM w każdym poście (poza samym quizem — tam link idzie dopiero w odpowiedzi)
+- [ ] X: 1–4 linijki, do ~280 znaków (także z Premium); pierwsza linijka sama mówi,
+  czyja jest marka; jedna liczba, nie pięć. Długi wpis (8a) maks. 1 na tydzień
+- [ ] Link z poprawnym UTM: na X w pierwszej odpowiedzi pod wpisem, na FB w treści
 - [ ] Każdy post ma 1–2 emoji: flaga kraju kapitału to standard, do tego maks. jeden
   akcent pasujący do treści (💊 przy farmacji, 📱 przy telekomach, → przy CTA).
   Emoji funkcjonalne, nie ozdobne konfetti. Maks. 2 hashtagi, zwykle 0–1

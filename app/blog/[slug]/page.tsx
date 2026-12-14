@@ -7,6 +7,7 @@ import { getCompaniesBySlugs } from "@/lib/blog-companies"
 import { serializeJsonLd } from "@/lib/json-ld"
 import { CompanyCard } from "@/components/CompanyCard"
 import { BlogShare } from "@/components/blog-share"
+import { AdSlot } from "@/components/ad-slot"
 
 const BASE_URL = "https://czypolskafirma.pl"
 
@@ -208,6 +209,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             </div>
           </div>
         </article>
+
+        <AdSlot miejsce="blog" className="mt-10" />
 
         {/* Firmy z tego wpisu */}
         {relatedCompanies.length > 0 && (

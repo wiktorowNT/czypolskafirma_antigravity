@@ -1,5 +1,5 @@
 // Walidacja rekordu w kodzie (nie w modelu) i mechaniczne reguły pewności.
-import { kodyKrajow, maMyslniki, normalizujNazwe, podobienstwoNazw, slugify } from "./tekst.mjs";
+import { czyNip, kodyKrajow, maMyslniki, normalizujNazwe, podobienstwoNazw, slugify } from "./tekst.mjs";
 
 export const STATUSY = ["WYSOKA", "SREDNIA", "KONFLIKT"];
 
@@ -75,6 +75,63 @@ export function ogniwaKontrolne(lancuch = []) {
 // Konflikt tożsamości, który nie blokuje: numer zaakceptowany ręcznie w kroku 2 albo polski oddział
 // zagranicznej spółki, którego jedynym problemem jest brak w Białej Liście MF (oddziały często nie
 // są czynnymi podatnikami VAT, więc w wykazie ich nie ma, choć NIP jest prawdziwy).
+// Krok NIP: ocena numeru na danych z rejestrów, bez modeli. Czerwone (problemy) są tylko twarde
+// błędy numeru; to, że nazwa marki albo nazwa spółki podana przez czat różni się od rejestru, jest
+// informacją (marki prawie nigdy nie są w nazwie spółki: Lenor → Procter & Gamble).
+// x: { nip, krs, nazwa_spolki } (nazwa_spolki = to, co podał czat albo model), mf: wynik Białej Listy.
+// Opcje: nipyInne — inne numery podane dla tej marki (np. z drugiego czatu); nipWgKrs — NIP z odpisu KRS.
+export function sprawdzNumer(x, mf, { nipyInne = [], nipWgKrs = null } = {}) {
+  const problemy = [], info = [];
+  const inne = [...new Set(nipyInne.filter((n) => n && n !== x.nip))];
+  if (inne.length) problemy.push(`czaty podały różne numery: ${[x.nip, ...inne].join(" / ")}`);
+  if (!czyNip(x.nip)) {
+    problemy.unshift(`NIP ${x.nip || "(pusty)"} ma złą sumę kontrolną`);
+    return { problemy, info, wykreslona: null };
+  }
+  if (!mf || mf.brak || mf.blad) {
+    problemy.unshift(`MF: ${mf?.blad || "NIP nie występuje w Białej Liście"}`);
+    return { problemy, info, wykreslona: null };
+  }
+  if (mf.krs && x.krs && mf.krs !== x.krs) problemy.push(`KRS wg MF ${mf.krs} ≠ KRS wg modelu ${x.krs}`);
+  if (nipWgKrs && nipWgKrs !== x.nip) problemy.push(`NIP wg KRS ${nipWgKrs} ≠ ${x.nip}`);
+  if (mf.dataWykreslenia) problemy.push(`MF: podmiot wykreślony ${mf.dataWykreslenia}`);
+  if (x.nazwa_spolki && mf.nazwa && podobienstwoNazw(mf.nazwa, x.nazwa_spolki) < 0.5) info.push(`czat podał spółkę „${x.nazwa_spolki}”, w rejestrze jest „${mf.nazwa}”`);
+  return { problemy, info, wykreslona: mf.dataWykreslenia || null };
+}
+
+// Przelicza status tożsamości firmy na zapisanych danych (bez zapytań do rejestrów), np. po zmianie
+// reguł. Zachowuje akceptację ręczną i wynik modelu "niska pewność". Zwraca true, gdy coś się zmieniło.
+export function przeliczTozsamosc(f) {
+  const t = f.tozsamosc;
+  if (!t || !t.nip) return false;
+  const przed = JSON.stringify([t.status, t.powod, t.info, t.wykreslona, f.uwagiTozsamosci]);
+  const nipWgKrs = f.rejestr && !f.rejestr.blad ? f.rejestr.nip || null : null;
+  const ocena = sprawdzNumer(t, t.mf, { nipyInne: f.nipyInne || [], nipWgKrs });
+  const problemy = [...ocena.problemy];
+  if (t.pewnosc === "niska") problemy.push(`model: niska pewność (${t.uwagi || ""})`);
+  t.status = problemy.length ? "KONFLIKT" : "OK";
+  t.powod = problemy.join("; ") || null;
+  t.info = ocena.info;
+  t.wykreslona = ocena.wykreslona;
+  delete f.uwagiTozsamosci;
+  if (f.etapy && f.etapy.tozsamosc && /^(OK|KONFLIKT)$/.test(f.etapy.tozsamosc)) f.etapy.tozsamosc = t.status;
+  return przed !== JSON.stringify([t.status, t.powod, t.info, t.wykreslona, f.uwagiTozsamosci]);
+}
+
+// Firma bez NIP-u z decyzji właściciela (krok 2, „Bez NIP-u, idzie dalej”): marka zagraniczna bez
+// polskiej spółki albo polska spółka to tylko franczyzobiorca, dystrybutor czy magazyn (reguła B3:
+// klasyfikujemy właściciela marki). Właściciela ustala śledztwo ze źródeł globalnych.
+export const bezNipu = (t) => !!t?.bezNip;
+export function tozsamoscBezNipu(nazwa, data) {
+  return { nazwa_marki: nazwa, nip: null, krs: null, bezNip: true, status: "BEZ_NIP", powod: null, zrodla: ["decyzja właściciela: bez polskiego NIP-u"], pewnosc: "wysoka", zModelu: false, data };
+}
+
+// Spółka wykreślona to osobny przypadek: marka upadła albo działa pod nową spółką. Decyzja
+// (usuń / szukaj nowego numeru) należy do właściciela, więc panel pokazuje to jako osobną grupę.
+export function tylkoWykreslona(t) {
+  return !!t?.wykreslona && String(t.powod || "").split("; ").every((p) => /^MF: podmiot wykreślony/.test(p));
+}
+
 export function tozsamoscDoAkceptacji(t) {
   if (!t || t.status !== "KONFLIKT") return null;
   if (t.zaakceptowana) return `numer zaakceptowany ręcznie mimo: ${t.powod || "ostrzeżenia rejestrów"}`;
@@ -92,6 +149,7 @@ export function ocenPewnosc(firma) {
   const akceptacja = tozsamoscDoAkceptacji(t);
   if (akceptacja) uwagi.push(`tożsamość: ${akceptacja}`);
   else if (t.status === "KONFLIKT") konflikty.push(`tożsamość: ${t.powod || "MF, KRS i nazwa marki nie zgadzają się"}`);
+  if (bezNipu(t)) uwagi.push("tożsamość: bez polskiego NIP-u (decyzja w kroku 2); właściciel ustalony ze źródeł poza rejestrami polskimi");
   if (t.istniejeWBazie && firma.tryb !== "reweryfikacja") uwagi.push(`firma jest już w bazie jako ${t.istniejeWBazie.slug} (${t.istniejeWBazie.country_code})`);
 
   // 2. Śledztwo vs kontrola
@@ -137,7 +195,7 @@ export function ocenPewnosc(firma) {
     const jest = osoba100 || lancuch.some((o) => podobienstwoNazw(o.podmiot, w.nazwa) >= 0.5);
     if (!jest) konflikty.push(`KRS: 100% ma "${w.nazwa}", a łańcuch go nie zawiera`);
   }
-  if (rej.blad) uwagi.push(`KRS: ${rej.blad}`);
+  if (rej.blad && !bezNipu(t)) uwagi.push(`KRS: ${rej.blad}`);
   if ((rej.giełda?.akcjonariusze || []).length) {
     const najw = rej.giełda.akcjonariusze.filter((a) => !/pozostali|pozostałe|free float|inni/i.test(a.nazwa)).sort((a, b) => (b.procGlosow || b.procKapitalu || 0) - (a.procGlosow || a.procKapitalu || 0))[0];
     if (najw && !lancuch.some((o) => podobienstwoNazw(o.podmiot, najw.nazwa) >= 0.4)) uwagi.push(`akcjonariat GPW: największy pakiet "${najw.nazwa}" (${najw.procGlosow ?? najw.procKapitalu}%) nie występuje w łańcuchu`);

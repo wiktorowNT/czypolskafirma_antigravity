@@ -6,6 +6,10 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Suspense } from "react"
 import { serializeJsonLd } from "@/lib/json-ld"
+import { klientAdsense } from "@/lib/reklamy"
+import Script from "next/script"
+
+const adsenseClient = klientAdsense()
 
 // latin-ext jest niezbędny dla polskich diakrytyków (ą, ę, ż, ó...) —
 // bez niego przeglądarka renderuje je z fontu zastępczego.
@@ -64,6 +68,8 @@ export const metadata: Metadata = {
     icon: "/icon.png",
     apple: "/icon.png",
   },
+  // Weryfikacja witryny w AdSense (metoda „tag meta”), gdy reklamy są włączone.
+  ...(adsenseClient ? { other: { "google-adsense-account": adsenseClient } } : {}),
 }
 
 export default function RootLayout({
@@ -114,6 +120,18 @@ export default function RootLayout({
         <Header />
         {children}
         <Footer />
+        {/* Google AdSense (i jego komunikat o zgodach RODO) — tylko gdy w data/reklamy.json jest
+            identyfikator wydawcy. Przez next/script, bo skrypt dopisuje własne tagi do <head>
+            i jako zwykły <script> w <head> psuł hydratację Reacta. */}
+        {adsenseClient && (
+          <Script
+            id="adsense"
+            async
+            strategy="afterInteractive"
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
+            crossOrigin="anonymous"
+          />
+        )}
       </body>
     </html>
   )

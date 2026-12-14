@@ -10,8 +10,8 @@ export function SupportSection() {
               Podoba Ci się ten projekt? Możesz go wesprzeć, stawiając kawę!
             </h2>
             <p className="mt-2.5 text-[15.5px] leading-relaxed text-[#d6d0c6]">
-              Projekt utrzymuje się wyłącznie z dobrowolnego wsparcia — bez reklam i sponsorów.
-              Wsparcie idzie na rozwój bazy, weryfikację źródeł i utrzymanie serwisu.
+              Projekt jest niezależny: żadna firma nie może kupić werdyktu. Twoje wsparcie idzie
+              na rozwój bazy, weryfikację źródeł i utrzymanie serwisu.
             </p>
           </div>
           <div className="flex flex-col items-start lg:items-end gap-2 flex-shrink-0">

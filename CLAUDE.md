@@ -45,6 +45,18 @@ https://czypolskafirmalive-git-develop-wiktorow123-3833s-projects.vercel.app/
 
 Szczegóły: `docs/DEVELOPMENT_WORKFLOW.md`.
 
+> **⚠️ Hosting produkcji: Cloudflare Workers (od 12.11.2026).** Vercel wyłączył wdrożenia
+> po wyczerpaniu limitu. **Decyzja 13.12.2026: zostajemy na Cloudflare**, bo projekt ma być
+> darmowy, a ruch (ok. 0,8–2 mln żądań na 30 dni) przekracza darmowy limit Vercela (1 mln).
+> Nie proponuj płatnych planów. Vercel służy tylko do podglądu `develop`. Obowiązuje:
+> - `main` zostaje czystym Next.js pod Vercel. Wszystko, co dotyczy Cloudflare (vinext,
+>   `worker/`, `cloudflare.config.ts`, `vite.config.ts`, `tools/cloudflare/`), jest **tylko
+>   na gałęzi `cloudflare`** — nie scalaj jej do `develop` ani `main`.
+> - Wdrożenie robi `.github/workflows/wdrozenie-cloudflare.yml`: push do `main` (oraz
+>   codziennie ok. północy i ręcznie) → `main` + gałąź `cloudflare` → build → Cloudflare.
+> - Nie usuwaj tego workflow, bo publikacja przestałaby aktualizować stronę.
+> - Opis i ewentualne kroki powrotu na Vercel: `docs/DEVELOPMENT_WORKFLOW.md`, sekcja 6.
+
 ---
 
 ## 3. Stack technologiczny
@@ -55,7 +67,7 @@ Szczegóły: `docs/DEVELOPMENT_WORKFLOW.md`.
 | Frontend      | React 19, Tailwind CSS **v4**, komponenty na bazie Radix UI       |
 | Ikony         | lucide-react                                                       |
 | Baza / backend| Supabase (`@supabase/supabase-js`) — tabela `companies`             |
-| Hosting       | Vercel                                                             |
+| Hosting       | Produkcja: Cloudflare Workers (gałąź `cloudflare`); Vercel: podgląd `develop` |
 | Skrypty       | Node.js (ESM `.mjs`) — czyszczenie danych, aktualizacja URL-i, loga |
 
 Runtime: Node 22. Menedżer pakietów: npm.
@@ -152,6 +164,7 @@ zatwierdzenia właściciela. Pełna procedura: `docs/SOP_dodawanie_firm.md`.
   robi (proces, workflow, narzędzie), dopisz notatkę: `{ id, data, tekst, proces, autor: "Claude" }`
   (id w formacie `RRRR-MM-DD-cokolwiek`, `proces` = id karty z `PROCESY.md` albo null).
 - `data/panel/metryki.json` — metryki miesięczne wpisywane przez właściciela w panelu.
+- `docs/PLAN_ROZWOJU_2026-11.md` — plan rozwoju XI 2026 – II 2027 (sezon → pomiar → decyzja); na pytanie „co dalej z projektem?” zacznij od niego
 - `docs/DEVELOPMENT_WORKFLOW.md` — workflow git i proces akceptacji
 - `docs/SOP_dodawanie_firm.md` — automat dodawania firm i przegląd partii
 - `docs/METODOLOGIA_V2_przypadki_brzegowe.md` — drzewo decyzyjne i reguły brzegowe (wersja obowiązująca)

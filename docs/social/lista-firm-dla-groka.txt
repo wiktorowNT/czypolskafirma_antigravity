@@ -1,0 +1,1367 @@
+LISTA FIRM CZYPOLSKAFIRMA.PL (stan bazy: 2026-11-08, 1363 marek)
+Format: Marka | werdykt | kraj kapitału | slug
+Profil firmy: https://czypolskafirma.pl/firma/[slug]
+
+\& Other Stories | Zagraniczna | SE | other-stories
+10Clouds | Polska | PL | 10clouds
+11 bit studios | Polska | PL | 11-bit-studios
+366 Concept | Polska | PL | 366-concept
+4F | Polska | PL | 4f
+4Move | Polska | PL | 4move
+5.10.15. | Polska | PL | 5-10-15
+50 Style | Zagraniczna | GB | 50-style
+8x4 | Zagraniczna | DE | 8x4
+A. Blikle | Polska | PL | a-blikle
+a2mobile | Polska | PL | a2mobile
+ABB | Zagraniczna | CH | abb
+Abbott | Zagraniczna | US | abbott
+AbbVie | Zagraniczna | US | abbvie
+ABC | Zagraniczna | PT | abc
+Abra | Polska | PL | abra
+Acer | Zagraniczna | TW | acer
+Acidolac | Polska | PL | acidolac
+Actimel | Zagraniczna | FR | actimel
+Action | Zagraniczna | GB | action
+Activia | Zagraniczna | FR | activia
+Adamed Pharma | Polska | PL | adamed-pharma
+Adamietz | Polska | PL | adamietz
+AEG | Zagraniczna | SE | aeg
+Aero2 | Polska | PL | aero2
+Affidea | Zagraniczna | BE | affidea
+Aflofarm | Polska | PL | aflofarm
+Agata Meble | Polska | PL | agata-meble
+Agora | Polska | PL | agora
+Airbnb | Zagraniczna | US | airbnb
+Ajax | Zagraniczna | US | ajax
+Aksam | Polska | PL | aksam
+ALAB laboratoria | Zagraniczna | DE | alab-laboratoria
+Aldesa | Zagraniczna | CN | aldesa
+Alfa Romeo | Zagraniczna | IT | alfa-romeo
+Alienware | Zagraniczna | US | alienware
+AliExpress | Zagraniczna | CN | aliexpress
+Alior Bank | Polska | PL | alior-bank
+Alka-Seltzer | Zagraniczna | DE | alka-seltzer
+All in! Games | Polska | PL | all-in-games
+Allegro | Polska | PL | allegro
+Allianz | Zagraniczna | DE | allianz
+Allnutrition | Polska | PL | allnutrition
+Almette | Zagraniczna | DE | almette
+Alpinus | Polska | PL | alpinus
+Alpro | Zagraniczna | FR | alpro
+Alstal | Polska | PL | alstal
+Alter Art | Polska | PL | alter-art
+Amazon | Zagraniczna | US | amazon
+Amazon Web Services | Zagraniczna | US | amazon-web-services
+Ambra | Zagraniczna | DE | ambra
+American Heart of Poland | Zagraniczna | IT | american-heart-of-poland
+Amgen | Zagraniczna | US | amgen
+Amic Energy | Polska | PL | amic-energy
+Amplifon | Zagraniczna | IT | amplifon
+Amway | Zagraniczna | US | amway
+Anatol | Polska | PL | anatol
+Android | Zagraniczna | US | android
+Ania Kruk | Polska | PL | ania-kruk
+Animex Foods | Zagraniczna | CN | animex-foods
+Answear.com | Polska | PL | answear-com
+Anwen | Polska | PL | anwen
+Apart | Polska | PL | apart
+Apator | Polska | PL | apator
+Apis Natural Cosmetics | Polska | PL | apis-natural-cosmetics
+Apple | Zagraniczna | US | apple
+Aptamil | Zagraniczna | FR | aptamil
+Apteki Gemini | Zagraniczna | CZ | apteki-gemini
+Aquafresh | Zagraniczna | GB | aquafresh
+Archicom | Zagraniczna | HU | archicom
+Arctic | Polska | PL | arctic
+Arhelan | Polska | PL | arhelan
+Ariston | Zagraniczna | IT | ariston
+Arket | Zagraniczna | SE | arket
+Arla | Zagraniczna | DK | arla
+Armatura Kraków | Polska | PL | armatura-krakow
+Arriva | Zagraniczna | US | arriva
+Artengo | Zagraniczna | FR | artengo
+Artifex Mundi | Polska | PL | artifex-mundi
+Artistry | Zagraniczna | US | artistry
+ASICS | Zagraniczna | JP | asics
+ASKO | Zagraniczna | CN | asko
+Aspirin | Zagraniczna | DE | aspirin
+Asseco | Polska | PL | asseco
+Asta Net | Polska | PL | asta-net
+Astra | Polska | PL | astra
+ASUS ROG | Zagraniczna | TW | asus-rog
+Atal | Polska | PL | atal
+Atlantic | Polska | PL | atlantic
+Atlas | Polska | PL | atlas
+Atos | Zagraniczna | FR | atos
+Auchan | Zagraniczna | FR | auchan
+Audi | Zagraniczna | DE | audi
+Audioteka | Polska | PL | audioteka
+Auto Partner | Polska | PL | auto-partner
+Autodoc | Zagraniczna | DE | autodoc
+Autopay | Polska | PL | autopay
+Autosan | Polska | PL | autosan
+Avec Pharma | Polska | PL | avec-pharma
+Aveda | Zagraniczna | US | aveda
+Avenga | Zagraniczna | CZ | avenga
+Avon | Zagraniczna | US | avon
+Baby Design | Polska | PL | baby-design
+Babybel | Zagraniczna | FR | babybel
+BabyOno | Polska | PL | babyono
+Badura | Polska | PL | badura
+Bafra Kebab | Polska | PL | bafra-kebab
+Bahlsen | Zagraniczna | DE | bahlsen
+Bakalland | Polska | PL | bakalland
+Balcerzak | Zagraniczna | DE | balcerzak
+Bandi Cosmetics | Polska | PL | bandi-cosmetics
+Bank Millennium | Zagraniczna | PT | millennium
+Bank Pekao | Polska | PL | pekao
+Bank Pocztowy | Polska | PL | bank-pocztowy
+Barilla | Zagraniczna | IT | barilla
+Barum | Zagraniczna | DE | barum
+Barwa | Polska | PL | barwa
+Barwa Cosmetics | Polska | PL | barwa-cosmetics
+Basia | Zagraniczna | AT | basia
+Bath \& Body Works | Zagraniczna | US | bath-body-works
+Bausch Health | Zagraniczna | CA | bausch-health
+Bayer | Zagraniczna | DE | bayer
+Beckers | Zagraniczna | SE | beckers
+Beiersdorf | Zagraniczna | DE | beiersdorf
+Beko | Zagraniczna | TR | beko
+Bel Polska | Zagraniczna | FR | bel-polska
+Belvedere | Zagraniczna | FR | belvedere
+Benefit Systems | Polska | PL | benefit-systems
+Benix | Polska | PL | benix
+Bepanthen | Zagraniczna | DE | bepanthen
+BeRAW | Polska | PL | beraw
+Berlin Chemie Menarini | Zagraniczna | IT | berlin-chemie-menarini
+Berlin Döner Kebap | Polska | PL | berlin-doner-kebap
+Berlinki | Zagraniczna | CN | berlinki
+Bershka | Zagraniczna | ES | bershka
+Beskidzkie | Polska | PL | beskidzkie
+BEST | Polska | PL | best
+Betclic | Zagraniczna | FR | betclic
+Betfan | Polska | PL | betfan
+Betley | Polska | PL | betley
+BFF | Zagraniczna | IT | bff
+Bialcon | Polska | PL | bialcon
+Biedronka | Zagraniczna | PT | biedronka
+Bielenda | Polska | PL | bielenda
+Biesiadowo | Polska | PL | biesiadowo
+Billionaire Casino | Zagraniczna | FI | billionaire-casino
+Binance | Zagraniczna | CA | binance
+Bioderma | Zagraniczna | FR | bioderma
+Biofarm | Polska | PL | biofarm
+Bioliq | Polska | PL | bioliq
+Bioton | Zagraniczna | CN | bioton
+BlaBlaCar | Zagraniczna | FR | blablacar
+Black Boss | Polska | PL | black-boss
+Black Energy | Polska | PL | black-energy
+BLIK | Polska | PL | blik
+Bloober Team | Polska | PL | bloober-team
+BMW | Zagraniczna | DE | bmw
+BMW Motorrad | Zagraniczna | DE | bmw-motorrad
+BNP Paribas | Zagraniczna | FR | bnp-paribas
+Bobbi Brown | Zagraniczna | US | bobbi-brown
+Bobby Burger | Polska | PL | bobby-burger
+BoConcept | Zagraniczna | GB | boconcept
+Body Chief | Polska | PL | body-chief
+Bodzio | Polska | PL | bodzio
+Boehringer Ingelheim | Zagraniczna | DE | boehringer-ingelheim
+Boldare | Polska | PL | boldare
+Bolt | Zagraniczna | EE | bolt
+Bolt Food | Zagraniczna | EE | bolt-food
+Bondex | Zagraniczna | US | bondex
+Bonduelle | Zagraniczna | FR | bonduelle
+Bonito.pl | Polska | PL | bonito-pl
+Bonprix | Zagraniczna | DE | bonprix
+Booking.com | Zagraniczna | US | booking-com
+Booksy | Polska | PL | booksy
+Bopon | Polska | PL | bopon
+Bosch | Zagraniczna | DE | bosch
+Bosman | Zagraniczna | DK | bosman
+BOSS | Zagraniczna | GB | boss
+Boss Beer | Polska | PL | boss-beer
+BOŚ Bank | Polska | PL | bos
+Botox | Zagraniczna | US | botox
+Bourjois | Zagraniczna | DE | bourjois
+BP | Zagraniczna | GB | bp
+BPS | Polska | PL | bps
+Bracia Sadownicy | Polska | PL | bracia-sadownicy
+Brainhub | Polska | PL | brainhub
+Brainly | Polska | PL | brainly
+Brand24 | Zagraniczna | US | brand24
+Bricoman | Zagraniczna | FR | bricoman
+Bridgestone | Zagraniczna | JP | bridgestone
+British American Tobacco | Zagraniczna | GB | bat
+Broel | Polska | PL | broel
+Bros | Polska | PL | bros
+Browar Amber | Polska | PL | browar-amber
+Browar Fortuna | Polska | PL | browar-fortuna
+Browar Kormoran | Polska | PL | browar-kormoran
+Browar Witnica | Polska | PL | browar-witnica
+Browary Regionalne Jakubiak | Polska | PL | browary-regionalne-jakubiak
+Brubeck | Polska | PL | brubeck
+BSH | Zagraniczna | DE | bsh
+Btwin | Zagraniczna | FR | btwin
+Budimex | Zagraniczna | ES | budimex
+Bumble and bumble | Zagraniczna | US | bumble-and-bumble
+Burberry | Zagraniczna | GB | burberry
+Burda Media | Zagraniczna | DE | burda-media
+BYD | Zagraniczna | CN | byd
+Bydgoskie Meble | Zagraniczna | US | bydgoskie-meble
+Bytom | Polska | PL | bytom
+C\&A | Zagraniczna | NL | c-a
+Calvin Klein | Zagraniczna | US | calvin-klein
+Calypso Fitness | Polska | PL | calypso-fitness
+Calzedonia | Zagraniczna | IT | calzedonia
+Camel | Zagraniczna | JP | camel
+Cameleo | Polska | PL | cameleo
+Canal+ | Zagraniczna | FR | canal
+Canesten | Zagraniczna | DE | canesten
+Canon | Zagraniczna | JP | canon
+Canpol babies | Polska | PL | canpol-babies
+Capgemini | Zagraniczna | FR | capgemini
+Cappy | Zagraniczna | US | cappy
+Carefree | Zagraniczna | US | carefree
+Carlsberg | Zagraniczna | DK | carlsberg
+Carry | Polska | PL | carry
+Cashmere | Zagraniczna | JP | cashmere
+Castello | Zagraniczna | DK | castello
+Castorama | Zagraniczna | GB | castorama
+CCC | Polska | PL | ccc
+CD Projekt Red | Polska | PL | cd-projekt-red
+CDA.pl | Polska | PL | cda-pl
+Cedrob | Polska | PL | cedrob
+Celia | Zagraniczna | JP | celia
+Cellnex | Zagraniczna | ES | cellnex
+Ceneo | Polska | PL | ceneo
+Centrum | Zagraniczna | GB | centrum
+Centrum Medyczne Damiana | Zagraniczna | SE | centrum-medyczne-damiana
+Centrum Wina | Zagraniczna | DE | centrum-wina
+Ceresit | Zagraniczna | DE | ceresit
+Cersanit | Polska | PL | cersanit
+CFE | Zagraniczna | BE | cfe
+Chata Polska | Polska | PL | chata-polska
+Chery | Zagraniczna | CN | chery
+Chillizet | Polska | PL | chillizet
+Chio | Zagraniczna | DE | chio
+Chrome | Zagraniczna | US | chrome
+CI Games | Polska | PL | ci-games
+Ciech (Qemetica) | Polska | PL | ciech-qemetica
+Ciechan | Polska | PL | ciechan
+Cin\&Cin | Zagraniczna | DE | cin-cin
+Cinema City | Zagraniczna | GB | cinema-city
+Circle K | Zagraniczna | CA | circle-k
+Cisowianka | Polska | PL | cisowianka
+Cisowianka Nałęczów Zdrój | Polska | PL | cisowianka-naleczow-zdroj
+Citi Handlowy | Zagraniczna | US | citi-handlowy
+Citroën | Zagraniczna | IT | citroen
+Clever | Polska | PL | clever
+Clinique | Zagraniczna | US | clinique
+Clochee | Polska | PL | clochee
+Clovin | Polska | PL | clovin
+Coalition | Polska | PL | coalition
+Cobi | Polska | PL | cobi
+Coca-Cola | Zagraniczna | US | coca-cola
+Coccodrillo | Polska | PL | coccodrillo
+Coffeedesk | Polska | PL | coffeedesk
+Colgate | Zagraniczna | US | colgate
+Colgate-Palmolive | Zagraniczna | US | colgate-palmolive
+Colian | Polska | PL | colian
+Columbia | Zagraniczna | US | columbia
+Columbus Energy | Polska | PL | columbus-energy
+Com40 | Polska | PL | com40
+Comarch | Zagraniczna | LU | comarch
+Comforty | Polska | PL | comforty
+Continental | Zagraniczna | DE | continental
+Coral Travel | Zagraniczna | TR | coral-travel
+Cornette | Polska | PL | cornette
+COS | Zagraniczna | SE | cos
+Costa Coffee | Zagraniczna | US | costa-coffee
+Coty | Zagraniczna | DE | coty
+CoverGirl | Zagraniczna | DE | covergirl
+Crédit Agricole | Zagraniczna | FR | credit-agricole
+Creepy Jar | Polska | PL | creepy-jar
+Cremona | Polska | PL | cremona
+Cropp | Polska | PL | cropp
+Cukiernia Sowa | Polska | PL | cukiernia-sowa
+Cydr Lubelski | Zagraniczna | DE | cydr-lubelski
+Cyfrowe.pl | Zagraniczna | DE | cyfrowe-pl
+Czaniecki | Polska | PL | czaniecki
+CzuCzu | Polska | PL | czuczu
+Dacia | Zagraniczna | FR | dacia
+Danone | Zagraniczna | FR | danone
+Danonki | Zagraniczna | FR | danonki
+Davidoff | Zagraniczna | CH | davidoff
+Dawtona | Polska | PL | dawtona
+De'Longhi | Zagraniczna | IT | de-longhi
+Dealz | Zagraniczna | ZA | dealz
+Deante | Polska | PL | deante
+Decathlon | Zagraniczna | FR | decathlon
+DecoMorreno | Polska | PL | decomorreno
+DeeZee | Polska | PL | deezee
+Defro | Polska | PL | defro
+Dekoral | Polska | PL | dekoral
+Dekpol | Polska | PL | dekpol
+Delecta | Polska | PL | delecta
+Delic-Pol | Zagraniczna | US | delic-pol
+Delikatesy Centrum | Zagraniczna | PT | delikatesy-centrum
+Delisana | Zagraniczna | US | delisana
+Dell | Zagraniczna | US | dell
+Dermika | Polska | PL | dermika
+Desmoxan | Polska | PL | desmoxan
+Desperados | Zagraniczna | NL | desperados
+Develey | Zagraniczna | DE | develey
+Develia | Polska | PL | develia
+DeWalt | Zagraniczna | US | dewalt
+Dębica | Zagraniczna | US | debica
+DHL | Zagraniczna | DE | dhl
+Diagnostyka | Polska | PL | diagnostyka
+Diamant | Zagraniczna | DE | diamant
+Disney | Zagraniczna | US | disney
+Diverse Extreme Team | Polska | PL | diverse-extreme-team
+dm drogerie markt | Zagraniczna | DE | dm-drogerie-markt
+Docplanner | Polska | PL | docplanner
+Dolina Noteci | Polska | PL | dolina-noteci
+Domino's Pizza | Zagraniczna | US | domino-s-pizza
+Domyos | Zagraniczna | FR | domyos
+Dorato | Zagraniczna | DE | dorato
+DOZ Dbam o Zdrowie | Polska | PL | doz-dbam-o-zdrowie
+DP Drogerie Polskie | Polska | PL | dp-drogerie-polskie
+DPD | Zagraniczna | FR | dpd
+Dr Gerard | Zagraniczna | ES | dr-gerard
+Dr Irena Eris | Polska | PL | dr-irena-eris
+Dr. Max | Zagraniczna | CZ | dr-max
+dr.Prakti | Polska | PL | dr-prakti
+Drewnochron | Zagraniczna | US | drewnochron
+Drobimex | Zagraniczna | DE | drobimex
+Drogerie Natura | Zagraniczna | DE | drogerie-natura
+Drogerie Polskie | Polska | PL | drogerie-polskie
+Drosed | Zagraniczna | FR | drosed
+DRUTEX | Polska | PL | drutex
+Duka | Polska | PL | duka
+Dulux | Zagraniczna | NL | dulux
+Duna | Zagraniczna | HU | duna
+Duplo | Zagraniczna | IT | duplo
+Duży Ben | Zagraniczna | PT | duzy-ben
+DXC Technology | Zagraniczna | US | dxc-technology
+Dyson | Zagraniczna | GB | dyson
+Dywilan | Polska | PL | dywilan
+Dziennik Gazeta Prawna | Polska | PL | dziennik-gazeta-prawna
+Dziennik.pl | Polska | PL | dziennik-pl
+Dzik | Polska | PL | dzik
+E. Wedel | Zagraniczna | KR | e-wedel
+E.ON | Zagraniczna | DE | e-on
+eBilet.pl | Polska | PL | ebilet-pl
+Ecco | Zagraniczna | DK | ecco
+Ecco Holiday | Polska | PL | ecco-holiday
+Echo Investment | Zagraniczna | HU | echo-investment
+EcoTank | Zagraniczna | JP | ecotank
+Ehrmann | Zagraniczna | DE | ehrmann
+Einhell | Zagraniczna | DE | einhell
+Ekipa | Polska | PL | ekipa
+Eko-Okna | Polska | PL | eko-okna
+Eldom | Polska | PL | eldom
+ElectroMobility Poland | Polska | PL | electromobility-poland
+Elektrotim | Polska | PL | elektrotim
+Eleven Sports | Polska | PL | eleven-sports
+ElevenLabs | Polska | PL | elevenlabs
+Elle | Zagraniczna | FR | elle
+elmex | Zagraniczna | US | elmex
+Emitel | Zagraniczna | CA | emitel
+Empik | Polska | PL | empik
+Endorfy | Polska | PL | cooling-endorfy
+Enea | Polska | PL | enea
+Enel-Med | Polska | PL | enel-med
+Energa | Polska | PL | energa
+Energylandia | Polska | PL | energylandia
+Enter Air | Polska | PL | enter-air
+eobuwie.pl | Polska | PL | eobuwie-pl
+EPAM Systems | Zagraniczna | US | epam-systems
+Epson | Zagraniczna | JP | epson
+Erbud | Zagraniczna | DE | erbud
+ERGO Hestia | Zagraniczna | DE | ergo-hestia
+Erkado | Polska | PL | erkado
+Erli | Polska | PL | erli
+Erste Bank | Zagraniczna | AT | erste-bank
+eSky | Polska | PL | esky
+Esotiq | Polska | PL | esotiq
+Esperanza | Polska | PL | esperanza
+Espiro | Polska | PL | espiro
+Espumisan | Zagraniczna | IT | espumisan
+Essity | Zagraniczna | SE | essity
+Estée Lauder | Zagraniczna | US | estee-lauder
+Etat Pur | Zagraniczna | FR | etat-pur
+Eucerin | Zagraniczna | DE | eucerin
+Euromaster | Zagraniczna | FR | euromaster
+Eurovia | Zagraniczna | FR | eurovia
+Euvic | Polska | PL | euvic
+Eveline Cosmetics | Polska | PL | eveline-cosmetics
+evian | Zagraniczna | FR | evian
+Evil West | Zagraniczna | SE | evil-west
+EXATEL | Polska | PL | exatel
+Exim Tours | Zagraniczna | DE | exim-tours
+eZebra | Polska | PL | ezebra
+Fa | Zagraniczna | DE | fa
+Facebook | Zagraniczna | US | meta-facebook
+FAKRO | Polska | PL | fakro
+Fakt | Zagraniczna | CH | fakt
+Falconeri | Zagraniczna | IT | falconeri
+Familijne | Polska | PL | familijne
+Fanex | Zagraniczna | DK | fanex
+Fanta | Zagraniczna | US | fanta
+Farmona | Polska | PL | farmona
+FB Antczak | Polska | PL | fb-antczak
+Federico Mahora | Polska | PL | federico-mahora
+FedEx | Zagraniczna | US | fedex
+Felix | Zagraniczna | DE | felix
+Ferrari | Zagraniczna | IT | ferrari
+Ferrero | Zagraniczna | IT | ferrero
+Ferrero Rocher | Zagraniczna | IT | ferrero-rocher
+Ferro | Polska | PL | ferro
+Fiat | Zagraniczna | IT | fiat
+Fibaro | Zagraniczna | IT | fibaro
+Fiberhost | Zagraniczna | AU | fiberhost
+Fielmann | Zagraniczna | DE | fielmann
+FilmBox | Zagraniczna | FR | filmbox
+Filmweb | Polska | PL | filmweb
+Firestone | Zagraniczna | JP | firestone
+Fiskars | Zagraniczna | FI | fiskars
+Fitella | Polska | PL | fitella
+Flavamed | Zagraniczna | IT | flavamed
+FlixBus | Zagraniczna | DE | flixbus
+Flying Tiger Copenhagen | Zagraniczna | GB | flying-tiger-copenhagen
+Flying Wild Hog | Zagraniczna | SE | flying-wild-hog
+FM World | Polska | PL | fm-world
+Foodcare | Polska | PL | foodcare
+forBET | Zagraniczna | CZ | forbet
+Forclaz | Zagraniczna | FR | forclaz
+Ford | Zagraniczna | US | ford
+Forsal.pl | Polska | PL | forsal-pl
+Forte | Polska | PL | forte
+Fortum | Zagraniczna | FI | fortum
+Foxy | Zagraniczna | IT | foxy
+FREENOW | Zagraniczna | US | freenow
+FreeStyle Libre | Zagraniczna | US | freestyle-libre
+Fresco | Zagraniczna | DE | fresco
+Frisco.pl | Zagraniczna | PT | frisco-pl
+Frontline | Zagraniczna | DE | frontline
+Frosch | Zagraniczna | DE | frosch
+Frosta | Zagraniczna | DE | frosta
+Frostpunk | Polska | PL | frostpunk
+Frugo | Polska | PL | frugo
+Fujitsu | Zagraniczna | JP | fujitsu
+Fuksiarz | Zagraniczna | SE | fuksiarz
+Fulda | Zagraniczna | US | fulda
+Future Processing | Polska | PL | future-processing
+Gaggenau | Zagraniczna | DE | gaggenau
+Gandalf | Polska | PL | gandalf
+Gardena | Zagraniczna | SE | gardena
+Garmin | Zagraniczna | US | garmin
+Gatta | Polska | PL | gatta
+Gazeta Wyborcza | Polska | PL | gazeta-wyborcza
+Geberit | Zagraniczna | CH | geberit
+Gedeon Richter | Zagraniczna | HU | gedeon-richter
+Gellwe | Polska | PL | gellwe
+General Tire | Zagraniczna | DE | general-tire
+Generali | Zagraniczna | IT | generali
+Gerda | Polska | PL | gerda
+GetResponse | Polska | PL | getresponse
+Ghelamco | Zagraniczna | BE | ghelamco
+Gilead Sciences | Zagraniczna | US | gilead-sciences
+Gino Rossi | Polska | PL | gino-rossi
+Gislaved | Zagraniczna | DE | gislaved
+Glamour | Zagraniczna | US | glamour
+glo | Zagraniczna | GB | glo
+GLS | Zagraniczna | CZ | gls
+Gmail | Zagraniczna | US | gmail
+GOG GALAXY | Polska | PL | gog-galaxy
+GOG.com | Polska | PL | gog-com
+Going. | Polska | PL | going
+Goldbeck | Zagraniczna | DE | goldbeck
+Goldenmark | Polska | PL | goldenmark
+Goldsaver | Polska | PL | goldsaver
+Goodyear | Zagraniczna | US | goodyear
+Google Cloud | Zagraniczna | US | google-cloud
+Google Maps | Zagraniczna | US | google-maps
+Goplana | Polska | PL | goplana
+Gorenje | Zagraniczna | CN | gorenje
+Graal | Zagraniczna | DE | graal
+Graceland | Zagraniczna | DE | graceland
+Granna | Polska | PL | granna
+Grecos | Polska | PL | grecos
+Green Caffè Nero | Zagraniczna | GB | green-caffe-nero
+Green Hell | Polska | PL | green-hell
+Grohe | Zagraniczna | JP | grohe
+Groszek | Zagraniczna | PT | groszek
+Gruby Benek | Polska | PL | gruby-benek
+Grupa Azoty | Polska | PL | grupa-azoty
+Grupa Maspex | Polska | PL | grupa-maspex
+Grupa Żywiec | Zagraniczna | NL | grupa-zywiec
+Grycan | Polska | PL | grycan
+Grześki | Polska | PL | grzeski
+GSK | Zagraniczna | GB | gsk
+Gucci | Zagraniczna | FR | gucci
+GUESS | Zagraniczna | US | guess
+Gülermak | Zagraniczna | TR | gulermak
+H\&M | Zagraniczna | SE | h-m
+Hada Labo Tokyo | Zagraniczna | JP | hada-labo-tokyo
+Hagi | Polska | PL | hagi
+Haier | Zagraniczna | CN | haier
+Haleon | Zagraniczna | GB | haleon
+HalfPrice | Polska | PL | halfprice
+Halmar | Polska | PL | halmar
+Hałupczok | Polska | PL | halupczok
+Hankook | Zagraniczna | KR | hankook
+Hansaplast | Zagraniczna | DE | hansaplast
+Happs | Polska | PL | happs
+Haribo | Zagraniczna | DE | haribo
+Harnaś | Zagraniczna | DK | harnas
+Hascovir | Polska | PL | hascovir
+HBO Max | Zagraniczna | US | max-hbo
+Hean | Polska | PL | hean
+Heartgard | Zagraniczna | DE | heartgard
+Hebe | Zagraniczna | PT | hebe
+Heineken | Zagraniczna | NL | heineken
+Helio | Polska | PL | helio
+Helios | Polska | PL | helios
+Hellena | Polska | PL | hellena
+Helvetia | Zagraniczna | US | helvetia
+Henderson | Polska | PL | henderson
+Henkel | Zagraniczna | DE | henkel
+Herbal Care | Polska | PL | herbal-care
+Herbalife | Zagraniczna | US | herbalife
+Herbapol | Polska | PL | herbapol
+Hewalex | Polska | PL | hewalex
+Heyah | Zagraniczna | DE | heyah
+Hilding Anders | Zagraniczna | DE | hilding-anders
+HiPP | Zagraniczna | DE | hipp
+Hisense | Zagraniczna | CN | hisense
+HOCHTIEF | Zagraniczna | ES | hochtief
+Home\&You | Polska | PL | home-you
+Homla | Polska | PL | homla
+Honda | Zagraniczna | JP | honda
+Honor | Zagraniczna | CN | honor
+Hoop Cola | Polska | PL | hoop-cola
+Hortex | Zagraniczna | GB | hortex
+Hotele Gołębiewski | Polska | PL | hotele-golebiewski
+House | Polska | PL | house
+HP | Zagraniczna | US | hp
+Huawei | Zagraniczna | CN | huawei
+Huggies | Zagraniczna | US | huggies
+HUGO | Zagraniczna | GB | hugo
+Hugo Boss | Zagraniczna | DE | hugo-boss
+Hunkemöller | Zagraniczna | US | hunkemoller
+Husqvarna | Zagraniczna | SE | husqvarna
+Huuuge Casino | Zagraniczna | FI | huuuge-casino
+Huuuge Games | Zagraniczna | FI | huuuge-games
+HyperX | Zagraniczna | US | hyperx
+Hyundai | Zagraniczna | KR | hyundai
+IBM | Zagraniczna | US | ibm
+IBUM | Polska | PL | ibum
+IdoBooking | Zagraniczna | GB | idobooking
+IdoSell | Zagraniczna | GB | idosell
+Iglotex | Polska | PL | iglotex
+Imperium Prunum | Polska | PL | imperium-prunum
+Inbank | Zagraniczna | EE | inbank
+Indigo Nails | Polska | PL | indigo-nails
+Indykpol | Zagraniczna | FR | indykpol
+INEA | Zagraniczna | AU | inea
+inFakt | Zagraniczna | GB | infakt
+Infor.pl | Polska | PL | infor-pl
+ING | Zagraniczna | NL | ing
+Inglot | Polska | PL | inglot
+Ingrid | Polska | PL | ingrid
+Ingrid Cosmetics | Polska | PL | ingrid-cosmetics
+Inmedio | Zagraniczna | PT | inmedio
+InPost | Zagraniczna | CZ | inpost
+Institut Esthederm | Zagraniczna | FR | institut-esthederm
+Inter Cars | Polska | PL | inter-cars
+Intercor | Polska | PL | intercor
+Interia | Polska | PL | interia
+Intermarché | Zagraniczna | FR | intermarche
+Intersport | Polska | PL | intersport
+Intimissimi | Zagraniczna | IT | intimissimi
+ITAKA | Polska | PL | itaka
+iTaxi | Polska | PL | itaxi
+IVECO | Zagraniczna | IT | iveco
+Izera | Polska | PL | izera
+J.W. Construction | Polska | PL | j-w-construction
+Jacobs | Zagraniczna | US | jacobs
+Jaguar | Zagraniczna | IN | jaguar
+Jakdojade | Zagraniczna | CH | jakdojade
+Janssen Cilag | Zagraniczna | US | janssen-cilag
+Jantar | Polska | PL | jantar
+JBB Bałdyga | Polska | PL | jbb-baldyga
+JD Sports | Zagraniczna | GB | jd-sports
+Jeep | Zagraniczna | IT | jeep
+Jenny Fairy | Polska | PL | jenny-fairy
+Jeżyki | Polska | PL | jezyki
+Jo Malone London | Zagraniczna | US | jo-malone-london
+Johnson's | Zagraniczna | US | johnson-s
+Join UP! | Zagraniczna | UA | join-up
+JSW | Polska | PL | jsw
+JTI | Zagraniczna | JP | jti
+Jula | Zagraniczna | SE | jula
+Junak | Polska | PL | junak
+Jurajska | Zagraniczna | GB | jurajska
+Just Gym | Zagraniczna | SE | just-gym
+Juvit | Polska | PL | juvit
+Kakadu | Zagraniczna | CZ | kakadu
+Kalenji | Zagraniczna | FR | kalenji
+Kamis | Zagraniczna | US | kamis
+Kanał Sportowy | Polska | PL | kanal-sportowy
+Kanał Zero | Polska | PL | kanal-zero
+Kanani Europe | Polska | PL | kanani-europe
+Kärcher | Zagraniczna | DE | karcher
+Karmar | Zagraniczna | FR | karmar
+Kasztelan | Zagraniczna | DK | kasztelan
+Kaufland | Zagraniczna | DE | kaufland
+Kawa Astra | Polska | PL | kawa-astra
+Kazar | Polska | PL | kazar
+Kazar Studio | Polska | PL | kazar-studio
+Kellogg's | Zagraniczna | US | kellogg-s
+Kenvue | Zagraniczna | US | kenvue
+Kenwood | Zagraniczna | IT | kenwood
+Kernau | Polska | PL | kernau
+KFA Armatura | Polska | PL | kfa-armatura
+KGHM Polska Miedź | Polska | PL | kghm-polska-miedz
+KGM | Zagraniczna | KR | kgm
+Kia | Zagraniczna | KR | kia
+Kiddy | Zagraniczna | CZ | kiddy
+KiK | Zagraniczna | DE | kik
+Kimberly-Clark | Zagraniczna | US | kimberly-clark
+Kinder | Zagraniczna | IT | kinder
+Kinderkraft | Zagraniczna | CZ | kinderkraft
+Kinley | Zagraniczna | US | kinley
+Kino Polska | Zagraniczna | FR | kino-polska
+Kipsta | Zagraniczna | FR | kipsta
+Kiri | Zagraniczna | FR | kiri
+Klarna | Zagraniczna | SE | klarna
+KOKU Sushi | Polska | PL | koku-sushi
+Koleje Dolnośląskie | Polska | PL | koleje-dolnoslaskie
+Koleje Śląskie | Polska | PL | koleje-slaskie
+Koleje Wielkopolskie | Polska | PL | koleje-wielkopolskie
+Koleo | Polska | PL | koleo
+Kołacz na Okrągło | Polska | PL | kolacz-na-okraglo
+Komfort | Polska | PL | komfort
+Kompania Piwowarska | Zagraniczna | JP | kompania-piwowarska
+Komputronik | Polska | PL | komputronik
+Konspol | Zagraniczna | US | konspol
+Kontakt-Simon | Zagraniczna | IT | kontakt-simon
+Korbank | Polska | PL | korbank
+Kormoran | Polska | PL | kormoran
+Kotányi | Zagraniczna | AT | kotanyi
+Krajowa Grupa Spożywcza | Polska | PL | krajowa-grupa-spozywcza
+Krakus | Zagraniczna | CN | krakus
+Kret | Polska | PL | kret
+Krka | Zagraniczna | SI | krka
+Kronospan | Zagraniczna | AT | kronospan
+Krosno | Polska | PL | krosno
+Kross | Polska | PL | kross
+Kruk | Polska | PL | kruk
+Krupnik | Zagraniczna | US | krupnik
+Krups | Zagraniczna | FR | krups
+Krynica Vitamin | Polska | PL | krynica-vitamin
+Krystynka | Polska | PL | krystynka
+Książ | Zagraniczna | DK | ksiaz
+Książęce | Zagraniczna | JP | ksiazece
+Kubuś | Polska | PL | kubus
+Kuchnia Vikinga | Polska | PL | kuchnia-vikinga
+Kujawski | Zagraniczna | US | kujawski
+L'Occitane | Zagraniczna | AT | l-occitane
+L'OR | Zagraniczna | US | l-or
+L'Oréal | Zagraniczna | FR | loreal
+La Mer | Zagraniczna | US | la-mer
+La Rive | Polska | PL | la-rive
+Labello | Zagraniczna | DE | labello
+Labofarm | Polska | PL | labofarm
+Lacoste | Zagraniczna | CH | lacoste
+Lactalis | Zagraniczna | FR | lactalis
+Lajkonik | Zagraniczna | DE | lajkonik
+lajt.mobile | Polska | PL | lajt-mobile
+Lamborghini | Zagraniczna | DE | lamborghini
+Lancerto | Polska | PL | lancerto
+Land Rover | Zagraniczna | IN | land-rover
+Lasocki | Polska | PL | lasocki
+Laufenn | Zagraniczna | KR | laufenn
+Lavard | Polska | PL | lavard
+LD | Zagraniczna | JP | ld
+Lech | Zagraniczna | JP | lech
+Lechpol | Polska | PL | lechpol
+Lee | Zagraniczna | US | lee
+Legendia | Zagraniczna | SK | legendia
+Legimi | Polska | PL | legimi
+Leibniz | Zagraniczna | DE | leibniz
+Lemon Explore | Polska | PL | lemon-explore
+Lenovo | Zagraniczna | CN | lenovo
+Levi's | Zagraniczna | US | levi-s
+Lewiatan | Zagraniczna | PT | lewiatan
+Lexus | Zagraniczna | JP | lexus
+Libero | Zagraniczna | SE | libero
+Librus | Zagraniczna | US | librus
+Lidl | Zagraniczna | DE | lidl
+Lime | Zagraniczna | US | lime
+Lindt \& Sprüngli | Zagraniczna | CH | lindt-sprungli
+Lionelo | Polska | PL | lionelo
+Lioton 1000 | Zagraniczna | IT | lioton-1000
+Lirene | Polska | PL | lirene
+Listerine | Zagraniczna | US | listerine
+Local Heroes | Polska | PL | local-heroes
+Loctite | Zagraniczna | DE | loctite
+Lodolandia | Polska | PL | lodolandia
+Logitech | Zagraniczna | CH | logitech
+Lords of the Fallen | Polska | PL | lords-of-the-fallen
+Lorenz | Zagraniczna | DE | lorenz
+LOVI | Polska | PL | lovi
+Lubella | Polska | PL | lubella
+Lubiana | Polska | PL | lubiana
+Lucky Strike | Zagraniczna | GB | lucky-strike
+Lufthansa | Zagraniczna | DE | lufthansa
+Luksja | Zagraniczna | GR | pz-cussons-luksja
+Lurpak | Zagraniczna | DK | lurpak
+Lush | Zagraniczna | GB | lush
+LUX MED | Zagraniczna | GB | lux-med
+Luxoft | Zagraniczna | US | luxoft
+LV BET | Polska | PL | lv-bet
+Lwówek | Polska | PL | lwowek
+Lycamobile | Zagraniczna | GB | lycamobile
+Łmeat Łuków | Polska | PL | lmeat-lukow
+Łowicz | Polska | PL | lowicz
+Łódzka Kolej Aglomeracyjna | Polska | PL | lodzka-kolej-aglomeracyjna
+Mabion | Polska | PL | mabion
+MAC Cosmetics | Zagraniczna | US | mac-cosmetics
+Maczfit | Zagraniczna | GB | maczfit
+Madej Wróbel | Polska | PL | madej-wrobel
+Majaland | Zagraniczna | NL | majaland
+Makarony Polskie | Polska | PL | makarony-polskie
+Make Me Bio | Polska | PL | make-me-bio
+Makita | Zagraniczna | JP | makita
+Makro | Zagraniczna | DE | makro
+MAN Truck \& Bus | Zagraniczna | DE | man-man-truck-bus
+Mango | Zagraniczna | ES | mango
+Manta | Polska | PL | manta
+Maoam | Zagraniczna | DE | maoam
+Marciano | Zagraniczna | US | marciano
+Mars | Zagraniczna | US | mars
+Martes Sport | Polska | PL | martes-sport
+Marvel | Zagraniczna | US | marvel
+Mary Kay | Zagraniczna | US | mary-kay
+Maserati | Zagraniczna | IT | maserati
+Massimo Dutti | Zagraniczna | ES | massimo-dutti
+Mastercard | Zagraniczna | US | mastercard
+Matador | Zagraniczna | DE | matador
+Mattel | Zagraniczna | US | mattel
+Max Factor | Zagraniczna | DE | max-factor
+MAX Premium Burgers | Zagraniczna | SE | max-premium-burgers
+MaXgear | Polska | PL | maxgear
+Maxi Zoo | Zagraniczna | DE | maxi-zoo
+Mazda | Zagraniczna | JP | mazda
+mBank | Zagraniczna | DE | mbank
+McCain | Zagraniczna | CA | mccain
+McDonald's | Zagraniczna | US | mcdonald-s
+MCKB | Polska | PL | mckb
+MDD | Polska | PL | mdd
+Meble VOX | Polska | PL | meble-vox
+Meble Wójcik | Polska | PL | meble-wojcik
+Meblik | Polska | PL | meblik
+Meczyki.pl | Polska | PL | meczyki-pl
+Media Expert | Polska | PL | media-expert
+MediaMarkt | Zagraniczna | DE | media-markt
+Medicine | Polska | PL | medicine
+Medicover | Zagraniczna | SE | medicover
+Melvit | Polska | PL | melvit
+Mennica Polska | Polska | PL | mennica-polska
+Mennica Skarbowa | Polska | PL | mennica-skarbowa
+Mensil | Polska | PL | mensil
+Mercedes Benz | Zagraniczna | DE | mercedes-benz
+Merixstudio | Polska | PL | merixstudio
+Merkury Market | Polska | PL | merkury-market
+MG | Zagraniczna | CN | mg
+Michelin | Zagraniczna | FR | michelin
+Microbec | Polska | PL | microbec
+Microsoft | Zagraniczna | US | microsoft
+Miele | Zagraniczna | DE | miele
+Mieszko | Zagraniczna | LT | mieszko
+MIG | Zagraniczna | IT | mig
+Millano | Polska | PL | millano
+MINI | Zagraniczna | DE | mini
+Ministerstwo Dobrego Mydła | Polska | PL | ministerstwo-dobrego-mydla
+Miquido | Polska | PL | miquido
+Miraculum | Polska | PL | miraculum
+Mirbud | Polska | PL | mirbud
+MISBHV | Polska | PL | misbhv
+Mitsubishi | Zagraniczna | JP | mitsubishi
+Miya Cosmetics | Polska | PL | miya-cosmetics
+MK Foam Koło | Polska | PL | mk-foam-kolo
+Mlekovita | Polska | PL | mlekovita
+Mobile Vikings | Zagraniczna | BE | mobile-vikings
+Modecom | Polska | PL | modecom
+Modivo | Polska | PL | modivo
+Mohito | Polska | PL | mohito
+Mokate | Polska | PL | mokate
+Mokida | Polska | PL | mokida
+Mokosh | Polska | PL | mokosh
+MOL | Zagraniczna | HU | mol
+Mondelēz | Zagraniczna | US | mondelez
+Monki | Zagraniczna | SE | monki
+Monster Energy | Zagraniczna | US | monster-energy
+Monterail | Polska | PL | monterail
+Morele.net | Polska | PL | morele
+Morliny | Zagraniczna | CN | morliny
+Morpol | Zagraniczna | NO | morpol
+Mostostal Warszawa | Zagraniczna | ES | mostostal-warszawa
+Mostostal Zabrze | Polska | PL | mostostal-zabrze
+MOYA | Polska | PL | moya
+MPM | Polska | PL | mpm
+Mrówka | Polska | PL | mrowka
+Mróz | Polska | PL | mroz
+MSD | Zagraniczna | US | msd
+MSI | Zagraniczna | TW | msi
+MTU | Zagraniczna | DE | mtu
+mubi | Polska | PL | mubi
+Müller | Zagraniczna | DE | muller
+Multikino | Zagraniczna | GB | multikino
+Multimedia | Polska | PL | multimedia
+MultiSport | Polska | PL | multisport
+Murapol | Zagraniczna | US | murapol
+Nabaiji | Zagraniczna | FR | nabaiji
+Nacomi | Polska | PL | nacomi
+Nałęczowianka | Zagraniczna | CH | naleczowianka
+Natec | Polska | PL | natec
+naTemat.pl | Polska | PL | natemat-pl
+National Geographic | Zagraniczna | US | national-geographic
+Nationale-Nederlanden | Zagraniczna | NL | nationale-nederlanden
+Natur Produkt Zdrovit | Zagraniczna | DE | natur-produkt-zdrovit
+NDI | Polska | PL | ndi
+Neff | Zagraniczna | DE | neff
+NeoNail | Polska | PL | neonail
+NEONET | Polska | PL | neonet
+Neosine | Polska | PL | neosine
+Nest Bank | Zagraniczna | GB | nest-bank
+Nestlé | Zagraniczna | CH | nestle
+Netflix | Zagraniczna | US | netflix
+Netguru | Polska | PL | netguru
+Netto | Zagraniczna | DK | netto
+Networks | Zagraniczna | FR | networks
+Neuca | Polska | PL | neuca
+Neutrogena | Zagraniczna | US | neutrogena
+New Approach | Polska | PL | new-approach
+New Balance | Zagraniczna | US | new-balance
+Newag | Polska | PL | newag
+Nexera | Zagraniczna | GB | nexera
+Nextbike | Zagraniczna | GB | nextbike
+NGINE | Polska | PL | ngine
+Nice To Fit You | Polska | PL | nice-to-fit-you
+Nicorette | Zagraniczna | US | nicorette
+Nikon | Zagraniczna | JP | nikon
+Nissan | Zagraniczna | JP | nissan
+Nivea | Zagraniczna | DE | nivea
+Nivelazione | Polska | PL | nivelazione
+nju mobile | Zagraniczna | FR | nju-mobile
+No Fluff Jobs | Polska | PL | no-fluff-jobs
+Nokia | Zagraniczna | FI | nokia
+Nokian Tyres | Zagraniczna | FI | nokian-tyres
+Normal | Polska | PL | normal
+Noti | Polska | PL | noti
+Notino | Zagraniczna | CZ | notino
+Nowy Styl | Polska | PL | nowy-styl
+Nutella | Zagraniczna | IT | nutella
+Nutricia | Zagraniczna | FR | nutricia
+Nutrilite | Zagraniczna | US | nutrilite
+o.b. | Zagraniczna | US | o-b
+OBI | Zagraniczna | DE | obi
+Oceanic | Polska | PL | oceanic
+Ochnik | Polska | PL | ochnik
+Oknoplast | Polska | PL | oknoplast
+Okocim | Zagraniczna | DK | okocim
+Olewnik | Polska | PL | olewnik
+OLX | Zagraniczna | ZA | olx
+Onet | Zagraniczna | CH | onet
+OnlyBio | Polska | PL | onlybio
+Opel | Zagraniczna | IT | opel
+Open'er Festival | Polska | PL | open-er-festival
+OPI | Zagraniczna | US | opi
+Opoczno | Polska | PL | opoczno
+Oponeo | Polska | PL | oponeo
+Oracle | Zagraniczna | US | oracle
+Orange | Zagraniczna | FR | orange
+Orange Warsaw Festival | Polska | PL | orange-warsaw-festival
+Orbis | Zagraniczna | FR | orbis
+Organique | Polska | PL | organique
+Orientana | Polska | PL | orientana
+Oriflame | Zagraniczna | SE | oriflame
+Origins | Zagraniczna | US | origins
+ORLEN | Polska | PL | orlen
+OSHEE | Polska | PL | oshee
+Oskroba | Polska | PL | oskroba
+OSM Koło | Polska | PL | osm-kolo
+OSM Krasnystaw | Polska | PL | osm-krasnystaw
+OSM Łowicz | Polska | PL | osm-lowicz
+OSM Piątnica | Polska | PL | osm-piatnica
+OSM Ryki | Polska | PL | osm-ryki
+OSM Sierpc | Polska | PL | osm-sierpc
+OSM Włoszczowa | Polska | PL | osm-wloszczowa
+Ostromecko | Polska | PL | ostromecko
+OstroVit | Polska | PL | ostrovit
+Otodom | Zagraniczna | ZA | otodom
+Otomoto | Zagraniczna | ZA | otomoto
+Otrivin | Zagraniczna | GB | otrivin
+Otvarta | Polska | PL | otvarta
+Ovovita | Polska | PL | ovovita
+Oysho | Zagraniczna | ES | oysho
+Paese | Polska | PL | paese
+Paged Meble | Polska | PL | paged-meble
+Pako Lorente | Polska | PL | pako-lorente
+Pall Mall | Zagraniczna | GB | pall-mall
+Palmolive | Zagraniczna | US | palmolive
+Pamapol | Polska | PL | pamapol
+Panadol | Zagraniczna | GB | panadol
+Panasonic | Zagraniczna | JP | panasonic
+Pandora | Zagraniczna | DK | pandora
+Panek | Polska | PL | panek
+Paola | Polska | PL | paola
+Parodontax | Zagraniczna | GB | parodontax
+Pasibus | Polska | PL | pasibus
+Pat\&Rub | Polska | PL | pat-rub
+Patrizia Aryton | Polska | PL | patrizia-aryton
+Payback | Zagraniczna | US | payback
+PayPal | Zagraniczna | US | paypal
+PayPo | Polska | PL | paypo
+PayU | Zagraniczna | ZA | payu
+Pekabex | Polska | PL | pekabex
+People Can Fly | Polska | PL | people-can-fly
+Pepco | Zagraniczna | ZA | pepco
+Perfect House | Polska | PL | perfect-house
+Perfecta | Zagraniczna | JP | perfecta
+Perfetti Van Melle | Zagraniczna | IT | perfetti-van-melle
+Perła Browary Lubelskie | Zagraniczna | US | perla-browary-lubelskie
+Persil | Zagraniczna | DE | persil
+Pesa | Polska | PL | pesa
+Petit Bijou | Polska | PL | petit-bijou
+Peugeot | Zagraniczna | IT | peugeot
+Pfizer | Zagraniczna | US | pfizer
+PGE | Polska | PL | pge
+PGNiG | Polska | PL | pgnig
+Pharmaceris | Polska | PL | pharmaceris
+Pharmovit | Polska | PL | pharmovit
+Philip Morris | Zagraniczna | US | philip-morris
+Philips | Zagraniczna | NL | philips
+philosophy | Zagraniczna | DE | philosophy
+Piast | Zagraniczna | DK | piast
+Piątnica | Polska | PL | piatnica
+Piccolo | Zagraniczna | DE | piccolo
+PiCK UP! | Zagraniczna | DE | pick-up
+Piekarnie Lubaszka | Polska | PL | piekarnie-lubaszka
+Pierogarnia Stary Młyn | Polska | PL | pierogarnia-stary-mlyn
+Pierre Fabre | Zagraniczna | FR | pierre-fabre
+Pierre René | Polska | PL | pierre-rene
+Pinta | Polska | PL | pinta
+Piper | Polska | PL | piper
+Pirelli | Zagraniczna | CN | pirelli
+Piwniczanka | Polska | PL | piwniczanka
+Pixar | Zagraniczna | US | pixar
+PKO BP | Polska | PL | pko-bp
+PKP | Polska | PL | pkp
+Platinet | Polska | PL | platinet
+PlayWay | Polska | PL | playway
+Ploom | Zagraniczna | JP | ploom
+Plukon | Zagraniczna | NL | plukon
+Plus | Polska | PL | plus
+Plus Bank | Polska | PL | plus-bank
+Plush | Polska | PL | plush
+Podlaski | Zagraniczna | FR | podlaski
+Pol-Skone | Polska | PL | pol-skone
+Polana | Polska | PL | polana
+Polenergia | Polska | PL | polenergia
+Polident | Zagraniczna | GB | polident
+Polimex Mostostal | Polska | PL | polimex-mostostal
+Polipol | Zagraniczna | DE | polipol
+Polityka | Polska | PL | polityka
+Polkomtel Infrastruktura | Zagraniczna | ES | polkomtel-infrastruktura
+Polmed | Polska | PL | polmed
+Polmlek | Polska | PL | polmlek
+POLOmarket | Polska | PL | polomarket
+POLREGIO | Polska | PL | polregio
+Polsat Box | Polska | PL | polsat-box
+Polska Press | Polska | PL | polska-press
+Polski Cukier | Polska | PL | polski-cukier
+Polskie Koleje Linowe | Polska | PL | polskie-koleje-linowe
+Polskie Młyny | Polska | PL | polskie-mlyny
+Polskie Radio | Polska | PL | polskie-radio
+Polsko-Amerykańskie Kliniki Serca | Zagraniczna | IT | polsko-amerykanskie-kliniki-serca
+Popeyes | Zagraniczna | CA | popeyes
+Porr | Zagraniczna | AT | porr
+Porsche | Zagraniczna | DE | porsche
+Porta KMI Poland | Polska | PL | porta-kmi-poland
+Powerade | Zagraniczna | US | powerade
+PPL Koral | Polska | PL | ppl-koral
+Pracuj.pl | Polska | PL | pracuj-pl-grupa-pracuj
+Predator | Zagraniczna | TW | predator
+Premium Mobile | Polska | PL | premium-mobile
+Prima | Zagraniczna | US | prima
+Primark | Zagraniczna | GB | primark
+Priorin | Zagraniczna | DE | priorin
+Procter \& Gamble | Zagraniczna | US | procter-gamble
+Profim | Zagraniczna | GB | profim
+ProGold | Zagraniczna | US | progold
+Proste Historie | Polska | PL | proste-historie
+Protex | Zagraniczna | US | protex
+Provident | Zagraniczna | GB | provident
+Prudential | Zagraniczna | GB | prudential
+Prymat | Polska | PL | prymat
+Przelewy24 | Zagraniczna | IT | przelewy24
+Przysnacki | Zagraniczna | DE | przysnacki
+Puccini | Polska | PL | puccini
+Puchatek | Polska | PL | puchatek
+Puck | Zagraniczna | DK | puck
+Pudelek | Polska | PL | pudelek
+Pudliszki | Zagraniczna | US | pudliszki-heinz
+Pull\&Bear | Zagraniczna | ES | pull-bear
+Puls Biznesu | Zagraniczna | SE | puls-biznesu
+Purella Superfoods | Polska | PL | purella-superfoods
+Purox | Polska | PL | purox
+Putka | Polska | PL | putka
+Pyszne.pl | Zagraniczna | ZA | pyszne-pl
+PZU | Polska | PL | pzu
+Qemetica | Polska | PL | qemetica
+Quechua | Zagraniczna | FR | quechua
+Qvp | Polska | PL | qvp
+Rabarbar | Polska | PL | rabarbar
+Radio 357 | Polska | PL | radio-357
+Radio ESKA | Polska | PL | radio-eska
+Radio ZET | Polska | PL | radio-zet
+Radio Złote Przeboje | Polska | PL | radio-zlote-przeboje
+Raffaello | Zagraniczna | IT | raffaello
+Rafi | Polska | PL | rafi
+Raiffeisen | Zagraniczna | AT | raiffeisen
+Rainbow Tours | Polska | PL | rainbow-tours
+Rankomat | Zagraniczna | US | rankomat
+Ravanson | Polska | PL | ravanson
+Rawlplug | Polska | PL | rawlplug
+Rebel | Zagraniczna | SE | rebel
+Reckitt Benckiser | Zagraniczna | GB | reckitt-benckiser
+Recman | Polska | PL | recman
+Recordati | Zagraniczna | GB | recordati
+Red Bull | Zagraniczna | AT | red-bull
+Reebok | Zagraniczna | US | reebok
+RegioJet | Zagraniczna | CZ | regiojet
+Relay | Zagraniczna | FR | relay
+Renault | Zagraniczna | FR | renault
+Rennie | Zagraniczna | DE | rennie
+Reserved | Polska | PL | reserved
+Revia | Polska | PL | revia
+Revolut | Zagraniczna | GB | revolut
+Rimmel | Zagraniczna | DE | rimmel
+Ringier Axel Springer Polska | Zagraniczna | CH | ringier-axel-springer-polska
+Rituals | Zagraniczna | NL | rituals
+RMF FM | Zagraniczna | DE | rmf-fm
+RMF MAXX | Zagraniczna | DE | rmf-maxx
+ROBYG | Zagraniczna | DE | robyg
+Roca | Zagraniczna | ES | roca
+ROCKWOOL | Zagraniczna | DK | rockwool
+Roleski | Polska | PL | roleski
+Rolls-Royce | Zagraniczna | DE | rolls-royce
+Romet | Polska | PL | romet
+Ronson | Zagraniczna | IL | ronson
+Rossmann | Zagraniczna | DE | rossmann
+Roverpol | Zagraniczna | ES | roverpol
+Ryanair | Zagraniczna | IE | ryanair
+Ryłko | Polska | PL | rylko
+Rzeczpospolita | Polska | PL | rzeczpospolita
+Saga | Zagraniczna | GB | saga
+Salad Story | Polska | PL | salad-story
+Sally Hansen | Zagraniczna | DE | sally-hansen
+Samsung | Zagraniczna | KR | samsung
+Sandoz | Zagraniczna | CH | sandoz
+Sanex | Zagraniczna | US | sanex
+Sanofi | Zagraniczna | FR | sanofi
+Santander Bank Polska | Zagraniczna | ES | santander-bank-polska
+Santander Consumer Bank | Zagraniczna | ES | santander-consumer-bank
+Sante | Polska | PL | sante
+SAP | Zagraniczna | DE | sap
+Sarantis | Zagraniczna | GR | sarantis
+Sat Film | Polska | PL | sat-film
+Sava | Zagraniczna | US | sava
+Sądecki Bartnik | Polska | PL | sadecki-bartnik
+Scania | Zagraniczna | DE | scania
+Scanmed | Zagraniczna | IT | scanmed
+Schwarzkopf | Zagraniczna | DE | schwarzkopf
+SEAT | Zagraniczna | DE | seat
+Selgros | Zagraniczna | CH | selgros
+Semilac | Polska | PL | semilac
+Semperit | Zagraniczna | DE | semperit
+Sensodyne | Zagraniczna | GB | sensodyne
+Sephora | Zagraniczna | FR | sephora
+SeptOral | Polska | PL | septoral
+Servier | Zagraniczna | FR | servier
+SFD | Polska | PL | sfd
+SGB | Polska | PL | sgb
+Shadow Warrior | Zagraniczna | SE | shadow-warrior
+Shell | Zagraniczna | GB | shell
+Shoper | Polska | PL | shoper
+Sidolux | Polska | PL | sidolux
+Siemens | Zagraniczna | DE | siemens
+Signal | Polska | PL | signal
+SIGNAL IDUNA | Zagraniczna | DE | signal-iduna
+Silan | Zagraniczna | DE | silan
+Sinsay | Polska | PL | sinsay
+Sits | Zagraniczna | DK | sits
+Sizeer | Zagraniczna | GB | sizeer
+Skanska | Zagraniczna | SE | skanska
+Skechers | Zagraniczna | US | skechers
+Škoda | Zagraniczna | DE | skoda
+SKOK Kasa Stefczyka | Polska | PL | skok-kasa-stefczyka
+SkyCash | Zagraniczna | IL | skycash
+SkyShowtime | Zagraniczna | US | skyshowtime
+SM Gostyń | Polska | PL | sm-gostyn
+Smyk | Zagraniczna | AT | smyk
+Sniper Ghost Warrior | Polska | PL | sniper-ghost-warrior
+Sofin | Polska | PL | sofin
+SoftServe | Zagraniczna | UA | softserve
+Solar | Polska | PL | solar
+Solaris Bus \& Coach | Zagraniczna | ES | solaris-bus-coach
+Solidarność | Polska | PL | solidarnosc
+Somat | Zagraniczna | DE | somat
+Somersby | Zagraniczna | DK | somersby
+Sonel | Polska | PL | sonel
+Sonko | Zagraniczna | IT | sonko
+Sony | Zagraniczna | JP | sony
+Soplica | Polska | PL | soplica
+Soraya | Polska | PL | soraya
+Søstrene Grene | Zagraniczna | DK | s-strene-grene
+SPAR | Polska | PL | spar
+Spokey | Polska | PL | spokey
+Sportano | Polska | PL | sportano
+Spotify | Zagraniczna | SE | spotify
+Sprandi | Polska | PL | sprandi
+Sprite | Zagraniczna | US | sprite
+SpyroSoft | Polska | PL | spyrosoft
+Star Wars | Zagraniczna | US | star-wars
+Staropolanka | Polska | PL | staropolanka
+Stella Pack | Zagraniczna | GR | stella-pack
+Stopklatka | Zagraniczna | FR | stopklatka
+Storytel | Zagraniczna | SE | storytel
+STRABAG | Zagraniczna | AT | strabag
+Stradivarius | Zagraniczna | ES | stradivarius
+STS | Zagraniczna | GB | sts
+STX Next | Polska | PL | stx-next
+Subaru | Zagraniczna | JP | subaru
+Subway | Zagraniczna | US | subway
+Südzucker Polska | Zagraniczna | DE | sudzucker-polska
+Sun \& Fun | Zagraniczna | CZ | sun-fun
+Suntago | Zagraniczna | US | suntago
+Super Express | Polska | PL | super-express
+Super-Pharm | Zagraniczna | IL | super-pharm
+SuperDrob | Polska | PL | superdrob
+Supradyn | Zagraniczna | DE | supradyn
+Swarovski | Zagraniczna | AT | swarovski
+Sylveco | Polska | PL | sylveco
+Symfonia | Zagraniczna | US | symfonia
+Synerise | Polska | PL | synerise
+Synevo | Zagraniczna | SE | synevo
+Synoptis Pharma | Polska | PL | synoptis-pharma
+Syoss | Zagraniczna | DE | syoss
+Śmiejąca się Krowa | Zagraniczna | FR | smiejaca-sie-krowa
+Świat Książki | Polska | PL | swiat-ksiazki
+Światłowód Inwestycje | Zagraniczna | FR | swiatlowod-inwestycje
+T-Mobile | Zagraniczna | DE | t-mobile
+Tago | Polska | PL | tago
+Takeda | Zagraniczna | JP | takeda
+TaniaKsiazka.pl | Polska | PL | taniaksiazka-pl
+Tarczyński | Polska | PL | tarczynski
+Tassimo | Zagraniczna | US | tassimo
+Tatra | Zagraniczna | NL | tatra
+TAURON | Polska | PL | tauron
+Tavex | Zagraniczna | EE | tavex
+Taxi Polska | Polska | PL | taxi-polska
+Tchibo | Zagraniczna | DE | tchibo
+TCL | Zagraniczna | CN | tcl
+Techland | Zagraniczna | CN | techland
+TEDi | Zagraniczna | DE | tedi
+Teekanne | Zagraniczna | DE | teekanne
+Tefal | Zagraniczna | FR | tefal
+Telefonia Dialog | Polska | PL | telefonia-dialog
+Telepizza | Zagraniczna | ES | telepizza
+Telewizja Puls | Polska | PL | telewizja-puls
+Telewizja Republika | Polska | PL | telewizja-republika
+Temu | Zagraniczna | CN | temu
+Ten Square Games | Polska | PL | ten-square-games
+TENA | Zagraniczna | SE | tena
+Termet | Polska | PL | termet
+Termy Chochołowskie | Polska | PL | termy-chocholowskie
+Terravita | Polska | PL | terravita
+Tesla | Zagraniczna | US | tesla
+Teva | Zagraniczna | IL | teva
+Text | Polska | PL | text-livechat-software
+Tezenis | Zagraniczna | IT | tezenis
+Thai Wok | Zagraniczna | GB | thai-wok
+The Farm 51 | Polska | PL | the-farm-51
+The North Face | Zagraniczna | US | the-north-face
+The Software House | Polska | PL | the-software-house
+Theraflu | Zagraniczna | GB | theraflu
+This War of Mine | Polska | PL | this-war-of-mine
+Thomas Cook | Polska | PL | thomas-cook
+Tic Tac | Zagraniczna | IT | tic-tac
+Ticketmaster | Zagraniczna | US | ticketmaster
+Tidio | Polska | PL | tidio
+TietoEVRY | Zagraniczna | FI | tietoevry
+Tikkurila | Zagraniczna | US | tikkurila
+TikTok | Zagraniczna | CN | tiktok
+TK Maxx | Zagraniczna | US | tk-maxx
+Tłocznia Maurer | Polska | PL | tlocznia-maurer
+Tołpa | Polska | PL | tolpa
+Tom Ford Beauty | Zagraniczna | US | tom-ford-beauty
+Tommy Hilfiger | Zagraniczna | US | tommy-hilfiger
+Tonsil | Polska | PL | tonsil
+Too Faced | Zagraniczna | US | too-faced
+Top Market | Polska | PL | top-market
+Topaz | Polska | PL | topaz
+Topex | Polska | PL | topex
+Tork | Zagraniczna | SE | tork
+Torpol | Polska | PL | torpol
+Totalizator Sportowy | Polska | PL | totalizator-sportowy
+Toyota | Zagraniczna | JP | toyota
+Toyota Bank | Zagraniczna | JP | toyota-bank
+Tpay | Polska | PL | tpay
+Traffic Puzzle | Zagraniczna | FI | traffic-puzzle
+Traficar | Polska | PL | traficar
+Trakcja | Polska | PL | trakcja
+Transition Technologies | Polska | PL | transition-technologies
+Trasti | Polska | PL | trasti
+Travelplanet.pl | Polska | PL | travelplanet-pl
+Trec Nutrition | Polska | PL | trec-nutrition
+Trefl | Polska | PL | trefl
+Tribord | Zagraniczna | FR | tribord
+TU Europa | Zagraniczna | DE | tu-europa
+Tupperware | Zagraniczna | US | tupperware
+Turek | Zagraniczna | FR | turek
+Tutti Frutti | Polska | PL | tutti-frutti
+TUZ Ubezpieczenia | Polska | PL | tuz-ubezpieczenia
+TVN | Zagraniczna | US | tvn
+Twisto | Zagraniczna | TR | twisto
+Tymbark | Polska | PL | tymbark
+Tyskie | Zagraniczna | JP | tyskie
+Tytan | Polska | PL | tytan
+TZMO | Polska | PL | tzmo
+Uber | Zagraniczna | US | uber
+Uber Eats | Zagraniczna | US | uber-eats
+Ulgix | Polska | PL | ulgix
+Unibep | Polska | PL | unibep
+UniCredit | Zagraniczna | IT | unicredit
+Unilever | Zagraniczna | GB | unilever
+UNIQA | Zagraniczna | AT | uniqa
+Uniroyal | Zagraniczna | DE | uniroyal
+Unsolved | Polska | PL | unsolved
+Ursus | Zagraniczna | UA | ursus
+Vaillant | Zagraniczna | DE | vaillant
+Valbon | Zagraniczna | DE | valbon
+Valeo | Zagraniczna | FR | valeo
+Van Pur | Polska | PL | van-pur
+Vectra | Polska | PL | vectra
+Velo | Zagraniczna | GB | velo
+VeloBank | Zagraniczna | US | velobank
+VELUX | Zagraniczna | DK | velux
+Venezia | Polska | PL | venezia
+Venice | Zagraniczna | DE | venice
+Veolia Energia Warszawa | Zagraniczna | FR | veolia-energia-warszawa
+Viatris | Zagraniczna | US | viatris
+Viessmann | Zagraniczna | US | viessmann
+Viking | Zagraniczna | DE | viking
+Vileda | Zagraniczna | DE | vileda
+Vinted | Zagraniczna | LT | vinted
+Visa | Zagraniczna | US | visa
+Visine | Zagraniczna | US | visine
+Vision Express | Zagraniczna | IT | vision-express
+Vistula | Polska | PL | vistula
+Vittorio Bellucci | Polska | PL | vittorio-bellucci
+Viva! | Zagraniczna | DE | viva
+Vivus | Polska | PL | vivus
+Voice Net | Polska | PL | voice-net
+Volkswagen | Zagraniczna | DE | volkswagen
+Vollaré | Polska | PL | vollare
+Voltaren | Zagraniczna | GB | voltaren
+Volvic | Zagraniczna | FR | volvic
+Volvo | Zagraniczna | CN | volvo
+Vorwerk | Zagraniczna | DE | vorwerk
+Voxel | Polska | PL | voxel
+Vty | Zagraniczna | DE | vty
+Vuse | Zagraniczna | GB | vuse
+W.KRUK | Polska | PL | w-kruk
+Wajnert | Polska | PL | wajnert
+Wakacje.pl | Polska | PL | wakacje-pl
+Warbud | Zagraniczna | FR | warbud
+Warka | Zagraniczna | NL | warka
+Wasa | Zagraniczna | IT | wasa
+Wawel | Zagraniczna | DE | wawel
+Waze | Zagraniczna | US | waze
+Wed'ze | Zagraniczna | FR | wed-ze
+Weekday | Zagraniczna | SE | weekday
+Wella | Zagraniczna | US | wella
+Wersal | Polska | PL | wersal
+Westwing | Zagraniczna | DE | westwing
+wFirma | Polska | PL | wfirma
+Whirlpool | Zagraniczna | TR | whirlpool
+Wienerberger | Zagraniczna | AT | wienerberger
+Wild Bean Cafe | Zagraniczna | GB | wild-bean-cafe
+Winezja | Zagraniczna | DE | winezja
+Winston | Zagraniczna | JP | winston
+Wipasz | Polska | PL | wipasz
+Wiśniowski | Polska | PL | wisniowski
+Wittchen | Polska | PL | wittchen
+Wizaz.pl | Zagraniczna | DE | wizaz-pl
+Wizz Air | Zagraniczna | HU | wizz-air
+Wojas | Polska | PL | wojas
+Wolt | Zagraniczna | US | wolt
+Wonga | Polska | PL | wonga
+Woolworth | Zagraniczna | DE | woolworth
+Woseba | Polska | PL | woseba
+Wólczanka | Polska | PL | wolczanka
+WP | Polska | PL | wp
+wPolsce24 | Polska | PL | wpolsce24
+Wrangler | Zagraniczna | US | wrangler
+Wrodzinie | Polska | PL | wrodzinie
+WSiP | Zagraniczna | NL | wsip
+Wyborcza.pl | Polska | PL | wyborcza-pl
+Wyborowa | Zagraniczna | FR | wyborowa-pernod-ricard
+x-kom | Polska | PL | x-kom
+Xella | Zagraniczna | CH | xella
+Xiaomi | Zagraniczna | CN | xiaomi
+XTB | Polska | PL | xtb
+Yamaha | Zagraniczna | JP | yamaha
+Yato | Polska | PL | yato
+YES | Polska | PL | yes
+YOPE | Polska | PL | yope
+Yoskine | Zagraniczna | JP | yoskine
+You Can Drive | Zagraniczna | DE | you-can-drive
+YouTube | Zagraniczna | US | youtube
+Zagrodowy | Zagraniczna | FR | zagrodowy
+Zahir Kebab | Polska | PL | zahir-kebab
+Zalando | Zagraniczna | DE | zalando
+Zamel | Polska | PL | zamel
+Zanussi | Zagraniczna | SE | zanussi
+Zapiecek | Polska | PL | zapiecek
+Zara | Zagraniczna | ES | zara
+Zbyszko | Polska | PL | zbyszko
+Zdrofit | Polska | PL | zdrofit
+Zdrojowa Invest | Polska | PL | zdrojowa-invest
+Zelmer | Zagraniczna | ES | zelmer
+ZEN.com | Polska | PL | zen-com
+Zentiva | Zagraniczna | US | zentiva
+Zewa | Zagraniczna | SE | zewa
+Ziaja | Polska | PL | ziaja
+Zielona Budka | Zagraniczna | GB | zielona-budka
+Ziko Apteka | Polska | PL | ziko-apteka
+Zioła Mnicha | Polska | PL | ziola-mnicha
+Znak | Polska | PL | znak
+ZnanyLekarz | Polska | PL | znanylekarz
+Zoom TV | Zagraniczna | FR | zoom-tv
+Zooplus | Zagraniczna | US | zooplus
+Zortrax | Polska | PL | zortrax
+Zott | Zagraniczna | DE | zott
+ZPC Milanówek | Polska | PL | zpc-milanowek
+ZUE | Polska | PL | zue
+Żabka | Zagraniczna | GB | zabka
+Żubr | Zagraniczna | JP | zubr
+Żywiec | Zagraniczna | NL | zywiec
+Żywiec Zdrój | Zagraniczna | FR | zywiec-zdroj

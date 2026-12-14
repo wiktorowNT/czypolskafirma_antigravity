@@ -51,6 +51,54 @@ npm run test:watch  # tryb obserwacji podczas pracy
 - Pliki testów są objęte `npx tsc --noEmit` i `next build` (sprawdzanie typów), więc błąd
   typów w teście zatrzyma build. Przed pushem: `npm test`, `npx tsc --noEmit`, `npm run lint`.
 
+### 6. Hosting produkcji: Cloudflare (od XI 2026)
+12.11.2026 Vercel wyłączył wdrożenia po wyczerpaniu limitu (402 `DEPLOYMENT_DISABLED`).
+Od tego dnia produkcja stoi na Cloudflare Workers (darmowy plan, 10 ms procesora na żądanie).
+
+**Decyzja 13.12.2026: zostajemy na Cloudflare.** Projekt ma działać za darmo, bez płatnych
+planów. Darmowy Vercel (Hobby) liczy limity z ostatnich 30 dni: 1 mln żądań do CDN. Na
+Cloudflare było 813 tys. żądań w 30 dni (14.11–13.12) i ruch rośnie (w grudniu 50–70 tys.
+dziennie, sporo botów i 1/4 błędów 4xx od skanerów). Po przepięciu limit Vercela skończyłby się
+po 2–3 tygodniach. Vercel nadal buduje **podgląd `develop`** (od 13.12 znów działa) i z niego
+korzysta przycisk „Opublikuj”. Produkcyjne wdrożenia Vercela z `main` nie obsługują ruchu.
+
+**Jak to jest złożone**
+- `main` i `develop` zostają czystym Next.js pod Vercel. Kod Cloudflare (vinext,
+  `cloudflare.config.ts`, `vite.config.ts`, `worker/index.ts`, `tools/cloudflare/build.mjs`,
+  usunięte statystyki Vercela) jest **tylko na gałęzi `cloudflare`**. Nie scalamy jej do
+  `develop` ani `main`.
+- `.github/workflows/wdrozenie-cloudflare.yml` bierze `main`, dokłada w maszynie CI gałąź
+  `cloudflare`, buduje (profile firm, kategorie, karty OG, sitemapy i pierwsza strona
+  `/companies` jako gotowe pliki) i wdraża na `czypolskafirma.pl`. Uruchamia się:
+  - po pushu do `main` (scalenie `develop` → `main`, przycisk „Opublikuj” w panelu),
+    z pominięciem zmian tylko w `docs/`, `tools/`, `data/robocze/`, `data/panel/` itd.;
+  - codziennie o 23:20 UTC, żeby wpisy z datą w przyszłości pojawiały się w swoim dniu;
+  - ręcznie: GitHub → Actions → „Wdrożenie na Cloudflare” → Run workflow.
+- Strona jest zbudowana z góry: nowa firma w bazie pojawi się na stronie po najbliższym
+  wdrożeniu (najpóźniej w nocy), a nie po dobie ISR.
+- GitHub → Settings → Secrets and variables → Actions: sekrety `CLOUDFLARE_API_TOKEN`
+  i `CLOUDFLARE_ACCOUNT_ID` oraz `NEXT_PUBLIC_SUPABASE_URL` i `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+  (jako sekrety albo zmienne, te dwie są i tak jawne w kodzie strony). Bez nich build nie
+  odczyta bazy i wdrożenie się przerwie. Sekret Workera (Cloudflare →
+  Workers → czypolskafirma → Settings → Variables and Secrets): `DISCORD_WEBHOOK_URL`.
+- Konflikt przy dokładaniu gałęzi `cloudflare` przerywa wdrożenie (produkcja zostaje bez
+  zmian). Naprawa: w worktree `cloudflare` scal `main`, rozwiąż konflikt, wypchnij `cloudflare`.
+- Ręczne wdrożenie z komputera (Node 22.18+): w worktree `cloudflare`
+  `node tools/cloudflare/build.mjs --deploy`. Lokalny Node 22.14 jest za stary
+  (`cloudflare.config.ts` wymaga 22.18+): trzeba nowszego Node.
+
+**Gdyby kiedyś wracać na Vercel** (np. gdy ruch spadnie wyraźnie poniżej 1 mln żądań
+na 30 dni w Cloudflare → Analytics albo pojawi się budżet na plan płatny):
+1. Domeny `czypolskafirma.pl` i `www` są już dodane w projekcie Vercel `czypolskafirma_live`
+   (status „Invalid Configuration”, bo DNS wskazuje na Cloudflare).
+2. DNS domeny jest w Cloudflare. W Cloudflare zdjąć domenę z Workera `czypolskafirma`
+   i dodać rekordy, które poda Vercel (13.12.2026 były to `CNAME @` i `CNAME www` →
+   `5b6405fe1ce53bcd.vercel-dns-017.com`, proxy wyłączone, czyli szara chmurka).
+3. Sprawdzić: `curl -sI https://czypolskafirma.pl` pokazuje `server: Vercel`.
+4. Dopiero wtedy usunąć `.github/workflows/wdrozenie-cloudflare.yml`. Gałąź `cloudflare`
+   zostaje jako archiwum. Na `main` nic nie trzeba cofać.
+5. Zaktualizować ten rozdział, `CLAUDE.md`, PROCESY (publikacja) i dziennik w panelu.
+
 ## Zasady dla AI
 - **ZAKAZ** bezpośrednich zmian na `main`.
 - **ZAKAZ** wprowadzania zmian bez wcześniejszego przedstawienia planu i uzyskania akceptacji.

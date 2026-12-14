@@ -25,9 +25,22 @@ Menu boczne ma te same numery kroków:
    tabela z czatu albo kolumny z arkusza). Podgląd od razu pokazuje sumę kontrolną NIP. Panel
    ma gotowe polecenie do czatu o numery. „Utwórz partię i sprawdź NIP-y” uruchamia same rejestry.
 2. **Sprawdzenie NIP-ów**: dla każdego numeru wynik z Białej Listy MF (czy firma istnieje, czy nie
-   jest wykreślona, status VAT, czy nazwa spółki podana przez czat zgadza się z MF) i z KRS.
-   Wybierasz „Numer dobry”, „Numer do wymiany” (wpisujesz nowy albo bierzesz z czatu, potem
-   „Sprawdź w Białej Liście”) albo „Pomiń firmę”. Nic tu nie szuka numerów automatem.
+   jest wykreślona, status VAT) i z KRS. Tabela ma grupy: **Do decyzji** (zła suma kontrolna, brak
+   w Białej Liście, inny NIP w KRS, dwa czaty podały różne numery, brak numeru), **Spółka
+   wykreślona** (przyciski „Usuń z partii” / „Szukaj nowego NIP-u”), **Bez NIP-u**, **Do
+   sprawdzenia** i zwinięte **Zgodne z rejestrami**. Inna nazwa spółki podana przez czat to tylko
+   szary dopisek; „✓ ta spółka jest już w bazie przy…” potwierdza numer, a bursztynowe „ta marka
+   jest już w bazie” oznacza duplikat. Wybierasz „Numer dobry”, „Numer do wymiany” (wpisujesz nowy
+   albo bierzesz z czatu, potem „Sprawdź w Białej Liście”), „Bez NIP-u, idzie dalej” albo „Pomiń
+   firmę”. Nic tu nie szuka numerów automatem.
+   **Bez NIP-u** wybierasz, gdy marka nie ma polskiej spółki (np. zagraniczny sklep internetowy)
+   albo polska spółka to tylko franczyzobiorca, dystrybutor czy magazyn: werdykt i tak dotyczy
+   właściciela marki (reguła B3). Taka firma idzie do czatów bez faktów z polskich rejestrów,
+   z poleceniem szukania właściciela marki w źródłach globalnych; w bazie ma pusty NIP i KRS,
+   a jako nazwę podmiot stojący za marką. Przy markach polskich NIP zostaje wymagany: KRS i CRBR
+   to najmocniejsze dowody właścicielskie.
+   Po zmianie reguł starą partię przeliczysz bez zapytań do MF:
+   `node tools/firmy/przelicz-nip.mjs --partia NAZWA --zapisz`.
    „Numer dobry” przy czerwonej firmie jest zapamiętywany (w przeglądzie to uwaga, nie konflikt).
    Polski oddział zagranicznej spółki („… ODDZIAŁ W POLSCE”) bez wpisu w Białej Liście jest żółty,
    nie czerwony: oddziały często nie są czynnymi podatnikami VAT. Taki oddział nie ma też danych
@@ -228,8 +241,9 @@ partii" i kliknij dalej.
 ### Ekran „Przystanek na NIP"
 
 Tabela: marka, znaleziony NIP (pole do edycji), nazwa spółki z rejestru, wynik
-sprawdzenia. Trzy stany: *zgadza się*, *do sprawdzenia* (np. nazwa marki nie występuje
-w nazwie spółki, co przy spółkach-matkach jest normalne), *nie zgadza się*.
+sprawdzenia. Stany: *zgadza się*, *do sprawdzenia* (numer zaakceptowany mimo ostrzeżenia albo
+oddział zagranicznej spółki), *nie zgadza się*, *spółka wykreślona*, *bez NIP-u* (patrz krok 2
+wyżej).
 
 - poprawiasz numer → **Zapisz poprawki i sprawdź ponownie** (sprawdza tylko poprawione),
 - odznaczasz firmę, która ma nie iść dalej,
@@ -255,12 +269,12 @@ K/← poprzednia, Esc wyjście z pola. Po decyzji aktywna staje się następna f
 opisy, kategoria, marki), łańcuch własności ze źródłami, dane z KRS, wynik samokontroli
 z oceną każdego źródła, porównanie z obecnym rekordem (jeśli firma jest w bazie).
 
-- **Zatwierdź wszystkie WYSOKA**: jeden przycisk w nagłówku. Zatwierdza hurtem pozycje
-  pewne bez błędów walidacji.
-- **Zatwierdź ŚREDNIA zgodne z bazą** (re-weryfikacja): hurtem pozycje ŚREDNIA bez
-  konfliktów, u których kraj i właściciel nie zmieniły się względem obecnego rekordu.
-- Konflikty i ŚREDNIA przeglądasz pojedynczo: popraw pola → **Zatwierdź**, albo
-  **Odrzuć**, albo **Do poprawy** (zostaje w partii z Twoją notatką).
+- **Zatwierdź wszystkie gotowe**: jedyny przycisk hurtowy w nagłówku. Jednym kliknięciem
+  zatwierdza firmy bez konfliktu i bez braków, o których jeszcze nie zdecydowałeś (WYSOKA
+  i ŚREDNIA). Wynik pokazuje się na stronie; strona nie otwiera okienek przeglądarki.
+- Konflikty przeglądasz pojedynczo: popraw pola → **Zatwierdź** i potwierdź na karcie
+  („Tak, zatwierdź mimo konfliktu”), albo **Odrzuć**, albo **Do poprawy** (zostaje w partii
+  z Twoją notatką). Konflikty o braku kraju znikają, gdy kraj jest już wpisany.
 - Wybór kategorii jest obowiązkowy przed importem nowej firmy.
 
 Decyzje zapisują się do pliku partii; strona nie ma dostępu do bazy.

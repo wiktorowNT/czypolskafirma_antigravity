@@ -84,6 +84,13 @@
   .pasmo{background:#fbf6ea;border:1px solid #e4d3ae;border-radius:6px;padding:11px 14px;font-size:13.5px;margin-bottom:16px}
   .pasmo.blad{background:#fbf0f0;border-color:#e6c2c2;color:#7a1818}
   .pasmo.dobrze{background:#f1f8f3;border-color:#bcd8c6}
+  /* Komunikaty i pytania na stronie, zamiast okienek przeglądarki (alert/confirm potrafią się blokować). */
+  #komunikaty{position:fixed;top:14px;right:18px;z-index:1000;width:min(560px,calc(100vw - 36px));display:flex;flex-direction:column;gap:8px}
+  .komunikat{background:#fbf6ea;border:1px solid #e4d3ae;border-radius:8px;padding:12px 38px 12px 14px;font-size:14px;line-height:1.45;white-space:pre-line;box-shadow:0 6px 24px rgba(0,0,0,.14);position:relative}
+  .komunikat.blad{background:#fbf0f0;border-color:#e6c2c2;color:#7a1818}
+  .komunikat.pytanie{background:#fff;border:2px solid #b8962e}
+  .komunikat .zamknij{position:absolute;top:6px;right:8px;border:0;background:none;font-size:18px;line-height:1;cursor:pointer;padding:2px 6px;color:inherit}
+  .komunikat .przyciski{display:flex;gap:8px;margin-top:10px;white-space:normal}
   .prompt,.log{font:12.5px/1.6 ui-monospace,Consolas,monospace;background:#f6f5f2;border:1px solid var(--linia);border-radius:5px;padding:12px 14px;color:var(--slaby);white-space:pre-wrap;max-height:220px;overflow:auto;margin:0}
   .log{background:#211f1c;color:#cdc8c0;border-color:#211f1c;max-height:260px}
   .etap{display:flex;gap:13px;margin-bottom:20px}
@@ -257,6 +264,7 @@
 </style>
 </head>
 <body>
+<div id="komunikaty" aria-live="polite"></div>
 <div class="app">
   <aside>
     <div class="marka"><b>CzyPolskaFirma</b><span>Panel projektu</span></div>
@@ -418,7 +426,7 @@
           <i class="nrb">2</i>
           <div class="tresc-etapu">
             <h2>Wklej listę</h2>
-            <p>Dowolny z tych zapisów, po jednej firmie w linii: <b>Marka | NIP</b>, <b>Marka | NIP | Nazwa spółki</b>, tabela skopiowana z czatu albo kolumny z arkusza. Nazwa spółki jest nieobowiązkowa, ale gdy ją podasz, panel sprawdzi też, czy zgadza się z Białą Listą.</p>
+            <p>Dowolny z tych zapisów, po jednej firmie w linii: <b>Marka | NIP</b>, <b>Marka | NIP | Nazwa spółki</b>, tabela skopiowana z czatu albo kolumny z arkusza. Nazwa spółki jest nieobowiązkowa; gdy różni się od Białej Listy, panel tylko o tym wspomni. Możesz wkleić odpowiedzi dwóch czatów jedna pod drugą: marki, dla których czaty podały różne numery, trafią do decyzji.</p>
             <textarea id="firmyTekst" placeholder="Nazwa marki | NIP | Nazwa spółki&#10;Nazwa marki | NIP&#10;(albo wklej tu całą tabelę z czatu)"></textarea>
             <div id="listaPodglad" style="margin-top:12px"></div>
           </div>
@@ -898,6 +906,37 @@
 
 <script>
 const $ = (s) => document.querySelector(s);
+// Komunikat na stronie (zamiast alert). Błędy zostają, aż je zamkniesz; reszta znika sama po chwili.
+function komunikat(tekst, blad = /nie |błąd|blad|nie powiod|nie udało/i.test(String(tekst))) {
+  const el = document.createElement("div");
+  el.className = "komunikat" + (blad ? " blad" : "");
+  el.textContent = String(tekst ?? "");
+  const x = document.createElement("button"); x.className = "zamknij"; x.type = "button"; x.title = "Zamknij"; x.textContent = "×"; x.onclick = () => el.remove();
+  el.append(x);
+  $("#komunikaty").append(el);
+  if (!blad) setTimeout(() => el.remove(), Math.min(20000, 6000 + String(tekst).length * 40));
+}
+// Pytanie na stronie (zamiast confirm): zwraca obietnicę true/false. Nowe pytanie anuluje poprzednie.
+let PYTANIE = null;
+function zapytaj(tekst, { tak = "Tak", nie = "Anuluj" } = {}) {
+  PYTANIE?.(false);
+  return new Promise((rozwiaz) => {
+    const el = document.createElement("div");
+    el.className = "komunikat pytanie";
+    el.textContent = String(tekst ?? "");
+    const rzad = document.createElement("div"); rzad.className = "przyciski";
+    const bTak = document.createElement("button"); bTak.type = "button"; bTak.className = "glowny"; bTak.textContent = tak;
+    const bNie = document.createElement("button"); bNie.type = "button"; bNie.textContent = nie;
+    rzad.append(bTak, bNie); el.append(rzad);
+    const koniec = (w) => { if (PYTANIE !== koniec) return; PYTANIE = null; el.remove(); document.removeEventListener("keydown", esc_); rozwiaz(w); };
+    const esc_ = (e) => { if (e.key === "Escape") koniec(false); };
+    bTak.onclick = () => koniec(true); bNie.onclick = () => koniec(false);
+    document.addEventListener("keydown", esc_);
+    PYTANIE = koniec;
+    $("#komunikaty").append(el);
+    bTak.focus();
+  });
+}
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 // Okienka przeglądarki (confirm/alert) potrafią być zablokowane: po kilku pytaniach pod rząd Edge
@@ -1005,7 +1044,7 @@ async function ekranGotowosc() {
   const przyciskClaude = $("#btnZalogujClaude");
   if (przyciskClaude) przyciskClaude.onclick = async () => {
     await wyslij("/api/panel/zaloguj-claude");
-    alert("Otworzyło się okno „Logowanie Claude” i przeglądarka.\n\n1. W przeglądarce zatwierdź logowanie swoim kontem Claude.\n2. Gdy okno napisze, że logowanie się udało, zamknij je.\n3. Wróć tutaj i naciśnij F5.");
+    komunikat("Otworzyło się okno „Logowanie Claude” i przeglądarka.\n\n1. W przeglądarce zatwierdź logowanie swoim kontem Claude.\n2. Gdy okno napisze, że logowanie się udało, zamknij je.\n3. Wróć tutaj i naciśnij F5.");
   };
   const wToku = g.partie.find((p) => p.gotowe < p.firm - p.pominiete);
   $("#startPodsumowanie").innerHTML = g.automatPracuje
@@ -1061,7 +1100,16 @@ function rozpoznajListe(tekst) {
     const cyfry = String(kom[1] || "").replace(/\D/g, "");
     const nip = cyfry.length === 10 ? cyfry : null;
     const spolka = czysc(kom[2] || "");
-    if (wynik.some((x) => x.nazwa.toLowerCase() === nazwa.toLowerCase())) continue;
+    const jest = wynik.find((x) => x.nazwa.toLowerCase() === nazwa.toLowerCase());
+    if (jest) {
+      // Ta sama marka drugi raz (np. odpowiedzi dwóch czatów wklejone jedna pod drugą): inny
+      // poprawny numer zapamiętujemy, a krok NIP pokaże rozbieżność jako konflikt.
+      if (nip && czyNipPoprawny(nip) && nip !== jest.nip && !(jest.nipyInne || []).includes(nip)) {
+        if (!jest.poprawny) Object.assign(jest, { nip, spolka: /^https?:\/\//i.test(spolka) ? "" : spolka, poprawny: true, zlyNumer: false });
+        else jest.nipyInne = [...(jest.nipyInne || []), nip];
+      }
+      continue;
+    }
     wynik.push({ nazwa, nip, spolka: /^https?:\/\//i.test(spolka) ? "" : spolka, poprawny: nip ? czyNipPoprawny(nip) : false, zlyNumer: !!kom[1] && !/^brak$/i.test(String(kom[1]).trim()) && !nip });
   }
   return wynik;
@@ -1084,7 +1132,7 @@ function szacunek() {
   const zlaSuma = lista.filter((x) => x.nip && !x.poprawny).length;
   const bez = lista.length - zNip - zlaSuma;
   $("#listaPodglad").innerHTML = lista.length
-    ? `<table><tr><th>Marka</th><th>NIP</th><th>Spółka (z czatu)</th><th></th></tr>${lista.map((x) => `<tr><td><b>${esc(x.nazwa)}</b></td><td>${esc(x.nip || "—")}</td><td style="font-size:13px">${esc(x.spolka || "")}</td><td>${x.poprawny ? '<span class="plakietka p-ok">numer poprawny</span>' : x.nip ? '<span class="plakietka p-zle">zła suma kontrolna</span>' : '<span class="plakietka p-uwaga">bez numeru</span>'}</td></tr>`).join("")}</table>`
+    ? `<table><tr><th>Marka</th><th>NIP</th><th>Spółka (z czatu)</th><th></th></tr>${lista.map((x) => `<tr><td><b>${esc(x.nazwa)}</b></td><td>${esc(x.nip || "—")}</td><td style="font-size:13px">${esc(x.spolka || "")}</td><td>${x.nipyInne?.length ? `<span class="plakietka p-zle">czaty podały różne numery</span><br><span style="font-size:12.5px;color:var(--slaby)">też: ${esc(x.nipyInne.join(", "))}</span>` : x.poprawny ? '<span class="plakietka p-ok">numer poprawny</span>' : x.nip ? '<span class="plakietka p-zle">zła suma kontrolna</span>' : '<span class="plakietka p-uwaga">bez numeru</span>'}</td></tr>`).join("")}</table>`
     : "";
   $("#nowaSzacunek").className = lista.length ? "" : "pusto";
   $("#nowaSzacunek").innerHTML = lista.length
@@ -1107,7 +1155,7 @@ $("#btnUtworz").onclick = async () => {
   $("#btnUtworz").disabled = true;
   const j = await wyslij("/api/panel/uruchom", {
     partia: $("#nazwaPartii").value.trim() || dzisiajTekst(),
-    firmy: lista.map((x) => [x.nazwa, x.poprawny ? x.nip : "", x.poprawny ? x.spolka : ""].join(" | ").replace(/( \| )+$/, "")).join("\n"),
+    firmy: lista.flatMap((x) => [[x.nazwa, x.poprawny ? x.nip : "", x.poprawny ? x.spolka : ""].join(" | ").replace(/( \| )+$/, ""), ...(x.nipyInne || []).map((n) => `${x.nazwa} | ${n}`)]).join("\n"),
     reweryfikacja: $("#optReweryfikacja").checked,
     reczna: true,
   });
@@ -1126,7 +1174,7 @@ $("#btnUruchom").onclick = async () => {
   const kategoria = $("#kategoriaWybor").value || null;
   const lista = rozpoznajListe($("#firmyTekst").value);
   if (!kategoria && !lista.length) return nowaBlad("Wklej listę firm albo wybierz kategorię w sekcji automatu.");
-  if (!confirm(`UWAGA, KOSZT: automat Claude zużywa limit subskrypcji (kilkaset tysięcy do ponad miliona tokenów na firmę).\n\nDarmowa droga: „Utwórz partię i sprawdź NIP-y”.\n\nNa pewno uruchomić automat?`)) return;
+  if (!await zapytaj(`UWAGA, KOSZT: automat Claude zużywa limit subskrypcji (kilkaset tysięcy do ponad miliona tokenów na firmę).\n\nDarmowa droga: „Utwórz partię i sprawdź NIP-y”.\n\nNa pewno uruchomić automat?`)) return;
   $("#btnUruchom").disabled = true;
   const j = await wyslij("/api/panel/uruchom", {
     partia: $("#nazwaPartii").value.trim() || dzisiajTekst(),
@@ -1151,7 +1199,7 @@ $("#btnUruchom").onclick = async () => {
 // ---------- praca w toku ----------
 let pokazLog = false;
 $("#btnLog").onclick = () => { pokazLog = !pokazLog; $("#pracaLog").style.display = pokazLog ? "" : "none"; $("#btnLog").textContent = pokazLog ? "Ukryj szczegóły techniczne" : "Pokaż szczegóły techniczne"; };
-$("#btnZatrzymaj").onclick = async () => { if (STAN.zadanie && confirm("Zatrzymać automat? Zrobione firmy zostaną zapisane, resztę dokończysz później.")) { await wyslij("/api/panel/zatrzymaj", { id: STAN.zadanie }); ekranPraca(); } };
+$("#btnZatrzymaj").onclick = async () => { if (STAN.zadanie && await zapytaj("Zatrzymać automat? Zrobione firmy zostaną zapisane, resztę dokończysz później.")) { await wyslij("/api/panel/zatrzymaj", { id: STAN.zadanie }); ekranPraca(); } };
 $("#btnDoPrzegladu").onclick = () => pokaz("przeglad");
 
 const OPIS_KROKU = { 1: "krok 1 z 5 — szukanie NIP-u", 2: "krok 2 z 5 — pobieranie odpisu z KRS", 3: "krok 3 z 5 — śledztwo właścicielskie", 4: "krok 4 z 5 — samokontrola", 5: "krok 5 z 5 — pisanie opisów" };
@@ -1230,29 +1278,60 @@ async function ekranNip() {
   if (j.blad) { $("#nipTabela").innerHTML = `<span class="pusto">${esc(j.blad)}</span>`; return; }
   if (j.przygotowanie) { $("#nipTabela").innerHTML = '<span class="pusto">Program dopiero sprawdza numery w rejestrach. Wróć tu za chwilę albo zajrzyj do kroku 3 „Rejestry”.</span>'; $("#nipPodsumowanie").textContent = ""; return; }
   $("#nipPodtytul").textContent = `Partia ${j.nazwa}. Krok 2: przy każdej firmie potwierdź numer, wymień go albo pomiń firmę.`;
-  const wiersze = j.firmy.map((f, i) => {
+  const wiersz = (f, i) => {
     const plakietka = f.pomin ? `<span class="plakietka">pominięta</span>`
       : f.wynik === "ok" ? `<span class="plakietka p-ok">zgadza się</span>`
       : f.wynik === "uwaga" ? `<span class="plakietka p-uwaga">do sprawdzenia</span>`
       : f.wynik === "czeka" ? `<span class="plakietka p-uwaga">nowy numer, kliknij „Sprawdź w Białej Liście”</span>`
       : f.wynik === "brak" ? `<span class="plakietka p-zle">brak numeru</span>`
+      : f.wynik === "wykreslona" ? `<span class="plakietka p-zle">spółka wykreślona</span>`
+      : f.wynik === "beznip" ? `<span class="plakietka p-ok">bez NIP-u, idzie dalej</span>`
       : `<span class="plakietka p-zle">nie zgadza się</span>`;
-    // Domyślny wybór: dobre idą dalej, złe i puste czekają na numer z czatu.
-    const domyslnie = f.pomin ? "pomin" : ["ok", "uwaga", "czeka"].includes(f.wynik) ? "dalej" : "szukaj";
+    // Domyślny wybór: dobre idą dalej, złe, puste i wykreślone czekają na decyzję.
+    const domyslnie = f.pomin ? "pomin" : f.wynik === "beznip" ? "beznip" : ["ok", "uwaga", "czeka"].includes(f.wynik) ? "dalej" : "szukaj";
     const opcja = (w, tekst) => `<option value="${w}" ${domyslnie === w ? "selected" : ""}>${tekst}</option>`;
     const male = (t, kolor) => `<br><span style="font-size:12.5px;color:var(--${kolor || "slaby"})">${t}</span>`;
+    // Spółka wykreślona: marka upadła albo działa pod nową spółką. Dwa przyciski ustawiają wybór obok.
+    // Brak numeru albo spółka wykreślona: przyciski ustawiają wybór obok (zapis przy „Sprawdź” / „Dalej”).
+    const przycisk = (na, tekst) => `<button type="button" data-nip-ustaw="${i}" data-na="${na}" style="font-size:12.5px;padding:4px 8px">${tekst}</button>`;
+    const przyciskiWykreslonej = ["wykreslona", "brak"].includes(f.wynik) && !f.pomin
+      ? `<div class="rzad" style="gap:6px;margin-top:6px">${f.wynik === "wykreslona" ? przycisk("pomin", "Usuń z partii") + przycisk("szukaj", "Szukaj nowego NIP-u") : ""}${przycisk("beznip", "Bez NIP-u, idzie dalej")}</div>` : "";
     return `<tr style="${f.pomin ? "opacity:.55" : ""}">
-      <td><b>${esc(f.nazwa)}</b>${f.wBazie ? male(`jest już w bazie: ${esc(f.wBazie.kraj || "")} · ${esc(f.wBazie.wlasciciel || "")}`) : ""}</td>
+      <td><b>${esc(f.nazwa)}</b>${f.wBazie ? male(`ta marka jest już w bazie: ${esc(f.wBazie.kraj || "")} · ${esc(f.wBazie.wlasciciel || "")}`, "bursztyn") : ""}</td>
       <td><input type="text" class="nip" data-nip-pole="${i}" value="${esc(f.nip)}" placeholder="wpisz NIP"></td>
-      <td>${f.spolka ? `${esc(f.spolka)}${male(`Biała Lista${f.vat ? " · VAT: " + esc(f.vat) : ""}${f.krs ? " · KRS " + esc(f.krs) : ""}`)}` : '<span class="pusto">—</span>'}${f.spolkaPodana ? male(`czat podał: ${esc(f.spolkaPodana)}`) : ""}</td>
-      <td>${plakietka}${f.blad ? male(esc(f.blad), "czerwony") : ""}${f.powod && !f.pomin ? male(esc(f.powod)) : ""}${f.tenSamNipCo?.length && !f.pomin ? male(`ta sama spółka co: ${esc(f.tenSamNipCo.join(", "))}; w bazie będą osobnymi markami`) : ""}</td>
+      <td>${f.spolka ? `${esc(f.spolka)}${male(`Biała Lista${f.vat ? " · VAT: " + esc(f.vat) : ""}${f.krs ? " · KRS " + esc(f.krs) : ""}`)}` : '<span class="pusto">—</span>'}${f.spolkaWBazie?.length ? male(`✓ ta spółka jest już w bazie przy: ${esc(f.spolkaWBazie.join(", "))}`, "zielony") : ""}</td>
+      <td>${plakietka}${f.blad ? male(esc(f.blad), "czerwony") : ""}${f.powod && !f.pomin ? male(esc(f.powod)) : ""}${(f.info || []).map((t) => male(esc(t))).join("")}${f.tenSamNipCo?.length && !f.pomin ? male(`ta sama spółka co: ${esc(f.tenSamNipCo.join(", "))}; w bazie będą osobnymi markami`) : ""}${przyciskiWykreslonej}</td>
       <td><select class="decyzja-nip" data-nip-decyzja="${i}" data-wynik="${f.wynik}">
-        ${opcja("dalej", "Numer dobry, idzie dalej")}${opcja("szukaj", "Numer do wymiany")}${opcja("pomin", "Pomiń firmę")}
+        ${opcja("dalej", "Numer dobry, idzie dalej")}${opcja("szukaj", "Numer do wymiany")}${opcja("beznip", "Bez NIP-u, idzie dalej")}${opcja("pomin", "Pomiń firmę")}
       </select></td>
     </tr>`;
-  }).join("");
-  $("#nipTabela").innerHTML = `<table><tr><th>Marka</th><th>NIP</th><th>Spółka wg rejestru</th><th>Wynik sprawdzenia</th><th style="width:200px">Co dalej</th></tr>${wiersze}</table>
-    <p class="uwagi">„Numer dobry” przy czerwonej firmie znaczy: akceptuję ten numer mimo ostrzeżenia. „Numer do wymiany”: wpisz nowy numer w tabeli albo weź go z czatu (niżej).</p>`;
+  };
+  // Grupy: najpierw to, co wymaga decyzji, potem spółki wykreślone, na końcu zwinięte zgodne numery.
+  const grupa = (f) => f.pomin ? "pominiete" : ["zle", "brak", "czeka"].includes(f.wynik) ? "decyzja" : f.wynik === "wykreslona" ? "wykreslone" : f.wynik === "beznip" ? "beznip" : f.wynik === "uwaga" ? "uwaga" : "ok";
+  const wGrupie = (g) => j.firmy.map((f, i) => [f, i]).filter(([f]) => grupa(f) === g);
+  const naglowek = `<tr><th>Marka</th><th>NIP</th><th>Spółka wg rejestru</th><th>Wynik sprawdzenia</th><th style="width:200px">Co dalej</th></tr>`;
+  const tabela = (pozycje) => `<table>${naglowek}${pozycje.map(([f, i]) => wiersz(f, i)).join("")}</table>`;
+  const decyzja = wGrupie("decyzja"), wykreslone = wGrupie("wykreslone"), beznip = wGrupie("beznip"), uwaga = wGrupie("uwaga"), ok = wGrupie("ok"), pominiete = wGrupie("pominiete");
+  const sekcja = (tytul, opis, pozycje) => pozycje.length ? `<h3 style="margin:18px 0 4px">${tytul} (${pozycje.length})</h3>${opis ? `<p class="uwagi" style="margin:0 0 8px">${opis}</p>` : ""}${tabela(pozycje)}` : "";
+  $("#nipTabela").innerHTML =
+    (!decyzja.length && !wykreslone.length ? `<div class="pasmo">Nic nie wymaga decyzji: wszystkie numery zgadzają się z rejestrami.</div>` : "") +
+    sekcja("Do decyzji", "Numer jest błędny albo go brakuje. Wpisz nowy numer, weź go z czatu (niżej), przepuść firmę bez NIP-u (marka zagraniczna, franczyza) albo ją pomiń.", decyzja) +
+    sekcja("Spółka wykreślona z rejestru", "Marka upadła albo działa dziś pod inną spółką. Usuń ją z partii albo poszukaj nowego numeru.", wykreslone) +
+    sekcja("Bez NIP-u", "Marka bez polskiej spółki albo polska spółka to tylko franczyzobiorca, dystrybutor czy magazyn. Idą do czatów bez polskich rejestrów; właściciela marki śledztwo ustali ze źródeł globalnych.", beznip) +
+    sekcja("Do sprawdzenia", "Numer zaakceptowany wcześniej albo oddział zagranicznej spółki. Idą dalej, chyba że zmienisz wybór.", uwaga) +
+    (ok.length ? `<details style="margin-top:18px"${decyzja.length || wykreslone.length ? "" : " open"}><summary style="cursor:pointer"><b>Zgodne z rejestrami (${ok.length})</b>: idą dalej <button type="button" id="btnZgodneDalej" style="font-size:12.5px;padding:3px 8px;margin-left:8px">Przepuść wszystkie zgodne</button></summary>${tabela(ok)}</details>` : "") +
+    (pominiete.length ? `<details style="margin-top:12px"><summary style="cursor:pointer">Pominięte (${pominiete.length})</summary>${tabela(pominiete)}</details>` : "") +
+    `<p class="uwagi">„Numer dobry” przy czerwonej firmie znaczy: akceptuję ten numer mimo ostrzeżenia. „Numer do wymiany”: wpisz nowy numer w tabeli albo weź go z czatu (niżej). Szare dopiski (np. inna nazwa spółki podana przez czat) to tylko informacja.</p>`;
+  $("#nipTabela").querySelectorAll("[data-nip-ustaw]").forEach((b) => b.addEventListener("click", () => {
+    const sel = document.querySelector(`[data-nip-decyzja="${b.dataset.nipUstaw}"]`);
+    sel.value = b.dataset.na;
+    sel.dispatchEvent(new Event("change"));
+  }));
+  $("#btnZgodneDalej")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    for (const [, i] of ok) { const sel = document.querySelector(`[data-nip-decyzja="${i}"]`); if (sel) sel.value = "dalej"; }
+    podsumowanieNip();
+  });
   $("#nipTabela").dataset.firmy = JSON.stringify(j.firmy.map((f) => ({ nazwa: f.nazwa, nip: f.nip })));
   $("#nipTabela").querySelectorAll("select, input").forEach((el) => { el.addEventListener("input", podsumowanieNip); el.addEventListener("change", podsumowanieNip); });
   podsumowanieNip();
@@ -1276,7 +1355,7 @@ function podsumowanieNip() {
   const niesprawdzony = (i) => document.querySelector(`[data-nip-decyzja="${i}"]`)?.dataset.wynik === "czeka";
   const doSprawdzenia = z.filter((x, i) => x.decyzja !== "pomin" && (wpisany(x, i) || niesprawdzony(i))).length;
   const czekaNaNumer = z.filter((x, i) => x.decyzja === "szukaj" && !wpisany(x, i) && !niesprawdzony(i)).length;
-  const dalej = z.filter((x) => x.decyzja === "dalej").length;
+  const dalej = z.filter((x) => x.decyzja === "dalej" || x.decyzja === "beznip").length;
   const pomin = z.filter((x) => x.decyzja === "pomin").length;
   const czesci = [`<b style="color:var(--tekst)">${dalej} idzie dalej</b>`];
   if (doSprawdzenia) czesci.push(`<span style="color:var(--bursztyn)">${doSprawdzenia} nowych numerów do sprawdzenia</span>`);
@@ -1296,10 +1375,10 @@ function podsumowanieNip() {
 
 $("#btnSprawdzNip").onclick = async () => {
   const j = await wyslij("/api/panel/nip", { partia: STAN.partia, zmiany: zmianyNip(), ponow: true, reczna: true });
-  if (j.blad) return alert(j.blad);
-  if (!j.doSprawdzenia) return alert("Nie ma nowych numerów do sprawdzenia.");
+  if (j.blad) return komunikat(j.blad);
+  if (!j.doSprawdzenia) return komunikat("Nie ma nowych numerów do sprawdzenia.");
   const u = await wyslij("/api/panel/dalej", { partia: STAN.partia, tylkoRejestry: true });
-  if (u.blad) return alert(u.blad);
+  if (u.blad) return komunikat(u.blad);
   STAN.zadanie = u.zadanie;
   $("#nipPodsumowanie").innerHTML = `Sprawdzam ${j.doSprawdzenia} numer(y) w Białej Liście MF i KRS… tabela odświeży się sama.`;
   $("#btnSprawdzNip").disabled = true;
@@ -1309,33 +1388,33 @@ $("#btnSprawdzNip").onclick = async () => {
     if (z.status !== "pracuje") {
       clearInterval(odswiez);
       if (STAN.ekran === "nip") { await ekranNip(); rysujSciezke(); }
-      if (z.status === "blad") alert(`Sprawdzanie w rejestrach nie powiodło się:\n\n${(z.log || []).slice(-3).join("\n")}`);
+      if (z.status === "blad") komunikat(`Sprawdzanie w rejestrach nie powiodło się:\n\n${(z.log || []).slice(-3).join("\n")}`);
     }
   }, 3000);
 };
 
 $("#btnDalej").onclick = async () => {
   const z = await wyslij("/api/panel/nip", { partia: STAN.partia, zmiany: zmianyNip(), reczna: true });
-  if (z.blad) return alert(z.blad);
-  if (z.doSprawdzenia) return alert("Część numerów nie jest jeszcze sprawdzona. Kliknij najpierw „Sprawdź w Białej Liście”.");
-  if (z.czekaNaNumer?.length) return alert(`Te firmy nie mają numeru: ${z.czekaNaNumer.join(", ")}.\nWpisz numer albo wybierz „Pomiń firmę”.`);
+  if (z.blad) return komunikat(z.blad);
+  if (z.doSprawdzenia) return komunikat("Część numerów nie jest jeszcze sprawdzona. Kliknij najpierw „Sprawdź w Białej Liście”.");
+  if (z.czekaNaNumer?.length) return komunikat(`Te firmy nie mają numeru: ${z.czekaNaNumer.join(", ")}.\nWpisz numer albo wybierz „Pomiń firmę”.`);
   const j = await wyslij("/api/panel/reczna", { partia: STAN.partia });
-  if (j.blad) return alert(j.blad);
+  if (j.blad) return komunikat(j.blad);
   if (j.zadanie) { STAN.zadanie = j.zadanie; STAN.poZadaniu = "czaty"; pokaz("praca"); } else pokaz("czaty");
 };
 
 $("#btnAutomatClaude").onclick = async () => {
   const z = await wyslij("/api/panel/nip", { partia: STAN.partia, zmiany: zmianyNip() });
-  if (z.blad) return alert(z.blad);
-  if (z.doSprawdzenia) return alert("Część firm czeka na ponowne sprawdzenie. Kliknij najpierw „Sprawdź ponownie”.");
-  const ile = zmianyNip().filter((x) => x.decyzja === "dalej").length;
-  if (!confirm(`UWAGA, KOSZT: automat Claude zrobi śledztwo dla ${ile} firm, każda osobno z wyszukiwaniem w internecie. To kilkaset tysięcy do ponad miliona tokenów na firmę z limitu subskrypcji Claude.
+  if (z.blad) return komunikat(z.blad);
+  if (z.doSprawdzenia) return komunikat("Część firm czeka na ponowne sprawdzenie. Kliknij najpierw „Sprawdź ponownie”.");
+  const ile = zmianyNip().filter((x) => x.decyzja === "dalej" || x.decyzja === "beznip").length;
+  if (!await zapytaj(`UWAGA, KOSZT: automat Claude zrobi śledztwo dla ${ile} firm, każda osobno z wyszukiwaniem w internecie. To kilkaset tysięcy do ponad miliona tokenów na firmę z limitu subskrypcji Claude.
 
 Tańsza droga: „Sprawdzaj dalej: rejestry i czaty”.
 
 Na pewno uruchomić automat?`)) return;
   const j = await wyslij("/api/panel/dalej", { partia: STAN.partia });
-  if (j.blad) return alert(j.blad);
+  if (j.blad) return komunikat(j.blad);
   STAN.zadanie = j.zadanie;
   pokaz("praca");
 };
@@ -1412,7 +1491,7 @@ function nazwyDoGemini(gdzie) {
 
 document.querySelectorAll("[data-gemini-kopiuj]").forEach((b) => b.addEventListener("click", async () => {
   const nazwy = nazwyDoGemini(b.dataset.geminiKopiuj);
-  if (!nazwy.length) return alert(b.dataset.geminiKopiuj === "nowa" ? "Najpierw wpisz nazwy firm w polu listy (te bez numeru NIP)." : "Żadna firma nie ma wyboru „Numer do wymiany”.");
+  if (!nazwy.length) return komunikat(b.dataset.geminiKopiuj === "nowa" ? "Najpierw wpisz nazwy firm w polu listy (te bez numeru NIP)." : "Żadna firma nie ma wyboru „Numer do wymiany”.");
   await navigator.clipboard.writeText(promptGemini(nazwy));
   const info = b.parentElement.querySelector(".info-kopiuj");
   info.textContent = `skopiowane (${nazwy.length} firm), wklej w czacie`;
@@ -1423,7 +1502,7 @@ document.querySelectorAll("[data-gemini-wczytaj]").forEach((b) => b.addEventList
   const gdzie = b.dataset.geminiWczytaj;
   const nazwy = nazwyDoGemini(gdzie);
   const tekst = document.querySelector(`[data-gemini-odpowiedz="${gdzie}"]`).value;
-  if (!tekst.trim()) return alert("Najpierw wklej odpowiedź czatu.");
+  if (!tekst.trim()) return komunikat("Najpierw wklej odpowiedź czatu.");
   const w = parsujGemini(tekst, nazwy);
   const wiersze = nazwy.map((n) => {
     const x = w[n];
@@ -1449,7 +1528,7 @@ document.querySelectorAll("[data-gemini-wczytaj]").forEach((b) => b.addEventList
   let takieSame = [];
   if (gdzie === "nip") {
     const z = await wyslij("/api/panel/nip", { partia: STAN.partia, zapiszNumery: true, zmiany: dobre.map((n) => ({ nazwa: n, nip: w[n].nip, spolka: w[n].spolka })) });
-    if (z.blad) return alert(z.blad);
+    if (z.blad) return komunikat(z.blad);
     takieSame = z.takieSame || [];
     await ekranNip();
   }
@@ -1548,11 +1627,11 @@ $("#btnKopiujPrompt").onclick = async () => {
 
 $("#btnPorownaj").onclick = async () => {
   const tekst = $("#konsyliumTekst").value.trim();
-  if (!tekst) return alert("Najpierw wklej odpowiedź modelu.");
+  if (!tekst) return komunikat("Najpierw wklej odpowiedź modelu.");
   const j = await pobierz("/api/konsylium?partia=" + encodeURIComponent(STAN.partia), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model: $("#konsyliumModel").value, tekst }) });
-  if (j.blad) return alert(j.blad);
+  if (j.blad) return komunikat(j.blad);
   $("#konsyliumTekst").value = "";
-  alert(`Dopasowano ${j.dopasowane} z ${j.wierszy} wierszy. Niezgód: ${j.niezgody}.`);
+  komunikat(`Dopasowano ${j.dopasowane} z ${j.wierszy} wierszy. Niezgód: ${j.niezgody}.`);
   ekranKonsylium();
 };
 
@@ -1603,9 +1682,9 @@ async function ekranCzaty() {
     : '<span class="pusto">W tej partii nie ma firm z potwierdzonym NIP-em.</span>';
   $("#czatyTabela").querySelectorAll("[data-usun-model]").forEach((b) => b.addEventListener("click", async () => {
     const firma = b.dataset.usunFirma || null;
-    if (!confirm(firma ? `Usunąć odpowiedź ${b.dataset.usunModel} dla ${firma}?` : `Usunąć wszystkie odpowiedzi ${b.dataset.usunModel} w tej partii?`)) return;
+    if (!await zapytaj(firma ? `Usunąć odpowiedź ${b.dataset.usunModel} dla ${firma}?` : `Usunąć wszystkie odpowiedzi ${b.dataset.usunModel} w tej partii?`)) return;
     const r = await wyslij("/api/panel/czaty-usun", { partia: STAN.partia, model: b.dataset.usunModel, firma });
-    if (r.blad) return alert(r.blad);
+    if (r.blad) return komunikat(r.blad);
     ekranCzaty();
   }));
 }
@@ -1652,7 +1731,7 @@ function rysujPaczki() {
   $("#czatyPaczki").querySelectorAll("[data-paczka]").forEach((b) => b.addEventListener("click", async () => {
     const i = Number(b.dataset.paczka);
     const r = await wyslij("/api/panel/prompt-zbiorczy", { partia: STAN.partia, nazwy: paczki[i].map((f) => f.nazwa) });
-    if (r.blad) return alert(r.blad);
+    if (r.blad) return komunikat(r.blad);
     await navigator.clipboard.writeText(r.tekst);
     document.querySelector(`[data-paczka-info="${i}"]`).textContent = `skopiowane · ${Math.round(r.tekst.length / 1000)} tys. znaków`;
     $("#czatyPodglad").style.display = "block";
@@ -1665,7 +1744,7 @@ $("#btnCzatyWczytaj").onclick = async () => {
   const model = $("#czatyModel").value;
   let r = await wyslij("/api/panel/czaty-wklej", { partia: STAN.partia, model, tekst });
   if (r.potwierdz) {
-    if (!confirm(`${model} ma już zapisane odpowiedzi dla ${r.juzSa.length} z tych firm (${r.juzSa.slice(0, 5).join(", ")}${r.juzSa.length > 5 ? "…" : ""}).\n\nCzy to na pewno odpowiedź z czatu ${model}? „OK” zastąpi poprzednie odpowiedzi. „Anuluj”, jeśli zapomniałeś przełączyć czat na górze.`)) return;
+    if (!await zapytaj(`${model} ma już zapisane odpowiedzi dla ${r.juzSa.length} z tych firm (${r.juzSa.slice(0, 5).join(", ")}${r.juzSa.length > 5 ? "…" : ""}).\n\nCzy to na pewno odpowiedź z czatu ${model}? „OK” zastąpi poprzednie odpowiedzi. „Anuluj”, jeśli zapomniałeś przełączyć czat na górze.`)) return;
     r = await wyslij("/api/panel/czaty-wklej", { partia: STAN.partia, model, tekst, nadpisz: true });
   }
   if (r.blad) { $("#czatyWynik").innerHTML = `<div class="pasmo blad">${esc(r.blad)}</div>`; return; }
@@ -1725,11 +1804,11 @@ $("#btnRozPliki").onclick = async () => {
 
 $("#btnRozFolder").onclick = async () => {
   const r = await wyslij("/api/panel/otworz-folder", { partia: STAN.partia });
-  if (r.blad) alert(r.blad);
+  if (r.blad) komunikat(r.blad);
 };
 
 $("#btnRozPolecenie").onclick = async () => {
-  if (!ROZ_STAN?.czesci.length) return alert("Najpierw utwórz pliki (punkt 1).");
+  if (!ROZ_STAN?.czesci.length) return komunikat("Najpierw utwórz pliki (punkt 1).");
   const f = ROZ_STAN.folder;
   const tekst = `Przeczytaj instrukcję ${f}\\00-instrukcja.md i wykonaj rozstrzygnięcie dla wszystkich części czesc-NN.md w tym folderze (${ROZ_STAN.czesci.map((c) => c.plik).join(", ")}).
 Pracuj część po części, ściśle po kolei: każdą część zleć osobnemu podagentowi (dostaje instrukcję i jedną część), żeby nie zapełniać kontekstu. Uruchamiaj tylko jednego podagenta naraz, nigdy kilku równolegle: następną część zlecaj dopiero, gdy poprzedni podagent skończy i zapisze swój wynik-NN.json (oszczędzamy limit tokenów, czas nie gra roli). Pomiń części, dla których istnieje już wynik-NN.json. Jeśli praca zostanie przerwana przez limit, po wznowieniu kontynuuj przerwanego podagenta (wiadomością do niego), zamiast uruchamiać nowego od zera.
@@ -1770,7 +1849,7 @@ setInterval(async () => {
   } catch { /* panel chwilowo niedostępny: spróbujemy przy następnym razie */ }
   ROZ_ZAJETE = false;
 }, 8000);
-$("#btnRozWklej").onclick = () => { const t = $("#rozTekst").value; if (!t.trim()) return alert("Najpierw wklej wynik."); wczytajRoz(t); };
+$("#btnRozWklej").onclick = () => { const t = $("#rozTekst").value; if (!t.trim()) return komunikat("Najpierw wklej wynik."); wczytajRoz(t); };
 
 // ---------- porównanie ----------
 $("#porFiltr").onchange = () => ekranPorownanie();
@@ -1858,14 +1937,14 @@ async function ekranPorownanie() {
   $("#porSkoki").querySelectorAll("[data-skok]").forEach((a) => a.addEventListener("click", () => document.getElementById("por-" + a.dataset.skok)?.scrollIntoView({ behavior: "smooth", block: "start" })));
   $("#porLista").innerHTML = lista.length ? lista.map(kartaPorownania).join("") : `<div class="karta pusto">${zOdp.length ? "Brak firm w tym filtrze." : "Jeszcze żadnej odpowiedzi. Zacznij od kroku 4 „Śledztwo w czatach”."}</div>`;
   $("#porLista").querySelectorAll("[data-przyjmij]").forEach((b) => b.addEventListener("click", async () => {
-    if (!confirm(`Przyjąć dla ${b.dataset.przyjmij} wersję: ${b.dataset.modelW}? Rekord w przeglądzie zostanie zastąpiony tą wersją (opisy też).`)) return;
+    if (!await zapytaj(`Przyjąć dla ${b.dataset.przyjmij} wersję: ${b.dataset.modelW}? Rekord w przeglądzie zostanie zastąpiony tą wersją (opisy też).`)) return;
     const r = await wyslij("/api/panel/przyjmij", { partia: STAN.partia, firma: b.dataset.przyjmij, model: b.dataset.modelW });
-    if (r.blad || r.bledy?.length) alert(r.blad || r.bledy.join("\n"));
+    if (r.blad || r.bledy?.length) komunikat(r.blad || r.bledy.join("\n"));
     ekranPorownanie(); rysujSciezke();
   }));
   $("#porLista").querySelectorAll("[data-cofnij]").forEach((b) => b.addEventListener("click", async () => {
     const r = await wyslij("/api/panel/cofnij-wersje", { partia: STAN.partia, firma: b.dataset.cofnij });
-    if (r.blad) alert(r.blad);
+    if (r.blad) komunikat(r.blad);
     ekranPorownanie(); rysujSciezke();
   }));
   if (STAN.porownajFirme) {
@@ -1877,10 +1956,10 @@ async function ekranPorownanie() {
 
 $("#btnPrzyjmijZgodne").onclick = async () => {
   const model = $("#porModelZgodne").value;
-  if (!confirm(`Przyjąć wszystkie firmy, w których czaty są zgodne? Opisy zostaną wzięte z: ${model} (gdy firma nie ma odpowiedzi ${model}, z pierwszego czatu).`)) return;
+  if (!await zapytaj(`Przyjąć wszystkie firmy, w których czaty są zgodne? Opisy zostaną wzięte z: ${model} (gdy firma nie ma odpowiedzi ${model}, z pierwszego czatu).`)) return;
   const r = await wyslij("/api/panel/przyjmij", { partia: STAN.partia, zgodne: true, model });
-  if (r.blad) return alert(r.blad);
-  if (r.bledy?.length) alert(r.bledy.join("\n"));
+  if (r.blad) return komunikat(r.blad);
+  if (r.bledy?.length) komunikat(r.bledy.join("\n"));
   ekranPorownanie(); rysujSciezke();
 };
 
@@ -1923,12 +2002,12 @@ async function planImportu() {
 
 $("#btnZapisz").onclick = async () => {
   const ile = PLAN.filter((p) => !p.bledy.length).length;
-  if (!confirm(PLAN_DO_PUBLIKACJI
+  if (!await zapytaj(PLAN_DO_PUBLIKACJI
     ? `Zapisać ${ile} firm? Nowe pojawią się na podglądzie, na czypolskafirma.pl dopiero po kliknięciu „Opublikuj” w kroku 8. Najpierw zrobi się backup.`
     : `Zapisać ${ile} firm do bazy? Najpierw zrobi się backup. Tej operacji nie cofniesz jednym kliknięciem.`)) return;
   $("#btnZapisz").disabled = true;
   const j = await wyslij("/api/panel/import", { partia: STAN.partia });
-  if (j.blad) { alert(j.blad); return; }
+  if (j.blad) { komunikat(j.blad); return; }
   $("#importLog").style.display = "";
   sledzZadanie(j.zadanie, "#importLog", () => { planImportu(); ekranLogo(); });
 };
@@ -1997,9 +2076,9 @@ function kartaLogo(x, i) {
     </div>`;
 }
 // Podmiana pliku na domenie, z której korzysta kilka firm, zmienia logo wszystkim: pytamy.
-function zgodaNaWspolne(karta) {
+async function zgodaNaWspolne(karta) {
   const inne = karta?.dataset.wspolna;
-  return !inne || confirm(`Logo ${etykietaLogo(karta.dataset.domena)} mają też: ${inne}.
+  return !inne || await zapytaj(`Logo ${etykietaLogo(karta.dataset.domena)} mają też: ${inne}.
 Podmiana zmieni logo wszystkim tym firmom. Jeśli to osobna marka z własną stroną, anuluj i wpisz jej adres w polu „Zmień adres”.
 
 Podmienić mimo to?`);
@@ -2009,12 +2088,12 @@ Podmienić mimo to?`);
 let LOGO_CEL = null;
 function siatkaLogo(el, poZmianie) {
   el.poZmianie = poZmianie;
-  el.addEventListener("click", (e) => {
+  el.addEventListener("click", async (e) => {
     const b = e.target.closest("button");
     if (!b) return;
     const karta = b.closest(".logo-karta");
     if (b.dataset.wwwZapisz !== undefined || b.dataset.wwwSlug !== undefined) zapiszWww(b);
-    else if (b.dataset.podmien) { if (!zgodaNaWspolne(karta)) return; LOGO_CEL = { el, domena: b.dataset.podmien }; $("#logoPlik").value = ""; $("#logoPlik").click(); }
+    else if (b.dataset.podmien) { if (!await zgodaNaWspolne(karta)) return; LOGO_CEL = { el, domena: b.dataset.podmien }; $("#logoPlik").value = ""; $("#logoPlik").click(); }
     else if (b.dataset.zrodla) inneZrodla(el, b.dataset.zrodla, b.dataset.nazwa, b.dataset.www);
   });
   el.addEventListener("keydown", (e) => { const p = e.target.closest("[data-www-pole]"); if (p && e.key === "Enter") zapiszWww(p.nextElementSibling); });
@@ -2062,43 +2141,43 @@ function adresZPrzeciagniecia(dt) {
 // w partii, a dla firmy już w bazie także w bazie. Z „Logotypy firm” (data-www-slug) tylko w bazie.
 async function zapiszWww(b) {
   const www = b.previousElementSibling.value.trim();
-  if (!www) return alert("Wpisz adres strony, np. https://cincin.pl");
+  if (!www) return komunikat("Wpisz adres strony, np. https://cincin.pl");
   const zSlugiem = b.dataset.wwwSlug !== undefined;
-  if (!zSlugiem && b.dataset.wbazie && !confirm(`Firma jest już w bazie. Zapisać adres ${www} także w bazie (pole website_url)?`)) return;
+  if (!zSlugiem && b.dataset.wbazie && !await zapytaj(`Firma jest już w bazie. Zapisać adres ${www} także w bazie (pole website_url)?`)) return;
   // Zgoda na zapis w bazie wystarcza też na zamianę starego adresu: jedno pytanie zamiast dwóch pod rząd.
   const dane = zSlugiem ? { slug: b.dataset.wwwSlug, www } : { partia: STAN.partia, firma: b.dataset.wwwZapisz, www, ...(b.dataset.wbazie ? { nadpisz: true } : {}) };
   b.disabled = true;
   let j = await wyslij("/api/panel/firma-www", dane);
-  if (j.pytanie) j = confirm(j.pytanie) ? await wyslij("/api/panel/firma-www", { ...dane, nadpisz: true }) : { anulowano: true };
+  if (j.pytanie) j = await zapytaj(j.pytanie) ? await wyslij("/api/panel/firma-www", { ...dane, nadpisz: true }) : { anulowano: true };
   b.disabled = false;
   if (j.anulowano) return;
-  if (j.pytanie || j.blad) return alert(j.pytanie || j.blad);
+  if (j.pytanie || j.blad) return komunikat(j.pytanie || j.blad);
   if (zSlugiem) await ekranLogoBaza(true); else await podgladLogo();
 }
 
 async function upuszczoneLogo(siatka, karta, dt) {
   const domena = karta.dataset.domena;
-  if (!domena) return alert("Ta firma nie ma adresu strony, a plik logo nazywa się od domeny. Wpisz adres na karcie i kliknij „Zapisz”, potem przeciągnij logo jeszcze raz.");
-  if (!zgodaNaWspolne(karta)) return;
+  if (!domena) return komunikat("Ta firma nie ma adresu strony, a plik logo nazywa się od domeny. Wpisz adres na karcie i kliknij „Zapisz”, potem przeciągnij logo jeszcze raz.");
+  if (!await zgodaNaWspolne(karta)) return;
   const plik = [...(dt.files || [])].find((f) => f.type.startsWith("image/") || /\.(png|jpe?g|webp|svg)$/i.test(f.name));
   if (plik) return podmienLogo(siatka, domena, plik);
   const adres = adresZPrzeciagniecia(dt);
-  if (!adres) return alert("Nie rozpoznałem obrazka. Przeciągnij samo logo (obrazek) ze strony albo plik z dysku.");
+  if (!adres) return komunikat("Nie rozpoznałem obrazka. Przeciągnij samo logo (obrazek) ze strony albo plik z dysku.");
   karta.classList.add("laduje");
   try {
     const j = adres.startsWith("data:")
       ? await wyslij("/api/panel/logo-podmien", { domena, dane: adres.split(",")[1] || "" })
       : await wyslij("/api/panel/logo-z-adresu", { domena, adres });
-    if (j.blad) return alert(`Nie podmieniono logo ${domena}: ${j.blad}`);
+    if (j.blad) return komunikat(`Nie podmieniono logo ${domena}: ${j.blad}`);
     await siatka.poZmianie(domena, j);
   } finally { karta.classList.remove("laduje"); }
 }
 
 async function podmienLogo(siatka, domena, plik) {
-  if (plik.size > 5 * 1024 * 1024) return alert("Plik większy niż 5 MB.");
+  if (plik.size > 5 * 1024 * 1024) return komunikat("Plik większy niż 5 MB.");
   const dane = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.readAsDataURL(plik); });
   const j = await wyslij("/api/panel/logo-podmien", { domena, dane });
-  if (j.blad) return alert(`Nie podmieniono logo ${domena}: ${j.blad}`);
+  if (j.blad) return komunikat(`Nie podmieniono logo ${domena}: ${j.blad}`);
   await siatka.poZmianie(domena, j);
 }
 // „Inne źródła”: kandydaci ze strony firmy, Wikipedii i serwisów z ikonkami; „Użyj” podmienia plik.
@@ -2125,10 +2204,10 @@ async function inneZrodla(siatka, domena, nazwa, www) {
       <div class="rzad" style="gap:6px"><button class="glowny" data-uzyj="${k.id}" style="font-size:12.5px;padding:5px 11px">Użyj</button>${k.url ? `<a href="${esc(k.url)}" target="_blank" rel="noopener" style="font-size:12.5px">źródło ↗</a>` : ""}</div>
     </div>`).join(""));
   $("#lzSiatka").querySelectorAll("[data-uzyj]").forEach((b) => b.addEventListener("click", async () => {
-    if (!zgodaNaWspolne(siatka.querySelector(`.logo-karta[data-domena="${CSS.escape(domena)}"]`))) return;
+    if (!await zgodaNaWspolne(siatka.querySelector(`.logo-karta[data-domena="${CSS.escape(domena)}"]`))) return;
     b.disabled = true;
     const w = await wyslij("/api/panel/logo-uzyj", { domena, id: b.dataset.uzyj });
-    if (w.blad) { b.disabled = false; return alert(`Nie podmieniono logo: ${w.blad}`); }
+    if (w.blad) { b.disabled = false; return komunikat(`Nie podmieniono logo: ${w.blad}`); }
     okno.close();
     await siatka.poZmianie(domena, w);
   }));
@@ -2140,9 +2219,9 @@ $("#logoZakres").onchange = () => podgladLogo();
 $("#btnLogoOdswiez").onclick = () => podgladLogo();
 
 $("#btnWyslijLogo").onclick = async () => {
-  if (!confirm("Wysłać logotypy na gałąź develop? Zobaczysz je na stronie podglądu, nie na czypolskafirma.pl.")) return;
+  if (!await zapytaj("Wysłać logotypy na gałąź develop? Zobaczysz je na stronie podglądu, nie na czypolskafirma.pl.")) return;
   const z = await wyslij("/api/panel/logo-wyslij");
-  if (z.blad) return alert(z.blad);
+  if (z.blad) return komunikat(z.blad);
   $("#logoLog").style.display = "";
   sledzZadanie(z.zadanie, "#logoLog", ekranLogo);
 };
@@ -2214,9 +2293,9 @@ $("#lbSort").onchange = () => rysujLogoBaza();
 $("#btnLbWiecej").onclick = () => { LB.widac += LB_NA_STRONE; rysujLogoBaza(false); };
 $("#btnLbOdswiez").onclick = () => ekranLogoBaza(true);
 $("#btnLbWyslij").onclick = async () => {
-  if (!confirm("Wysłać logotypy na gałąź develop? Zobaczysz je na stronie podglądu, nie na czypolskafirma.pl.")) return;
+  if (!await zapytaj("Wysłać logotypy na gałąź develop? Zobaczysz je na stronie podglądu, nie na czypolskafirma.pl.")) return;
   const z = await wyslij("/api/panel/logo-wyslij");
-  if (z.blad) return alert(z.blad);
+  if (z.blad) return komunikat(z.blad);
   $("#lbLog").style.display = "";
   sledzZadanie(z.zadanie, "#lbLog", lbGit);
 };
@@ -2267,12 +2346,12 @@ $("#btnPublikuj").onclick = async () => {
   const nowe = [...document.querySelectorAll("#publLista [data-nowa]:checked")].map((x) => x.dataset.nowa);
   const aktualizacje = [...document.querySelectorAll("#publLista [data-akt]:checked")].map((x) => x.dataset.akt);
   const co = [nowe.length && ilePubl(nowe.length, ["nową firmę", "nowe firmy", "nowych firm"]), aktualizacje.length && ilePubl(aktualizacje.length, ["aktualizację", "aktualizacje", "aktualizacji"]), j.commity.length && `${ilePubl(j.commity.length, ["zmianę w kodzie", "zmiany w kodzie", "zmian w kodzie"])} (${ilePubl(j.logotypow, ["logotyp", "logotypy", "logotypów"])})`].filter(Boolean);
-  if (!co.length) return alert("Nic nie zaznaczono.");
+  if (!co.length) return komunikat("Nic nie zaznaczono.");
   const niepewny = j.commity.length && ["brak", "nieznany"].includes(j.vercel) ? "\n\nUwaga: nie udało się potwierdzić, że podgląd zbudował się poprawnie. Otwórz go i sprawdź przed publikacją." : "";
-  if (!confirm(`Opublikować na czypolskafirma.pl: ${co.join(", ")}?${niepewny}\n\nStrona produkcyjna odświeży się w ciągu kilku minut.`)) return;
+  if (!await zapytaj(`Opublikować na czypolskafirma.pl: ${co.join(", ")}?${niepewny}\n\nStrona produkcyjna odświeży się w ciągu kilku minut.`)) return;
   $("#btnPublikuj").disabled = true;
   const z = await wyslij("/api/panel/publikuj", { sha: j.sha, nowe, aktualizacje });
-  if (z.blad) { alert(z.blad); return ekranPublikacja(); }
+  if (z.blad) { komunikat(z.blad); return ekranPublikacja(); }
   $("#logoLog").style.display = "";
   sledzZadanie(z.zadanie, "#logoLog", ekranPublikacja);
 };
@@ -2306,7 +2385,7 @@ function sledzZadanie(id, gdzie, poKoncu) {
 }
 
 $("#btnZamknij").onclick = async () => {
-  if (!confirm("Zamknąć panel? Trwające zadania zostaną przerwane.")) return;
+  if (!await zapytaj("Zamknąć panel? Trwające zadania zostaną przerwane.")) return;
   await wyslij("/api/panel/zamknij");
   document.body.innerHTML = '<div style="padding:60px;font:16px system-ui">Panel zamknięty. Możesz zamknąć tę kartę.</div>';
 };
@@ -2749,7 +2828,7 @@ $("#btnNotatka").onclick = async () => {
 };
 document.addEventListener("click", async (e) => {
   const b = e.target.closest("[data-usun-notatke]");
-  if (!b || !confirm("Usunąć tę notatkę?")) return;
+  if (!b || !await zapytaj("Usunąć tę notatkę?")) return;
   await wyslij("/api/panel/dziennik/usun", { id: b.dataset.usunNotatke });
   PROCESY = null;
   ekranDziennik();
@@ -2871,7 +2950,7 @@ document.addEventListener("click", async (e) => {
   const ed = e.target.closest("[data-edytuj-miesiac]");
   if (ed) { $("#metrykiMiesiac").value = ed.dataset.edytujMiesiac; wypelnijMiesiac(); $("#metrykiMiesiac").scrollIntoView({ block: "center" }); return; }
   const us = e.target.closest("[data-usun-miesiac]");
-  if (us && confirm(`Usunąć metryki za ${nazwaMiesiaca(us.dataset.usunMiesiac)}?`)) {
+  if (us && await zapytaj(`Usunąć metryki za ${nazwaMiesiaca(us.dataset.usunMiesiac)}?`)) {
     METRYKI = await wyslij("/api/panel/metryki/usun", { miesiac: us.dataset.usunMiesiac });
     wypelnijMiesiac();
     rysujWykresy();

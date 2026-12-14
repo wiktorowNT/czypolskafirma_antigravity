@@ -3,7 +3,7 @@ name: lowca-newsow
 description: >
   Szuka w internecie aktualnych newsów o polskich firmach (przejęcia w obie strony:
   polska firma przejmuje zagraniczną lub odwrotnie, wielkie kontrakty, ekspansja,
-  odkrycia, sukcesy) i pisze z nich dłuższe wpisy na X/Facebooka oraz wersję blogową
+  odkrycia, sukcesy) i pisze z nich krótki wpis na X, wpis na Facebooka oraz wersję blogową
   dla projektu CzyPolskaFirma. Używaj zawsze, gdy użytkownik prosi o newsy o firmach,
   przejęciach, "co się dzieje w polskim biznesie", "znajdź temat na długi wpis",
   "napisz wpis o tym przejęciu", wkleja link do artykułu o firmie, albo chce materiał
@@ -55,23 +55,18 @@ Piszesz w imieniu anonimowej marki, której walutą jest wiarygodność danych.
 
 ## Trzy wersje tekstu
 
-**1. Długi wpis na X** (konto ma Premium): 800–2500 znaków. **Piszesz dla
-przypadkowej osoby**, która nie zna projektu, nie zna spółki i nie wie, czym jest
-wezwanie czy przymusowy wykup; wpis ma jej to wszystko wyjaśnić po drodze. Kolejność:
-mocny jednozdaniowy hook o wydarzeniu („Największa prywatna grupa energetyczna
-w Polsce właśnie znika z giełdy.") → kim jest firma i kto za nią stoi (ludzie,
-historia) → co się dzieje i jak ten mechanizm działa, prostymi słowami (czym jest
-wezwanie, delisting, przejęcie pakietu) → dopiero teraz twarde liczby (procenty
-z flagami krajów, kwoty, terminy) → niuans właścicielski opowiedziany faktami
-(np. holding w Luksemburgu: adres podatkowy, decyzje i zyski u polskiego
-właściciela) → warstwa historyczna (poprzednie próby, sprzedaże) → wniosek: co to
-znaczy dla rynku/polskiej gospodarki → puenta z lekką ironią, bez moralizowania.
-**Zero odwołań do własnej metodologii** („stosujemy zasadę…", „ciekawostka
-techniczna:", „nasza baza pokazuje…"); mechanizmy tłumacz wprost, faktami.
-Pierwsze ~280 znaków musi działać samodzielnie (fold „Pokaż więcej").
-Akapity 1–3 zdania. **Link do profilu z bazy daj jako treść pierwszego komentarza
-pod wpisem** (X obniża zasięg postów z linkami; w pliku podaj wpis + ten komentarz,
-z `?utm_source=x&utm_medium=social`). Gdy firmy nie ma w bazie, bez linku.
+**1. Wpis na X** (styl: `docs/social/STYL_X.md`, który ma pierwszeństwo w sprawie
+długości i budowy): **80–450 znaków, 1–4 linijki.** Piszesz dla przypadkowej osoby
+przewijającej X. Pierwsza linijka to cały news: marka, kto ją kupił/sprzedał/zbudował,
+kraj z flagą albo jedna liczba, która robi wrażenie („Castrol, olej z każdego warsztatu,
+ma od 2 listopada amerykańskiego właściciela 🇺🇸”). Druga i trzecia linijka: jeden
+najciekawszy szczegół historii (kto, za ile, co się zmienia dla kupującego). Bez scenki
+na rozbieg („Stoisz przy półce…”), bez wykładu o mechanizmie, bez kilku liczb naraz.
+Długa historia, mechanizmy i kontekst idą na bloga. **Zero odwołań do własnej
+metodologii.** Ton: człowiek, który mówi znajomemu ciekawostkę; wolno jedną suchą
+wtrąconkę. Caps najwyżej na jedno słowo. **Link do wpisu blogowego (albo profilu)
+daj jako treść pierwszego komentarza pod wpisem** (X obniża zasięg postów z linkami;
+w pliku podaj wpis + ten komentarz, z `?utm_source=x&utm_medium=social`).
 
 **2. Wersja FB**: 4–7 zdań, bardziej gawędziarsko, na końcu pytanie do czytelników.
 Link z `utm_source=fb`.
@@ -175,8 +170,11 @@ to znaczy, że temat został wybrany źle.
 
 Status: do publikacji ręcznej. Grafika: [sugestia, np. karta firmy / flagi 🇵🇱→🇩🇪 / liczba].
 
-## Długi wpis X (NNNN znaków)
-[treść]
+## Wpis na X (NNN znaków)
+[treść, 1-4 linijki]
+
+### Pierwszy komentarz
+[link z UTM-em]
 
 ## Wersja FB
 [treść]

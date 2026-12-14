@@ -34,7 +34,14 @@ export function normalizujNazwe(nazwa) {
   for (const f of FORMY.sort((a, b) => b.length - a.length)) {
     s = s.replace(new RegExp(`(^| )${f}( |$)`, "g"), " ");
   }
-  return s.replace(/\s+/g, " ").trim();
+  // Inicjały pisane z kropkami ("H.J. Heinz", "P.P.H.U.") sklejamy, żeby pasowały do "HJ HEINZ".
+  const tokeny = [];
+  for (const t of s.split(/\s+/).filter(Boolean)) {
+    const ost = tokeny[tokeny.length - 1];
+    if (t.length === 1 && ost && ost.inicjaly) ost.t += t;
+    else tokeny.push({ t, inicjaly: t.length === 1 });
+  }
+  return tokeny.map((x) => x.t).join(" ");
 }
 
 // Podobieństwo 0..1 na tokenach (Jaccard) plus bonus, gdy jedna nazwa zawiera drugą.

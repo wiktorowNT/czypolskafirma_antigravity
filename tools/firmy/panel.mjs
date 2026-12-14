@@ -24,8 +24,8 @@ import { obsluzApiPrzegladu, wczytajPartie, zapiszPartie } from "./lib/przeglad-
 import { czyBladPolaczeniaMf, LIMIT_MF_NA_DOBE, mfLicznik } from "./lib/rejestry.mjs";
 import { aktualizuj, firmaPoSlugu, kategorie as pobierzKategorie, indeksFirm, kolumnaIstnieje, nieopublikowaneFirmy } from "./lib/supabase.mjs";
 import { ROZSTRZYGNIECIE, czekaNaCzaty, dopasuj, parsujOdpowiedz, cofnijWersje, czesciRozstrzygniecia, firmyDoRozstrzygniecia, instrukcjaRozstrzygniecia, porownanie, promptZbiorczy, przyjmijWersje, zapiszOdpowiedz } from "./lib/sledztwo-reczne.mjs";
-import { normalizujNip } from "./lib/tekst.mjs";
-import { tozsamoscDoAkceptacji } from "./lib/walidacja.mjs";
+import { normalizujNip, slugify } from "./lib/tekst.mjs";
+import { bezNipu, tozsamoscBezNipu, tozsamoscDoAkceptacji, tylkoWykreslona } from "./lib/walidacja.mjs";
 
 const KATALOG = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -296,8 +296,25 @@ function opiszBlad(tekst) {
   return t.replace(/^tożsamość:\s*/, "").slice(0, 200);
 }
 
+// Lekki indeks bazy do przystanku NIP ("ta spółka jest już w bazie przy marce X"), odświeżany co 5 min.
+let indeksBazyCache = { czas: 0, dane: [] };
+async function indeksBazy() {
+  if (Date.now() - indeksBazyCache.czas < 5 * 60 * 1000) return indeksBazyCache.dane;
+  try {
+    indeksBazyCache = { czas: Date.now(), dane: await indeksFirm() };
+  } catch {
+    indeksBazyCache.czas = Date.now() - 4 * 60 * 1000; // bez sieci: spróbuj znowu za minutę, tabela działa bez tej informacji
+  }
+  return indeksBazyCache.dane;
+}
+const aliasyRekordu = (x) => (Array.isArray(x.brand_aliases) ? x.brand_aliases : String(x.brand_aliases || "").split(",")).map((a) => slugify(a)).filter(Boolean);
+const toSamaMarka = (x, nazwa) => {
+  const s = slugify(nazwa);
+  return slugify(x.slug) === s || slugify(x.display_name || "") === s || slugify(x.name || "") === s || aliasyRekordu(x).includes(s);
+};
+
 // Tabela przystanku na NIP: co model znalazł i co mówią rejestry.
-function tabelaNip(nazwa) {
+async function tabelaNip(nazwa) {
   if (!nazwa) return { blad: "Nie wybrano partii." };
   if (!fs.existsSync(plikPartii(nazwa))) {
     return zadanieDlaPartii(nazwa) ? { nazwa, przygotowanie: true, firmy: [] } : { blad: `Nie ma partii „${nazwa}".` };
@@ -310,14 +327,21 @@ function tabelaNip(nazwa) {
     const nip = f.tozsamosc?.nip || f.nipPodany;
     if (nip) wgNipu.set(nip, [...(wgNipu.get(nip) || []), f.nazwa]);
   }
+  const baza = await indeksBazy();
   return {
     nazwa,
     firmy: partia.firmy.map((f) => {
       const t = f.tozsamosc || {};
       // Numer zaakceptowany w kroku 2 albo oddział bez wpisu w Białej Liście: żółte "do sprawdzenia", nie blokuje.
       const akceptacja = tozsamoscDoAkceptacji(t);
-      const problem = t.status === "KONFLIKT" && !akceptacja ? t.powod : null;
-      const uwaga = f.uwagiTozsamosci || (t.status !== "KONFLIKT" && t.mf?.nazwa && t.nazwa_spolki && !problem ? null : null);
+      // Spółka wykreślona (i nic poza tym): osobna grupa z decyzją "usuń z partii / szukaj nowego numeru".
+      const wykreslona = t.status === "KONFLIKT" && !akceptacja && tylkoWykreslona(t);
+      const problem = t.status === "KONFLIKT" && !akceptacja && !wykreslona ? t.powod : null;
+      const nip = t.nip || f.nipPodany || "";
+      // W bazie: ta sama marka (duplikat) to co innego niż ta sama spółka przy innej marce (potwierdzenie numeru).
+      const marka = baza.find((x) => toSamaMarka(x, f.nazwa));
+      const innePoNip = nip ? baza.filter((x) => normalizujNip(x.nip || "") === nip && x !== marka) : [];
+      const wBazie = marka || (t.istniejeWBazie && toSamaMarka(t.istniejeWBazie, f.nazwa) ? t.istniejeWBazie : null);
       return {
         nazwa: f.nazwa,
         nip: t.nip || f.nipPodany || "",
@@ -328,9 +352,14 @@ function tabelaNip(nazwa) {
         spolkaPodana: f.spolkaPodana || t.spolkaPodana || null,
         vat: t.mf?.statusVat || null,
         // "czeka": numer wpisany ręcznie albo wczytany z Gemini, jeszcze niesprawdzony w rejestrach
-        wynik: !f.tozsamosc && f.nipPodany ? "czeka" : !t.nip ? "brak" : problem ? "zle" : akceptacja || uwaga || f.uwagiTozsamosci ? "uwaga" : "ok",
-        powod: problem || akceptacja || f.uwagiTozsamosci || null,
-        wBazie: t.istniejeWBazie ? { slug: t.istniejeWBazie.slug, kraj: t.istniejeWBazie.country_code, wlasciciel: t.istniejeWBazie.owner_name } : null,
+        // "wykreslona": spółka wykreślona z rejestru, decyzja usuń / szukaj nowego numeru
+        wynik: bezNipu(t) ? "beznip" : !f.tozsamosc && f.nipPodany ? "czeka" : !t.nip ? "brak" : problem ? "zle" : wykreslona ? "wykreslona" : akceptacja ? "uwaga" : "ok",
+        powod: problem || (wykreslona ? `spółka wykreślona z rejestru ${t.wykreslona || ""}`.trim() : null) || akceptacja || null,
+        // informacje, które nie wymagają decyzji (np. czat podał inną nazwę spółki niż rejestr)
+        info: [...(t.info || [])],
+        wBazie: wBazie ? { slug: wBazie.slug, kraj: wBazie.country_code, wlasciciel: wBazie.owner_name } : null,
+        // potwierdzenie numeru: ta spółka jest już w bazie przy innych markach
+        spolkaWBazie: [...new Set(innePoNip.map((x) => x.display_name || x.name))].slice(0, 4),
         tenSamNipCo: (wgNipu.get(t.nip || f.nipPodany) || []).filter((n) => n !== f.nazwa),
         blad: f.pomin || f.tozsamosc || !f.bledy?.length ? null
           : /claude|gemini|authenticat|limit|model|OAuth|tożsamość:/i.test(f.bledy[0]) ? "wcześniejsze szukanie numeru automatem nie powiodło się; wklej numer z czatu"
@@ -734,7 +763,7 @@ const serwer = http.createServer(async (req, res) => {
     if (req.method === "GET" && p === "/api/panel/kategorie") return json(res, { kategorie });
     if (req.method === "GET" && p === "/api/panel/partie") return json(res, { partie: listaPartii(), automatPracuje: zadanieAutomatuTrwa() });
     if (req.method === "GET" && p === "/api/panel/postep") return json(res, postepPartii(url.searchParams.get("partia")));
-    if (req.method === "GET" && p === "/api/panel/nip") return json(res, tabelaNip(url.searchParams.get("partia")));
+    if (req.method === "GET" && p === "/api/panel/nip") return json(res, await tabelaNip(url.searchParams.get("partia")));
     if (req.method === "GET" && p === "/api/panel/zadanie") {
       const z = zadania.get(url.searchParams.get("id"));
       return z ? json(res, zadaniePubliczne(z)) : json(res, { blad: "nie ma takiego zadania" }, 404);
@@ -807,8 +836,11 @@ const serwer = http.createServer(async (req, res) => {
       const partia = wczytajPartie(sciezka);
       const doSprawdzeniaNazwy = [];
       const czekaNaNumer = [];
-      const wyczyscTozsamosc = (f) => {
+      // nowyNumer: numer wymieniony, więc rozbieżność numerów z czatów (nipyInne) jest rozstrzygnięta.
+      const wyczyscTozsamosc = (f, nowyNumer = false) => {
         delete f.tozsamosc;
+        delete f.uwagiTozsamosci;
+        if (nowyNumer) delete f.nipyInne;
         delete f.rejestr;
         delete f.historiaKrs;
         delete f.crbr;
@@ -831,7 +863,7 @@ const serwer = http.createServer(async (req, res) => {
             if (f.tozsamosc?.status === "KONFLIKT") takieSame.push({ nazwa: f.nazwa, powod: f.tozsamosc.powod });
             continue;
           }
-          wyczyscTozsamosc(f);
+          wyczyscTozsamosc(f, true);
           f.nipPodany = nowy;
           if (zm.spolka) f.spolkaPodana = String(zm.spolka).trim(); else delete f.spolkaPodana;
           f.pomin = false;
@@ -849,6 +881,21 @@ const serwer = http.createServer(async (req, res) => {
         f.pomin = decyzja === "pomin";
         if (f.pomin) continue;
         const nowy = normalizujNip(zm.nip || "");
+        // "Bez NIP-u, idzie dalej": decyzja właściciela, firma idzie do czatów bez polskich rejestrów.
+        // Wpisany w tabeli numer ma pierwszeństwo (wtedy normalne sprawdzenie w rejestrach).
+        if (decyzja === "beznip" && !nowy) {
+          if (!bezNipu(f.tozsamosc)) {
+            wyczyscTozsamosc(f, true);
+            delete f.nipPodany;
+            delete f.spolkaPodana;
+            delete f.szukajDokladnie;
+            f.tozsamosc = tozsamoscBezNipu(f.nazwa, dzisiaj());
+            f.etapy = { tozsamosc: "bez NIP-u" };
+          }
+          continue;
+        }
+        // Firma wcześniej przepuszczona bez NIP-u, a teraz inna decyzja: wraca do stanu "brak numeru".
+        if (bezNipu(f.tozsamosc)) wyczyscTozsamosc(f);
         const stary = normalizujNip(f.tozsamosc?.nip || f.nipPodany || "");
         // "Numer dobry" przy czerwonej firmie zapamiętujemy: po odświeżeniu nie wraca "do wymiany".
         if (f.tozsamosc?.status === "KONFLIKT" && (!nowy || nowy === stary)) {
@@ -869,7 +916,7 @@ const serwer = http.createServer(async (req, res) => {
         } else if (nowy && nowy !== stary) {
           doSprawdzeniaNazwy.push(f.nazwa);
           if (ponow) {
-            wyczyscTozsamosc(f);
+            wyczyscTozsamosc(f, true);
             f.nipPodany = nowy;
             delete f.spolkaPodana; // spółka z czatu dotyczyła poprzedniego numeru
             delete f.szukajDokladnie;
@@ -910,7 +957,7 @@ const serwer = http.createServer(async (req, res) => {
       const partia = wczytajPartie(sciezka);
       const wyczyszczone = przejdzNaReczna(sciezka, partia);
       zapiszPartie(sciezka, partia);
-      const potrzebaRejestrow = partia.firmy.some((f) => !f.pomin && f.tozsamosc && !f.sledztwo && (!f.rejestr || !f.crbr));
+      const potrzebaRejestrow = partia.firmy.some((f) => !f.pomin && f.tozsamosc && !bezNipu(f.tozsamosc) && !f.sledztwo && (!f.rejestr || !f.crbr));
       if (!potrzebaRejestrow) return json(res, { ok: true, wyczyszczone, zadanie: null });
       const z = zadanieProcesu({ typ: "automat", opis: `Rejestry (${nazwa})`, plik: path.join(KATALOG, "automat.mjs"), argumenty: ["--partia", nazwa, "--tylko-rejestry", "--crbr"], partia: nazwa });
       return json(res, { ok: true, wyczyszczone, zadanie: z.id });

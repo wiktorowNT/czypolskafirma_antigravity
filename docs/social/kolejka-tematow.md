@@ -60,21 +60,61 @@ Wpis blogowy „Kto jest właścicielem X" łapie ten ruch 20× skuteczniej niż
 
 - [x] Ursus: co się stało z marką traktorów po upadłości fabryki i kto ją dzisiaj ma (2026-09-24)
 - [x] Solaris Bus & Coach: poznańska firma autobusowa pod hiszpańskim właścicielem (2026-09-25)
-- [ ] Kross i Romet: dwie polskie marki rowerowe w kategorii pełnej zagranicznego kapitału
-- [ ] Motoryzacja w bazie: trzy polskie marki na pięćdziesiąt skatalogowanych
-- [ ] Polpharma, Adamed, Aflofarm: kto jest właścicielem polskich leków z apteki
-- [ ] Telekomunikacja w Polsce: ostateczni właściciele największych sieci komórkowych
+- [x] Kross i Romet: dwie polskie marki rowerowe w kategorii pełnej zagranicznego kapitału (2026-09-27)
+- [x] Motoryzacja w bazie: trzy polskie marki na pięćdziesiąt skatalogowanych (2026-10-05)
+- [x] Polpharma, Adamed, Aflofarm: kto jest właścicielem polskich leków z apteki (2026-09-28)
+- [x] Telekomunikacja w Polsce: ostateczni właściciele największych sieci komórkowych (2026-10-14)
+- [x] Meble: kategoria, w której polski kapitał wciąż ma przewagę liczbową (2026-09-09)
 - [ ] Meble: kategoria, w której polski kapitał wciąż ma przewagę liczbową
-- [ ] Ubezpieczenia w Polsce: jedenaście marek z bazy i kraje ich kapitału
-- [ ] Sieci gastronomiczne z galerii handlowych: kto zarabia na jedzeniu na mieście
-- [ ] Elektronika i AGD z gazetek promocyjnych: właściciele najczęściej kupowanych marek
+  - pominięty 2026-11-23: paczka z 2026-09-09 opisała branżę meblową na tych samych markach
+    (Black Red White, Agnella, Profim, Bydgoskie Meble, Fameg). Do decyzji właściciela, czy temat
+    zostaje w kolejce w innym ujęciu, czy wypada
+  - pominięty 2026-12-11: powtórzyłby paczkę z 2026-09-09 o tym, co się dzieje z polską
+    marką po przejęciu, opowiedzianą na branży meblowej. Do decyzji właściciela, czy
+    temat wraca w innym ujęciu
+- [x] Ubezpieczenia w Polsce: jedenaście marek z bazy i kraje ich kapitału (2026-09-29)
+- [x] Sieci gastronomiczne z galerii handlowych: kto zarabia na jedzeniu na mieście (2026-09-30)
+- [x] Elektronika i AGD z gazetek promocyjnych: właściciele najczęściej kupowanych marek (2026-10-06)
 
 ## Dopisane 2026-08-31 i 2026-09-09 (scalone 2026-09-16, bez tematów powtórzonych wyżej)
 
-- [ ] Marki własne dyskontów: kto naprawdę produkuje to, co ma logo sieci
-- [ ] Chemia domowa na polskiej półce: proszki, płyny i marki, które tylko brzmią swojsko
-- [ ] Fundusz w strukturze właścicielskiej: kiedy zmienia narodowość marki, a kiedy nie
-- [ ] Producenci materiałów budowlanych: kto jest właścicielem marek z hurtowni i marketów
-- [ ] Polskie firmy IT, które nie sprzedały się zagranicznym inwestorom
-- [ ] Marki, które wróciły pod polską kontrolę: odkupienia z rąk zagranicznych właścicieli
-- [ ] Sieci przychodni i diagnostyki: czyj kapitał stoi za prywatną opieką zdrowotną
+- [x] Marki własne dyskontów: kto naprawdę produkuje to, co ma logo sieci (2026-10-08)
+- [x] Chemia domowa na polskiej półce: proszki, płyny i marki, które tylko brzmią swojsko (2026-10-01)
+- [x] Fundusz w strukturze właścicielskiej: kiedy zmienia narodowość marki, a kiedy nie (2026-10-09)
+- [x] Producenci materiałów budowlanych: kto jest właścicielem marek z hurtowni i marketów (2026-10-10)
+- [x] Polskie firmy IT, które nie sprzedały się zagranicznym inwestorom (2026-10-11)
+- [x] Marki, które wróciły pod polską kontrolę: odkupienia z rąk zagranicznych właścicieli (2026-10-15)
+- [x] Sieci przychodni i diagnostyki: czyj kapitał stoi za prywatną opieką zdrowotną (2026-10-19)
+
+## Kolejka od 2026-12-14 (scalone listy z paczek 2026-11-30 … 2026-12-11)
+
+Paczki z 30.11–11.12 nie były scalane na bieżąco, więc każda dopisała własną listę
+i tematy się powtarzały. Tu są połączone w jedną listę bez powtórzeń. Nowe tematy dopisuj
+na końcu tej sekcji, nie w nowej.
+
+- [x] Kto jest właścicielem firm kurierskich w Polsce: InPost, DPD, DHL, GLS, UPS, FedEx i Poczta Polska (2026-11-30)
+- [x] Kto jest właścicielem IKEA: dwie fundacje bez udziałowców i krzesła z Radomska (2026-12-03)
+- [x] Kto jest właścicielem kin w Polsce: Helios, Multikino i Cinema City (2026-12-11)
+- [ ] Kto jest właścicielem marek wędlin i mięsa: Sokołów, Morliny, Tarczyński, Animex
+- [ ] Kto jest właścicielem producentów słodyczy: czekolady, batony i ciastka z polskiej półki
+- [ ] Kto jest właścicielem marek kawy i herbaty sprzedawanych w Polsce
+- [ ] Kto jest właścicielem sklepów zoologicznych i marek karmy dla psów i kotów
+- [ ] Kto jest właścicielem marek lodów, mrożonek i dań gotowych
+- [ ] Kto jest właścicielem aplikacji do zamawiania jedzenia: Pyszne.pl, Glovo, Bolt Food i Uber Eats
+- [ ] Kto jest właścicielem sieci stacji paliw w Polsce: Orlen, Shell, BP, Circle K i Amic (`/kategoria/motoryzacja`)
+- [ ] Prąd i gaz: właściciele sprzedawców energii, z którymi Polacy mają umowy (`/kategoria/energia`)
+- [ ] Kto jest właścicielem Castoramy, Leroy Merlin, OBI, Jysk, Bricomarché i polskiej Mrówki
+- [ ] Kto jest właścicielem sklepów sportowych i marek sportowych: Decathlon, Martes Sport, Sportano, 4F (`/kategoria/sport-i-fitness`)
+- [ ] Kto jest właścicielem Media Expert: czyj kapitał stoi za siecią elektromarketów
+- [ ] Kto jest właścicielem marek pieczywa, mąki i kasz: młyny, piekarnie i grupy za nimi
+- [ ] Kto jest właścicielem marek przypraw i sosów z polskiej kuchni
+- [ ] Suplementy i witaminy z apteki: czyj kapitał stoi za najczęściej kupowanymi markami (`/kategoria/zdrowie`)
+- [ ] Portale z newsami: właściciele Onetu, Wirtualnej Polski, Interii i Gazety.pl
+- [ ] Platformy streamingowe i stacje radiowe: czyj kapitał stoi za rozrywką w Polsce (`/kategoria/media-i-rozrywka`)
+- [ ] Hotele w Polsce: czyje są sieci, w których nocują goście i delegacje
+- [ ] Transport w Polsce: właściciele przewoźników kolejowych, autobusowych i firm logistycznych
+- [ ] Kto jest właścicielem Temu i Shein: dwie platformy, które zmieniły zakupy w Polsce (`/kategoria/handel`)
+- [ ] Kto jest właścicielem Vinted: aplikacja, z której Polacy sprzedają używane ubrania
+- [ ] Elektronarzędzia i narzędzia ręczne: właściciele marek z regału majsterkowicza (`/kategoria/dom-i-ogrod`)
+- [ ] Żywność: największa kategoria w bazie i mapa kapitału na całej półce spożywczej
+- [ ] Kto jest właścicielem Orlenu: struktura po fuzjach i rola Skarbu Państwa bez języka giełdowego

@@ -11,10 +11,12 @@ pull requesta. Zrobi to workflow po Tobie.
 
 1. `tools/skills/lowca-newsow/SKILL.md` — pełne zasady pisania trzech wersji tekstu.
    To jest źródło prawdy dla stylu, struktury i długości. Przeczytaj w całości.
-2. `content/blog/_szablon.md` — wzorzec frontmattera wpisu blogowego.
-3. `docs/social/newsy/stan-newsow.json` — tematy już opisane. Żadnego nie powtarzaj.
-4. `docs/social/kolejka-tematow.md` — kolejka tematów evergreen na dni bez newsa.
-5. `CLAUDE.md` — zasady klasyfikacji kapitału (ostateczny właściciel, efektywna
+2. `docs/social/STYL_X.md` — styl wpisu na X (krótko, fakt w pierwszej linijce).
+   Ma pierwszeństwo przed skillem w sprawie długości i budowy wpisu na X.
+3. `content/blog/_szablon.md` — wzorzec frontmattera wpisu blogowego.
+4. `docs/social/newsy/stan-newsow.json` — tematy już opisane. Żadnego nie powtarzaj.
+5. `docs/social/kolejka-tematow.md` — kolejka tematów evergreen na dni bez newsa.
+6. `CLAUDE.md` — zasady klasyfikacji kapitału (ostateczny właściciel, efektywna
    kontrola, złota klatka). Stosujesz je przy ocenie, ale **nie cytujesz ich we wpisie**.
 
 ## Krok 2. Wybierz temat
@@ -70,8 +72,12 @@ oznacza: najpierw spróbuj `news`, w razie porażki `evergreen`.
 
 Trzy wersje dokładnie według `lowca-newsow/SKILL.md`:
 
-- **Długi wpis X** (800-2500 znaków) plus treść pierwszego komentarza z linkiem i UTM-em
-  `?utm_source=x&utm_medium=social`.
+- **Wpis na X** (80-450 znaków, czyli 1-4 linijki) plus treść pierwszego komentarza
+  z linkiem i UTM-em `?utm_source=x&utm_medium=social`. Styl według `docs/social/STYL_X.md`
+  (przeczytaj przed pisaniem): pierwsza linijka to cały news (marka, kto, co, kraj albo
+  jedna liczba), bez scenki na rozbieg, jedna liczba zamiast kilku, flaga kraju przy
+  właścicielu, ton człowieka, który mówi znajomemu ciekawostkę. Długa historia idzie
+  na bloga, nie na X.
 - **Wersja FB** (400-1600 znaków), gawędziarsko, na końcu pytanie do czytelników,
   link z `?utm_source=fb&utm_medium=social`.
 - **Wpis blogowy** 500-800 słów, ton dziennikarski.
