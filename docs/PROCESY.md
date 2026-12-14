@@ -225,3 +225,17 @@ Import w panelu zawsze robi własny backup przed zapisem.
 4. Spójrz na wykresy trendu i podwój to, co działa.
 
 Liczby zostają w `data/panel/metryki.json`: przydadzą się do media kitu i wniosków o granty.
+
+## Reklamy i linki partnerskie {#reklamy}
+
+- **Kiedy:** przy włączaniu reklam AdSense i przy dodawaniu linku partnerskiego polskiej firmy
+- **Gdzie:** panel AdSense, sieci partnerskie (Webepartners, MyLead), pliki `data/reklamy.json` i `data/afiliacja.json`
+- **Pełny opis:** opisy na górze obu plików JSON
+- **Obszar:** Strona
+- **Prowadzi do:** publikacja (zmiana plików trafia na produkcję po scaleniu)
+
+1. Reklamy: po założeniu konta AdSense wpisz identyfikator wydawcy (`ca-pub-…`) w `adsenseClient` w `data/reklamy.json`. Strona dostaje wtedy tag weryfikacyjny, skrypt AdSense i `/ads.txt`. Opublikuj i dodaj stronę w panelu AdSense.
+2. W panelu AdSense włącz komunikat o zgodach RODO (Prywatność i wiadomości → Europejskie przepisy). Własny baner cookies sam się wtedy chowa.
+3. Po zatwierdzeniu utwórz w AdSense 3 jednostki reklamowe (displayowe, elastyczne) i wpisz ich numery w `sloty`: `profil`, `kategoria`, `blog`. Pusty slot = brak reklamy w tym miejscu.
+4. W AdSense → Ochrona zablokuj kategorie i reklamodawców, którzy kłócą się z misją serwisu.
+5. Linki partnerskie: dopisz w `data/afiliacja.json` wpis `"slug-firmy": { "url": "https://…", "sklep": "nazwa" }`. Pokazuje się tylko przy firmach z kapitałem PL (na profilu i w „Polskich alternatywach”), z oznaczeniem „link partnerski”.

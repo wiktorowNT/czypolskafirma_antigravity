@@ -721,6 +721,7 @@ export default function CategoryPageView({ category, inneKategorie = [], ponizej
               categoryName={category.name}
               searchTerm={searchTerm}
               onClearFilters={clearAllFilters}
+              showAds
             />
 
             {ponizejListy}

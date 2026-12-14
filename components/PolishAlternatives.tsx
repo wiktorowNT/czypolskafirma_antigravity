@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
-import { ChevronRight, Share2, Check } from "lucide-react"
+import { ChevronRight, Share2, Check, ShoppingBag } from "lucide-react"
 import { CompanyLogo } from "@/components/company-logo"
+import { linkPartnerski, REL_PARTNERSKI } from "@/lib/afiliacja"
 
 interface Alternative {
     id: string
@@ -131,11 +132,15 @@ export default function PolishAlternatives({
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         {alternatives.map((alt) => {
                             const isPl = alt.country_code?.toUpperCase() === "PL"
+                            const oferta = linkPartnerski(alt.slug, alt.country_code)
                             return (
-                                <Link
+                                <div
                                     key={alt.id}
+                                    className="flex items-center gap-2 rounded-2xl border-[1.5px] border-line pr-2 hover:border-ink transition-colors"
+                                >
+                                <Link
                                     href={`/firma/${encodeURIComponent(alt.slug || alt.id)}`}
-                                    className="group flex items-center gap-3 rounded-2xl border-[1.5px] border-line px-3.5 py-3 hover:border-ink transition-colors"
+                                    className="group flex flex-1 min-w-0 items-center gap-3 px-3.5 py-3"
                                 >
                                     <CompanyLogo websiteUrl={alt.website_url} name={alt.brand} size={40} />
                                     <div className="flex-1 min-w-0">
@@ -155,6 +160,19 @@ export default function PolishAlternatives({
                                     </div>
                                     <ChevronRight className="w-4 h-4 text-ink-3 group-hover:text-ink transition-colors flex-shrink-0" />
                                 </Link>
+                                {oferta && (
+                                    <a
+                                        href={oferta.url}
+                                        target="_blank"
+                                        rel={REL_PARTNERSKI}
+                                        title="Link partnerski: serwis może dostać prowizję, cena się nie zmienia"
+                                        className="inline-flex items-center gap-1 h-8 px-3 rounded-full bg-brand-soft text-brand-ink text-[12.5px] font-bold hover:underline flex-shrink-0"
+                                    >
+                                        <ShoppingBag className="w-3.5 h-3.5" />
+                                        Kup
+                                    </a>
+                                )}
+                                </div>
                             )
                         })}
                     </div>

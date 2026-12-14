@@ -1,11 +1,17 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import { klientAdsense } from "@/lib/reklamy"
+
+// Gdy reklamy AdSense są włączone, zgody zbiera certyfikowany komunikat Google (CMP),
+// wymagany w UE. Wtedy własny baner się nie pokazuje, żeby nie dublować pytania.
+const reklamyWlaczone = klientAdsense() !== null
 
 export function CookieBanner() {
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
+    if (reklamyWlaczone) return
     const cookieChoice = localStorage.getItem("cookies-choice")
     if (!cookieChoice) {
       setIsVisible(true)

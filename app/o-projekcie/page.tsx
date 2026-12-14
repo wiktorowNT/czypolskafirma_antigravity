@@ -1,5 +1,5 @@
 import { Metadata } from "next"
-import { Search, TrendingUp, Globe2 } from "lucide-react"
+import { Search, TrendingUp, Globe2, HandCoins } from "lucide-react"
 import { kartySpolecznosciowe } from "@/lib/meta-strony"
 
 const OPIS = "Dlaczego powstał projekt CzyPolskaFirma i jak pomaga konsumentom sprawdzać, kto naprawdę stoi za markami działającymi w Polsce."
@@ -81,6 +81,22 @@ export default function AboutPage() {
               tego kogo wspierają. Dlatego nasza strona podpowiada również 
               polskie alternatywy w poszczególnych branżach. Ostateczna decyzja 
               zawsze należy do Ciebie!
+            </p>
+          </div>
+
+          {/* Block 4 */}
+          <div className="bg-white rounded-2xl p-8 sm:p-10 border border-line">
+            <div className="flex items-center gap-4 mb-6">
+              <div className="w-12 h-12 rounded-full bg-warm flex items-center justify-center flex-shrink-0">
+                <HandCoins className="w-6 h-6 text-ink" />
+              </div>
+              <h2 className="text-xl sm:text-2xl font-bold text-ink">Jak utrzymuje się serwis</h2>
+            </div>
+            <p className="text-ink-2 leading-relaxed text-sm sm:text-base">
+              Serwis utrzymuje się z dobrowolnego wsparcia czytelników, reklam Google oraz linków
+              partnerskich do sklepów polskich firm. Reklamy są wyraźnie oznaczone, a linki partnerskie
+              pojawiają się wyłącznie przy firmach z polskim kapitałem. Żadna firma nie może kupić
+              werdyktu: klasyfikacja zawsze wynika z metodologii i publicznych rejestrów.
             </p>
           </div>
 

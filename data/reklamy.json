@@ -1,0 +1,9 @@
+{
+  "_opis": "Reklamy Google AdSense. Puste adsenseClient = reklamy wyłączone (strona działa bez nich). Identyfikator wydawcy ma postać ca-pub-XXXXXXXXXXXXXXXX i jest publiczny. Sloty to identyfikatory jednostek reklamowych z panelu AdSense; pusty slot = brak reklamy w tym miejscu.",
+  "adsenseClient": "ca-pub-8133240007475156",
+  "sloty": {
+    "profil": "",
+    "kategoria": "",
+    "blog": ""
+  }
+}

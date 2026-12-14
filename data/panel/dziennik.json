@@ -237,6 +237,13 @@
       "tekst": "Od 13.11 strona na Cloudflare się nie aktualizowała: workflow „Wdrożenie na Cloudflare” był tylko na develop, a w GitHubie brakowało sekretów. Teraz workflow jest na main, sekrety są ustawione (GitHub: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY; Worker: DISCORD_WEBHOOK_URL z nowym webhookiem), a pierwsze wdrożenie przeszło. Wróciło 8 wpisów z 404, nowe firmy i formularz „Zgłoś firmę”. Publikacja działa: scalenie do main wdraża stronę w ok. 10 minut, w nocy jest też automatyczna przebudowa.",
       "proces": "publikacja",
       "autor": "Claude"
+    },
+    {
+      "id": "2026-12-14-reklamy",
+      "data": "2026-12-14",
+      "tekst": "Reklamy i linki partnerskie: kod na develop, domyślnie wyłączony. Reklamy włącza identyfikator wydawcy w data/reklamy.json (skrypt AdSense, tag weryfikacyjny, /ads.txt, maks. 3 reklamy na kategorię). Linki partnerskie z data/afiliacja.json, tylko przy firmach z kapitałem PL. Przy włączonych reklamach zgody zbiera komunikat Google zamiast własnego banera.",
+      "proces": "reklamy",
+      "autor": "Claude"
     }
   ]
 }

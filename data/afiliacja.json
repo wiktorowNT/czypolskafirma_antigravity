@@ -1,0 +1,4 @@
+{
+  "_opis": "Linki partnerskie (afiliacyjne) do sklepów polskich firm. Klucz = slug firmy (jak w /firma/[slug]). url musi zaczynać się od https://. sklep = nazwa pokazywana na przycisku (opcjonalnie). Link pokazuje się tylko przy firmach z polskim kapitałem (country_code PL).",
+  "linki": {}
+}

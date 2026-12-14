@@ -47,6 +47,7 @@ export default function PrivacyPolicyPage() {
                 <li><strong>Analityka i statystyka:</strong> w celu analizy ruchu na stronie i poprawy jej funkcjonalności (podstawa: prawnie uzasadniony interes Administratora).</li>
                 <li><strong>Kontakt:</strong> w przypadku kontaktu mailowego z Administratorem, w celu obsługi zapytania (podstawa: zgoda użytkownika lub prawnie uzasadniony interes).</li>
                 <li><strong>Zapewnienie bezpieczeństwa:</strong> w celu zapewnienia sprawnego i bezpiecznego działania Serwisu (np. logi serwera).</li>
+                <li><strong>Wyświetlanie reklam:</strong> w celu wyświetlania reklam Google AdSense, w tym reklam spersonalizowanych (podstawa: zgoda użytkownika wyrażona w komunikacie o plikach cookies; bez zgody wyświetlane są reklamy niespersonalizowane albo ograniczone).</li>
               </ul>
             </section>
 
@@ -63,7 +64,24 @@ export default function PrivacyPolicyPage() {
               <h3 className="text-xl font-bold text-ink mb-3">5. Odbiorcy danych</h3>
               <p>
                 Dane Użytkowników mogą być powierzane podmiotom zewnętrznym świadczącym usługi na rzecz Administratora, 
-                w tym przede wszystkim: dostawcom usług hostingowych oraz dostawcom narzędzi analitycznych (np. Google Analytics, Vercel).
+                w tym przede wszystkim: dostawcom usług hostingowych (Cloudflare, Vercel), dostawcom narzędzi analitycznych
+                (np. Umami, Vercel) oraz Google Ireland Limited jako dostawcy reklam Google AdSense.
+              </p>
+              <p className="mt-3">
+                Google i jego partnerzy mogą używać plików cookies do wyświetlania reklam na podstawie wcześniejszych wizyt
+                Użytkownika w tym i innych serwisach. Więcej informacji, także o rezygnacji z reklam spersonalizowanych:{" "}
+                <a href="https://policies.google.com/technologies/ads?hl=pl" target="_blank" rel="noopener noreferrer" className="text-brand-ink underline underline-offset-2">
+                  Jak Google wykorzystuje pliki cookies w reklamach
+                </a>{" "}
+                oraz{" "}
+                <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" className="text-brand-ink underline underline-offset-2">
+                  Ustawienia reklam Google
+                </a>.
+              </p>
+              <p className="mt-3">
+                Serwis zawiera też linki partnerskie (afiliacyjne) do sklepów polskich firm, oznaczone jako „link partnerski”.
+                Po kliknięciu sklep lub sieć partnerska może zapisać plik cookie, aby przypisać ewentualny zakup do Serwisu.
+                Serwis nie otrzymuje danych osobowych kupującego.
               </p>
             </section>
 
@@ -84,7 +102,9 @@ export default function PrivacyPolicyPage() {
               <p>
                 Serwis korzysta z plików cookies. Są to niewielkie pliki tekstowe wysyłane przez serwer www i przechowywane 
                 na urządzeniu końcowym Użytkownika. Wykorzystujemy je w celach technicznych (niezbędne do działania strony) 
-                oraz statystycznych. Użytkownik może w każdej chwili samodzielnie zarządzać plikami cookies zmieniając ustawienia swojej przeglądarki.
+                oraz statystycznych, a za zgodą Użytkownika także reklamowych (Google AdSense). Zgodę na pliki cookies reklamowe
+                można wyrazić lub wycofać w komunikacie o plikach cookies. Użytkownik może w każdej chwili samodzielnie zarządzać
+                plikami cookies, zmieniając ustawienia swojej przeglądarki.
               </p>
             </section>
 
