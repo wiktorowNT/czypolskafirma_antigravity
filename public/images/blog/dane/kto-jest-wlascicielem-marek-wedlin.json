@@ -1,0 +1,20 @@
+{
+  "slug": "kto-jest-wlascicielem-marek-wedlin",
+  "tytul": "Kto jest właścicielem marek wędlin",
+  "akcent": "marek wędlin",
+  "podtytul": "Krakus, Morliny, Sokołów i Tarczyński: cztery różne adresy",
+  "staty": [
+    {
+      "wartosc": "1951",
+      "opis": "powstanie marki Krakus"
+    },
+    {
+      "wartosc": "PL → Hongkong",
+      "opis": "właściciel marki Krakus"
+    },
+    {
+      "wartosc": "blisko 10 tys.",
+      "opis": "pracowników Sokołowa"
+    }
+  ]
+}
