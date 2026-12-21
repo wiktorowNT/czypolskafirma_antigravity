@@ -45,7 +45,6 @@
     { "temat": "Evergreen: kto jest właścicielem Polpharmy, Adamedu i Aflofarmu, czyli polskich leków z apteki", "data": "2026-09-28", "marki": ["Polpharma", "Adamed", "Aflofarm"], "tryb": "evergreen" },
     { "temat": "Evergreen: kto jest właścicielem firm ubezpieczeniowych działających w Polsce", "data": "2026-09-29", "marki": [], "tryb": "evergreen" },
     { "temat": "Evergreen: kto jest właścicielem marek chemii domowej z polskiej półki", "data": "2026-10-01", "marki": [], "tryb": "evergreen" },
-    { "temat": "Orange i APG kupują Nexerę od brytyjskiego Infracapitalu", "data": "2026-10-03", "marki": ["Orange", "Nexera"], "tryb": "news" },
     { "temat": "Evergreen: kto jest właścicielem marek AGD i elektroniki z gazetki promocyjnej", "data": "2026-10-06", "marki": [], "tryb": "evergreen" },
     { "temat": "Fundusz THC IV kupuje 80 proc. palarni Blue Orca Coffee", "data": "2026-10-07", "marki": ["Blue Orca Coffee"], "tryb": "news" },
     { "temat": "Evergreen: kto produkuje marki własne dyskontów", "data": "2026-10-08", "marki": [], "tryb": "evergreen" },
@@ -91,6 +90,14 @@
     { "temat": "McCormick kupuje spożywkę Unilevera, Knorr i Hellmann's zmieniają właściciela (paczka odtworzona z listy tytułów, bez pliku w repo)", "data": "2026-12-04", "marki": ["Knorr", "Hellmann's", "Unilever", "McCormick"], "tryb": "news" },
     { "temat": "Pierwszy w Polsce salon DJI x Hasselblad w warszawskiej Arkadii (paczka odtworzona z listy tytułów, bez pliku w repo)", "data": "2026-12-07", "marki": ["DJI", "Hasselblad"], "tryb": "news" },
     { "temat": "Spomlek przejmuje stuletnią mleczarnię w Łapach (paczka odtworzona z listy tytułów, bez pliku w repo)", "data": "2026-12-09", "marki": ["Spomlek"], "tryb": "news" },
-    { "temat": "Evergreen: kto jest właścicielem kin w Polsce; Helios z Łodzi (52 kina, 293 sale) należy do Agory od 31 sierpnia 2010 za 26,2 mln euro, Multikino po restrukturyzacji Vue z 2023 roku trafiło do kredytodawców (spółka z Jersey), a Cinema City jest częścią Regal Cineworld po wyjściu z Chapter 11", "data": "2026-12-11", "marki": ["Helios", "Multikino", "Cinema City", "Agora"], "tryb": "evergreen" }
+    { "temat": "Evergreen: kto jest właścicielem kin w Polsce; Helios z Łodzi (52 kina, 293 sale) należy do Agory od 31 sierpnia 2010 za 26,2 mln euro, Multikino po restrukturyzacji Vue z 2023 roku trafiło do kredytodawców (spółka z Jersey), a Cinema City jest częścią Regal Cineworld po wyjściu z Chapter 11", "data": "2026-12-11", "marki": ["Helios", "Multikino", "Cinema City", "Agora"], "tryb": "evergreen" },
+    { "temat": "Paczka 2026-12-14: syndyk sprzedaje fabrykę Bartka, marka została u Wojasa (odtworzone z listy tytułów, bez pliku w repo)", "data": "2026-12-14",
+      "marki": ["Bartek", "Wojas"], "tryb": "news" },
+    { "temat": "Paczka 2026-12-16: Primark otwiera dziesiąty sklep w Polsce (odtworzone z listy tytułów, bez pliku w repo)", "data": "2026-12-16",
+      "marki": ["Primark"], "tryb": "news" },
+    { "temat": "Paczka 2026-12-18: Wirtualna Polska sprzedaje Telewizję WP grupie MWE Networks (odtworzone z listy tytułów, bez pliku w repo)", "data": "2026-12-18",
+      "marki": ["Wirtualna Polska", "Telewizja WP", "MWE Networks"], "tryb": "news" },
+    { "temat": "Evergreen: kto jest właścicielem marek wędlin; Krakus, Morliny i Berlinki należą do Animex Foods pod chińską WH Group przez brytyjską Morliny Foods Holding, Sokołów od 2014 roku w całości do duńskiego Danish Crown, a polski kapitał w kategorii to firmy rodzinne: Tarczyński, JBB Bałdyga, Olewnik, Madej Wróbel", "data": "2026-12-21",
+      "marki": ["Krakus", "Morliny", "Sokołów", "Tarczyński"], "tryb": "evergreen" }
   ]
 }
