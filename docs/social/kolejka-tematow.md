@@ -95,7 +95,7 @@ na końcu tej sekcji, nie w nowej.
 - [x] Kto jest właścicielem firm kurierskich w Polsce: InPost, DPD, DHL, GLS, UPS, FedEx i Poczta Polska (2026-11-30)
 - [x] Kto jest właścicielem IKEA: dwie fundacje bez udziałowców i krzesła z Radomska (2026-12-03)
 - [x] Kto jest właścicielem kin w Polsce: Helios, Multikino i Cinema City (2026-12-11)
-- [ ] Kto jest właścicielem marek wędlin i mięsa: Sokołów, Morliny, Tarczyński, Animex
+- [x] Kto jest właścicielem marek wędlin i mięsa: Sokołów, Morliny, Tarczyński, Animex (2026-12-21)
 - [ ] Kto jest właścicielem producentów słodyczy: czekolady, batony i ciastka z polskiej półki
 - [ ] Kto jest właścicielem marek kawy i herbaty sprzedawanych w Polsce
 - [ ] Kto jest właścicielem sklepów zoologicznych i marek karmy dla psów i kotów
@@ -118,3 +118,6 @@ na końcu tej sekcji, nie w nowej.
 - [ ] Elektronarzędzia i narzędzia ręczne: właściciele marek z regału majsterkowicza (`/kategoria/dom-i-ogrod`)
 - [ ] Żywność: największa kategoria w bazie i mapa kapitału na całej półce spożywczej
 - [ ] Kto jest właścicielem Orlenu: struktura po fuzjach i rola Skarbu Państwa bez języka giełdowego
+  - uwaga 2026-12-23: paczka newsowa o sprzedaży Orlen Paczki Poczcie Polskiej opisała wątek
+    Ruchu i automatów paczkowych. Wpis o samym Orlenie ma zacząć od paliw, stacji i Stop Cafe,
+    a paczek dotknąć najwyżej jednym zdaniem
