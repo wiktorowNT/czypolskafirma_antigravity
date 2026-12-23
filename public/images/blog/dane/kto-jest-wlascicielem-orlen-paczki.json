@@ -1,0 +1,20 @@
+{
+  "slug": "kto-jest-wlascicielem-orlen-paczki",
+  "tytul": "Kto jest właścicielem Orlen Paczki",
+  "akcent": "Orlen Paczki",
+  "podtytul": "Poczta Polska kupuje całą spółkę od Orlenu",
+  "staty": [
+    {
+      "wartosc": "1,2 mld zł",
+      "opis": "cena bazowa za spółkę"
+    },
+    {
+      "wartosc": "9 tys.",
+      "opis": "automatów paczkowych"
+    },
+    {
+      "wartosc": "Orlen → Poczta",
+      "opis": "nowy właściciel sieci"
+    }
+  ]
+}
