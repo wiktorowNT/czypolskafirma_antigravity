@@ -95,8 +95,8 @@ na końcu tej sekcji, nie w nowej.
 - [x] Kto jest właścicielem firm kurierskich w Polsce: InPost, DPD, DHL, GLS, UPS, FedEx i Poczta Polska (2026-11-30)
 - [x] Kto jest właścicielem IKEA: dwie fundacje bez udziałowców i krzesła z Radomska (2026-12-03)
 - [x] Kto jest właścicielem kin w Polsce: Helios, Multikino i Cinema City (2026-12-11)
-- [ ] Kto jest właścicielem marek wędlin i mięsa: Sokołów, Morliny, Tarczyński, Animex
-- [ ] Kto jest właścicielem producentów słodyczy: czekolady, batony i ciastka z polskiej półki
+- [x] Kto jest właścicielem marek wędlin i mięsa: Sokołów, Morliny, Tarczyński, Animex (2026-12-21)
+- [x] Kto jest właścicielem producentów słodyczy: czekolady, batony i ciastka z polskiej półki (2026-12-25)
 - [ ] Kto jest właścicielem marek kawy i herbaty sprzedawanych w Polsce
 - [ ] Kto jest właścicielem sklepów zoologicznych i marek karmy dla psów i kotów
 - [ ] Kto jest właścicielem marek lodów, mrożonek i dań gotowych
