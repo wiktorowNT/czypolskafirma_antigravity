@@ -45,7 +45,6 @@
     { "temat": "Evergreen: kto jest właścicielem Polpharmy, Adamedu i Aflofarmu, czyli polskich leków z apteki", "data": "2026-09-28", "marki": ["Polpharma", "Adamed", "Aflofarm"], "tryb": "evergreen" },
     { "temat": "Evergreen: kto jest właścicielem firm ubezpieczeniowych działających w Polsce", "data": "2026-09-29", "marki": [], "tryb": "evergreen" },
     { "temat": "Evergreen: kto jest właścicielem marek chemii domowej z polskiej półki", "data": "2026-10-01", "marki": [], "tryb": "evergreen" },
-    { "temat": "Orange i APG kupują Nexerę od brytyjskiego Infracapitalu", "data": "2026-10-03", "marki": ["Orange", "Nexera"], "tryb": "news" },
     { "temat": "Evergreen: kto jest właścicielem marek AGD i elektroniki z gazetki promocyjnej", "data": "2026-10-06", "marki": [], "tryb": "evergreen" },
     { "temat": "Fundusz THC IV kupuje 80 proc. palarni Blue Orca Coffee", "data": "2026-10-07", "marki": ["Blue Orca Coffee"], "tryb": "news" },
     { "temat": "Evergreen: kto produkuje marki własne dyskontów", "data": "2026-10-08", "marki": [], "tryb": "evergreen" },
@@ -91,6 +90,12 @@
     { "temat": "McCormick kupuje spożywkę Unilevera, Knorr i Hellmann's zmieniają właściciela (paczka odtworzona z listy tytułów, bez pliku w repo)", "data": "2026-12-04", "marki": ["Knorr", "Hellmann's", "Unilever", "McCormick"], "tryb": "news" },
     { "temat": "Pierwszy w Polsce salon DJI x Hasselblad w warszawskiej Arkadii (paczka odtworzona z listy tytułów, bez pliku w repo)", "data": "2026-12-07", "marki": ["DJI", "Hasselblad"], "tryb": "news" },
     { "temat": "Spomlek przejmuje stuletnią mleczarnię w Łapach (paczka odtworzona z listy tytułów, bez pliku w repo)", "data": "2026-12-09", "marki": ["Spomlek"], "tryb": "news" },
-    { "temat": "Evergreen: kto jest właścicielem kin w Polsce; Helios z Łodzi (52 kina, 293 sale) należy do Agory od 31 sierpnia 2010 za 26,2 mln euro, Multikino po restrukturyzacji Vue z 2023 roku trafiło do kredytodawców (spółka z Jersey), a Cinema City jest częścią Regal Cineworld po wyjściu z Chapter 11", "data": "2026-12-11", "marki": ["Helios", "Multikino", "Cinema City", "Agora"], "tryb": "evergreen" }
+    { "temat": "Evergreen: kto jest właścicielem kin w Polsce; Helios z Łodzi (52 kina, 293 sale) należy do Agory od 31 sierpnia 2010 za 26,2 mln euro, Multikino po restrukturyzacji Vue z 2023 roku trafiło do kredytodawców (spółka z Jersey), a Cinema City jest częścią Regal Cineworld po wyjściu z Chapter 11", "data": "2026-12-11", "marki": ["Helios", "Multikino", "Cinema City", "Agora"], "tryb": "evergreen" },
+    { "temat": "Syndyk sprzedaje fabrykę Bartka, marka została u Wojasa (paczka odtworzona z listy tytułów, bez pliku w repo)", "data": "2026-12-14", "marki": ["Bartek", "Wojas"], "tryb": "news" },
+    { "temat": "Primark otwiera dziesiąty sklep w Polsce (paczka odtworzona z listy tytułów, bez pliku w repo)", "data": "2026-12-16", "marki": ["Primark"], "tryb": "news" },
+    { "temat": "Wirtualna Polska sprzedaje Telewizję WP grupie MWE Networks (paczka odtworzona z listy tytułów, bez pliku w repo)", "data": "2026-12-18", "marki": ["Wirtualna Polska", "Telewizja WP", "MWE Networks"], "tryb": "news" },
+    { "temat": "Evergreen: kto jest właścicielem marek wędlin (paczka odtworzona z listy tytułów i z pozycji w kolejce tematów, bez pliku w repo)", "data": "2026-12-21", "marki": ["Sokołów", "Morliny", "Tarczyński", "Animex"], "tryb": "evergreen" },
+    { "temat": "Poczta Polska kupuje Orlen Paczkę za 1,2 mld zł (paczka odtworzona z listy tytułów, bez pliku w repo)", "data": "2026-12-23", "marki": ["Poczta Polska", "Orlen Paczka"], "tryb": "news" },
+    { "temat": "Evergreen: kto jest właścicielem marek słodyczy; Wedel od czerwca 2010 u koreańskiej Lotte, bo Komisja Europejska kazała Kraftowi sprzedać markę po przejęciu Cadbury, Wawel w 52,13 proc. u niemieckiej Hosty rodziny Opferkuchów ze Stimpfach, Mieszko od 2014 roku u Litwina Vladasa Numavičiusa przez cypryjskie Bisantio Investments, Otmuchów u tureckiej Kervan Gıda, Dr Gerard u hiszpańskiej Adam Foods, a największa polska grupa cukiernicza to Colian z Opatówka (Goplana, Grześki, Solidarność, Jeżyki, Familijne) obok Terravity, Millano, Vobro, ZPC Milanówek i państwowej Pszczółki", "data": "2026-12-25", "marki": ["E. Wedel", "Wawel", "Mieszko", "Colian", "Terravita"], "tryb": "evergreen" }
   ]
 }
