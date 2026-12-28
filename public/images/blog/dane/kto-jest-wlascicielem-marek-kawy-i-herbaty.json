@@ -1,0 +1,20 @@
+{
+  "slug": "kto-jest-wlascicielem-marek-kawy-i-herbaty",
+  "tytul": "Kto jest właścicielem kawy i herbaty",
+  "akcent": "kawy i herbaty",
+  "podtytul": "Jacobs i Prima z USA, Lipton u funduszu, Mokate z Ustronia",
+  "staty": [
+    {
+      "wartosc": "Holandia → USA",
+      "opis": "Jacobs, L'OR i Prima w 2026"
+    },
+    {
+      "wartosc": "4,5 mld €",
+      "opis": "za herbatę Unilevera"
+    },
+    {
+      "wartosc": "1973",
+      "opis": "Astra pali kawę koło Nekli"
+    }
+  ]
+}
