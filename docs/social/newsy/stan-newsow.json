@@ -45,7 +45,6 @@
     { "temat": "Evergreen: kto jest właścicielem Polpharmy, Adamedu i Aflofarmu, czyli polskich leków z apteki", "data": "2026-09-28", "marki": ["Polpharma", "Adamed", "Aflofarm"], "tryb": "evergreen" },
     { "temat": "Evergreen: kto jest właścicielem firm ubezpieczeniowych działających w Polsce", "data": "2026-09-29", "marki": [], "tryb": "evergreen" },
     { "temat": "Evergreen: kto jest właścicielem marek chemii domowej z polskiej półki", "data": "2026-10-01", "marki": [], "tryb": "evergreen" },
-    { "temat": "Orange i APG kupują Nexerę od brytyjskiego Infracapitalu", "data": "2026-10-03", "marki": ["Orange", "Nexera"], "tryb": "news" },
     { "temat": "Evergreen: kto jest właścicielem marek AGD i elektroniki z gazetki promocyjnej", "data": "2026-10-06", "marki": [], "tryb": "evergreen" },
     { "temat": "Fundusz THC IV kupuje 80 proc. palarni Blue Orca Coffee", "data": "2026-10-07", "marki": ["Blue Orca Coffee"], "tryb": "news" },
     { "temat": "Evergreen: kto produkuje marki własne dyskontów", "data": "2026-10-08", "marki": [], "tryb": "evergreen" },
@@ -91,6 +90,7 @@
     { "temat": "McCormick kupuje spożywkę Unilevera, Knorr i Hellmann's zmieniają właściciela (paczka odtworzona z listy tytułów, bez pliku w repo)", "data": "2026-12-04", "marki": ["Knorr", "Hellmann's", "Unilever", "McCormick"], "tryb": "news" },
     { "temat": "Pierwszy w Polsce salon DJI x Hasselblad w warszawskiej Arkadii (paczka odtworzona z listy tytułów, bez pliku w repo)", "data": "2026-12-07", "marki": ["DJI", "Hasselblad"], "tryb": "news" },
     { "temat": "Spomlek przejmuje stuletnią mleczarnię w Łapach (paczka odtworzona z listy tytułów, bez pliku w repo)", "data": "2026-12-09", "marki": ["Spomlek"], "tryb": "news" },
-    { "temat": "Evergreen: kto jest właścicielem kin w Polsce; Helios z Łodzi (52 kina, 293 sale) należy do Agory od 31 sierpnia 2010 za 26,2 mln euro, Multikino po restrukturyzacji Vue z 2023 roku trafiło do kredytodawców (spółka z Jersey), a Cinema City jest częścią Regal Cineworld po wyjściu z Chapter 11", "data": "2026-12-11", "marki": ["Helios", "Multikino", "Cinema City", "Agora"], "tryb": "evergreen" }
+    { "temat": "Evergreen: kto jest właścicielem kin w Polsce; Helios z Łodzi (52 kina, 293 sale) należy do Agory od 31 sierpnia 2010 za 26,2 mln euro, Multikino po restrukturyzacji Vue z 2023 roku trafiło do kredytodawców (spółka z Jersey), a Cinema City jest częścią Regal Cineworld po wyjściu z Chapter 11", "data": "2026-12-11", "marki": ["Helios", "Multikino", "Cinema City", "Agora"], "tryb": "evergreen" },
+    { "temat": "Evergreen: kto jest właścicielem marek z zamrażarki; lody Koral z Limanowej (od 1991, rodzina Koralów) i Grycan z Majdanu kontra Zielona Budka z Mielca pod brytyjskim Froneri (joint venture PAI Partners i Nestlé z 2016, od 15.09.2026 jedyny wspólnik Froneri Switzerland), Iglotex ze Skórcza odkupiony w czerwcu 2023 od Penta Investments przez Małgorzatę i Tadeusza Włodarczyków, oraz dwa luksemburskie wehikuły o przeciwnym znaczeniu: LX Vistula nad Hortexem (Mid Europa Partners, Londyn, 100 proc. od 2018) i MP Inwestors nad Pamapolem (bracia Szataniakowie, ok. 85 proc.)", "data": "2027-01-01", "marki": ["Koral", "Grycan", "Zielona Budka", "Iglotex", "Hortex", "Pamapol"], "tryb": "evergreen" }
   ]
 }
